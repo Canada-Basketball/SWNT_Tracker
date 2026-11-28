@@ -147,10 +147,6 @@ def fetch(players):
             # click, so the script signs in (Cohen Macdonald's login steps) only when the session has ended
             signed_in = False
             skipped, done = [], 0
-            # start on the home page like a person would, so Cloudflare's check (if any) happens once, up front
-            page.goto("https://www.eurobasket.com/", timeout=60000, wait_until="domcontentloaded")
-            wait_cloudflare(page)
-            rest(5, 10)
             for pl in players:
               try:
                 page.goto(pl["eurobasket_url"], timeout=60000, wait_until="domcontentloaded")
