@@ -75,7 +75,7 @@ jobs:
           git commit -m "Daily data refresh $(date -u +%F)"
           git push
 
-      # Daily email: yesterday's games for the pool + link to the site. A preview (email.html) is attached
+      # Daily email: a short note with the link to the site. A preview (email.html) is attached
       # to every run under Artifacts; the real email goes out on the schedule, or by hand with "send email" ticked.
       - name: Email preview
         run: python send_email.py --dry-run
