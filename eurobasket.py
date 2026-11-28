@@ -9,6 +9,7 @@ verification page, or a Cloudflare challenge that does not clear by itself. It n
 Output: data/eurobasket_stats/2026-27.json, parsed stats only (no saved pages):
 {eurobasket_id: [[date, competition, team, opp, team_pts, opp_pts, min, pts, 2pm, 2pa, 3pm, 3pa, ftm, fta,
                   oreb, dreb, reb, ast, pf, blk, stl, tov], ...]}
+Exit codes: 0 all updated, 1 stopped or some pages failed, 2 blocked by Cloudflare (the daily run retries once).
 Usage: python eurobasket.py            daily fetch
        python eurobasket.py --login    open the window to sign in / pass a verification page by hand
 """
@@ -21,6 +22,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import overseas
 
@@ -29,7 +31,8 @@ PROFILE = ROOT / "data" / "eurobasket_profile"
 FILE = ROOT / "data" / "eurobasket_stats" / f"{overseas.SEASON}.json"
 LOGIN = "https://www.eurobasket.com/news_system/login.aspx?"
 SEASON = "2026-2027"
-PAUSE = (8, 15)  # random seconds between player pages, so requests stay slow and spaced out
+PAUSE = (12, 25)  # random seconds between player pages, so requests stay slow and spaced out
+TZ = ZoneInfo("America/Toronto")
 
 
 def rest(lo=2, hi=5):
@@ -44,6 +47,10 @@ class Stop(Exception):
     pass
 
 
+class Blocked(Stop):
+    """Cloudflare would not let the page through, even after waiting and one reload."""
+
+
 def creds():
     f = ROOT / ".env"
     if f.exists():
@@ -55,17 +62,23 @@ def creds():
 
 
 def wait_cloudflare(page, secs=180):
-    """Cloudflare's check often clears by itself. When it shows the "Verify you are human" box instead,
-    the script waits for a person to tick it in the window (up to 3 minutes) and never ticks it itself."""
+    """Cloudflare's "Just a moment" check usually clears by itself, sometimes only after a minute or two.
+    Wait up to 3 minutes; if it is still there, rest a minute, reload once and wait 2 more minutes.
+    The script never ticks the "Verify you are human" box itself: a person has to (python eurobasket.py --login)."""
     human = False
-    for _ in range(secs // 4):
-        if "Just a moment" not in page.title():
-            return
-        # the "Verify you are human" checkbox lives in a Cloudflare frame; a person has to click it
-        if any("challenges.cloudflare.com" in f.url for f in page.frames):
-            human = True
-        time.sleep(4)
-    raise Stop("Cloudflare's 'Verify you are human' box was not ticked" if human else "Cloudflare check did not clear")
+    for attempt, wait in enumerate((secs, 120)):
+        if attempt:
+            print("  Eurobasket: Cloudflare check still showing; waiting a minute, then reloading once", flush=True)
+            time.sleep(random.uniform(50, 80))
+            page.reload(timeout=60000, wait_until="domcontentloaded")
+        for _ in range(wait // 4):
+            if "Just a moment" not in page.title():
+                return
+            # the "Verify you are human" checkbox lives in a Cloudflare frame; a person has to click it
+            if any("challenges.cloudflare.com" in f.url for f in page.frames):
+                human = True
+            time.sleep(4)
+    raise Blocked("Cloudflare showed its 'Verify you are human' box" if human else "Cloudflare's check did not clear")
 
 
 def sign_in(page):
@@ -133,7 +146,11 @@ def fetch(players):
             # stay signed in between runs: logging in again each day makes Eurobasket ask for a verification
             # click, so the script signs in (Cohen Macdonald's login steps) only when the session has ended
             signed_in = False
-            skipped = []
+            skipped, done = [], 0
+            # start on the home page like a person would, so Cloudflare's check (if any) happens once, up front
+            page.goto("https://www.eurobasket.com/", timeout=60000, wait_until="domcontentloaded")
+            wait_cloudflare(page)
+            rest(5, 10)
             for pl in players:
               try:
                 page.goto(pl["eurobasket_url"], timeout=60000, wait_until="domcontentloaded")
@@ -151,6 +168,7 @@ def fetch(players):
                 eid = pl["eurobasket_url"].rstrip("/").split("/")[-1]
                 if rows:
                     out[eid] = rows
+                done += 1
                 print(f"  Eurobasket {pl['name']}: {len(rows)} games this season", flush=True)
                 rest(*PAUSE)
               except Stop:
@@ -163,8 +181,9 @@ def fetch(players):
             print(f"  Eurobasket: {e}; keeping previous data for the rest", flush=True)
             ctx.close()
             save(out)
-            status(False, str(e))
-            return False
+            status(False, f"{e} ({done} of {len(players)} players updated before it stopped)",
+                   blocked=isinstance(e, Blocked))
+            return "blocked" if isinstance(e, Blocked) else False
         ctx.close()
     save(out)
     if skipped:
@@ -179,10 +198,14 @@ def save(out):
     FILE.write_text(json.dumps(out, separators=(",", ":")))
 
 
-def status(ok, msg):
-    """data/eurobasket_stats/status.json: read by the daily email to say whether Eurobasket updated."""
-    (FILE.parent / "status.json").write_text(json.dumps(
-        {"ok": ok, "at": dt.datetime.now().isoformat(timespec="minutes"), "msg": msg}))
+def status(ok, msg, blocked=False):
+    """data/eurobasket_stats/status.json: read by the daily email to say whether Eurobasket updated.
+    Times are Toronto time; last_ok is when every player last updated."""
+    f = FILE.parent / "status.json"
+    now = dt.datetime.now(TZ).isoformat(timespec="minutes")[:16]
+    prev = json.loads(f.read_text()) if f.exists() else {}
+    last_ok = now if ok else prev.get("last_ok") or (prev.get("at") if prev.get("ok") else None)
+    f.write_text(json.dumps({"ok": ok, "at": now, "msg": msg, "blocked": blocked, "last_ok": last_ok}))
 
 
 def login():
@@ -222,4 +245,5 @@ if __name__ == "__main__":
         login()
     else:
         roster = json.loads((ROOT / "players.json").read_text())
-        sys.exit(0 if fetch([p for p in roster if p.get("eurobasket_url")]) else 1)
+        r = fetch([p for p in roster if p.get("eurobasket_url")])
+        sys.exit(0 if r is True else 2 if r == "blocked" else 1)  # 2 = Cloudflare: worth retrying later

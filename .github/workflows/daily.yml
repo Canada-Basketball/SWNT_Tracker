@@ -22,7 +22,7 @@ concurrency: daily-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -57,18 +57,30 @@ jobs:
       - name: Eurobasket pull
         # never fails the run: on a login limit, verification page or Cloudflare box it stops and the
         # committed data/eurobasket_stats/ from the last good pull is used (status.json says why)
+        # If Cloudflare blocks it (exit code 2), wait 15 minutes and try once more; the daily email says if it
+        # still did not get through.
         continue-on-error: true
+        timeout-minutes: 35
         env:
           EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
           EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
-        run: xvfb-run -a python eurobasket.py
+        run: |
+          set +e
+          xvfb-run -a python eurobasket.py; rc=$?
+          if [ $rc -eq 2 ]; then
+            echo "::warning::Cloudflare blocked Eurobasket; trying once more in 15 minutes"
+            sleep 900
+            xvfb-run -a python eurobasket.py; rc=$?
+          fi
+          [ $rc -eq 2 ] && echo "::warning::Cloudflare blocked Eurobasket again; keeping the previous data"
+          exit $rc
 
       - name: Build page
         run: python build.py --public
 
       - name: Publish
         run: |
-          if git diff --quiet -- docs/ data/eurobasket_stats/2026-27.json && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
+          if git diff --quiet -- docs/ data/eurobasket_stats/ && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
           git config user.name "jordanngo205"
           git config user.email "jordanngo205@users.noreply.github.com"
           git add docs/index.html docs/profile.html data/eurobasket_stats/
