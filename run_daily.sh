@@ -16,8 +16,9 @@ mkdir -p logs
 
   if .venv/bin/python build.py --offline --public; then
     echo "public build OK"
+    .venv/bin/python report.py && echo "report OK" || echo "REPORT FAILED"
     if ! git diff --quiet -- docs/ || [ -n "$(git ls-files --others docs/)" ]; then
-      git add docs/index.html docs/profile.html
+      git add docs/index.html docs/profile.html docs/report.html
       git commit -q -m "Daily data refresh $(date +%F)" && git push -q origin main && echo "pushed to GitHub Pages"
     else
       echo "public page unchanged"

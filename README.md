@@ -74,6 +74,7 @@ Overrides: drop an image in `data/photos/<player-slug>.png` (e.g. `sami-hill.png
 | `instat.py` | Reads the saved InStat file into games and shot charts |
 | `instat_fetch.py` | Daily InStat pull (Chrome via Playwright) |
 | `instat_collect.js` | Manual fallback: same collector, pasted into a logged-in InStat tab |
+| `report.py` | Daily stats report (`docs/report.html`, published at `/report.html`): last-7-days box scores, season averages and game logs for International, NCAA and WNBA, built from the page data |
 | `template.html` | The page (cards, player file, shot chart) |
 | `run_daily.sh` | Daily build + push |
 | `docs/index.html` | Published page (GitHub Pages) |

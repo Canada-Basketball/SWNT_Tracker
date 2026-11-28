@@ -60,11 +60,14 @@ jobs:
       - name: Build page
         run: python build.py --public
 
+      - name: Build daily stats report
+        run: python report.py
+
       - name: Publish
         run: |
           if git diff --quiet -- docs/ data/eurobasket_stats/2026-27.json && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
           git config user.name "jordanngo205"
           git config user.email "jordanngo205@users.noreply.github.com"
-          git add docs/index.html docs/profile.html data/eurobasket_stats/
+          git add docs/index.html docs/profile.html docs/report.html data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
           git push
