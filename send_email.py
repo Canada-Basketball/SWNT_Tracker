@@ -33,6 +33,28 @@ def pct(m, a):
     return f"{100 * m / a:.0f}%" if a else "–"
 
 
+def eurobasket_status(today):
+    """(footer note, warning box or ""). The box goes at the top of the email when Eurobasket did not update."""
+    f = ROOT / "data" / "eurobasket_stats" / "status.json"
+    st = json.loads(f.read_text()) if f.exists() else None
+    if st and st["ok"] and st["at"][:10] == today.isoformat():
+        return f'Eurobasket updated today at {st["at"][11:16]}.', ""
+    last = (st or {}).get("last_ok")
+    since = f"The site shows Eurobasket data from {dt.datetime.fromisoformat(last):%a %b %-d}." if last else \
+        "The site shows the last Eurobasket data it had."
+    if not st or st["at"][:10] != today.isoformat():
+        why = "The Eurobasket step did not run today (check the Daily refresh run in the repo's Actions tab)."
+    elif st.get("blocked"):
+        why = (f"Cloudflare blocked it twice, 15 minutes apart: {html.escape(st['msg'])}. It tries again tomorrow. "
+               "If this keeps happening, run <code>python eurobasket.py --login</code> on a computer and tick the box by hand.")
+    else:
+        why = (f"{html.escape(st['msg'])}. If it mentions a verification click or too many computers, "
+               "run <code>python eurobasket.py --login</code> on a computer and sign in by hand.")
+    box = ('<div style="background:#fdecef;border-left:4px solid #ba0c2f;padding:10px 12px;margin:0 0 14px">'
+           f'<b style="color:#ba0c2f">Eurobasket did not update today.</b> {why} {since}</div>')
+    return "Eurobasket did not update today (see above).", box
+
+
 def build():
     d = data()
     today = dt.datetime.now(ZoneInfo("America/Toronto")).date()
@@ -56,20 +78,14 @@ def build():
                                  for i, c in enumerate(cells)) + "</tr>"
     st_file = ROOT / "data" / "eurobasket_stats" / "status.json"
     st = json.loads(st_file.read_text()) if st_file.exists() else None
-    if st and st["ok"] and st["at"][:10] == today.isoformat():
-        eb = f'Eurobasket updated today at {st["at"][11:16]}.'
-    elif st:
-        eb = f'<b style="color:#ba0c2f">Eurobasket did not update today</b> ({html.escape(st["msg"])}). Last good data stays on the site. ' \
-             f'If it says a click is needed, run <code>python eurobasket.py --login</code> on the Mac.'
-    else:
-        eb = "Eurobasket has not run yet."
+    eb, alert = eurobasket_status(today)
     top = rows[0] if rows else None
     lead = (f"{len(rows)} game{'s' if len(rows) != 1 else ''} yesterday. Top scorer: <b>{html.escape(top[1])}</b>, {top[0]} pts ({html.escape(top[3])})."
             if rows else "None of our players played yesterday.")
-    title = f"SWNT daily · {dt.date.fromisoformat(day):%a %b %-d}"
+    title = f"SWNT daily · {dt.date.fromisoformat(day):%a %b %-d}" + (" · ⚠ Eurobasket not updated" if alert else "")
     page = f"""<div style="font:14px Arial;color:#1b1517;max-width:900px">
 <h2 style="font:700 20px Arial;color:#ba0c2f;margin:0 0 6px">{title}</h2>
-<p style="margin:0 0 12px">{lead}</p>
+{alert}<p style="margin:0 0 12px">{lead}</p>
 {f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
 <p style="margin:16px 0 4px"><a href="{SITE}" style="color:#ba0c2f">Open the SWNT Tracker</a> for daily box stats, season averages, game logs and player views.</p>
 <p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p></div>"""
