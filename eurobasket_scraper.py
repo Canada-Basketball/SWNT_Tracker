@@ -62,9 +62,10 @@ def make_stealth() -> Stealth:
 
 
 def launch(p):
-    """Persistent context = same cookies/localStorage/history every run."""
+    """Persistent context = same cookies/localStorage/history every run.
+    playwright-stealth's use_sync() wrapper does not patch persistent contexts, so apply it directly."""
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    return p.chromium.launch_persistent_context(
+    ctx = p.chromium.launch_persistent_context(
         user_data_dir=str(PROFILE_DIR),
         headless=HEADLESS,
         channel="chrome" if _has_chrome(p) else None,  # real Chrome > bundled Chromium
@@ -74,6 +75,8 @@ def launch(p):
         args=["--disable-blink-features=AutomationControlled"],
         ignore_default_args=["--enable-automation"],
     )
+    make_stealth().apply_stealth_sync(ctx)
+    return ctx
 
 
 def _has_chrome(p) -> bool:
