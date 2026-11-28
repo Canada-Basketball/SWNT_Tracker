@@ -14,9 +14,9 @@ on:
         type: boolean
         default: true
       stealth:
-        description: "Eurobasket stealth mode (playwright-stealth patches + scrolling); off on the daily schedule"
+        description: "Eurobasket stealth mode (playwright-stealth patches + scrolling); always on for the daily schedule"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -68,7 +68,7 @@ jobs:
         env:
           EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
           EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
-          EUROBASKET_STEALTH: ${{ inputs.stealth && '1' || '' }}
+          EUROBASKET_STEALTH: ${{ (github.event_name == 'schedule' || inputs.stealth) && '1' || '' }}
         run: |
           set +e
           xvfb-run -a python eurobasket.py; rc=$?
