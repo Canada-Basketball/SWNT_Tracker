@@ -73,7 +73,8 @@ jobs:
           git config user.email "jordanngo205@users.noreply.github.com"
           git add docs/index.html docs/profile.html data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
-          git push
+          # if something was pushed while this ran, put the refresh on top of it and push again
+          for i in 1 2 3; do git push && break; git pull --rebase --no-edit; done
 
       # Daily email: yesterday's games for the pool + link to the site. A preview (email.html) is attached
       # to every run under Artifacts; the real email goes out on the schedule, or by hand with "send email" ticked.
