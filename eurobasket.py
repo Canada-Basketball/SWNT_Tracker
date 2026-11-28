@@ -33,6 +33,9 @@ LOGIN = "https://www.eurobasket.com/news_system/login.aspx?"
 SEASON = "2026-2027"
 PAUSE = (12, 25)  # random seconds between player pages, so requests stay slow and spaced out
 TZ = ZoneInfo("America/Toronto")
+# EUROBASKET_STEALTH=1: playwright-stealth patches (hide navigator.webdriver etc.) plus scrolling and mouse
+# movement on each page, from eurobasket_scraper.py. Off by default.
+STEALTH = os.environ.get("EUROBASKET_STEALTH", "").lower() in ("1", "true", "yes")
 
 
 def rest(lo=2, hi=5):
@@ -135,12 +138,36 @@ def parse(html):
     return sorted(rows, reverse=True)
 
 
+def human_browse(page):
+    """Scroll and move the mouse a bit, like a person reading the page (stealth mode only)."""
+    for _ in range(random.randint(2, 5)):
+        page.mouse.move(random.randint(100, 1300), random.randint(100, 800), steps=random.randint(8, 25))
+        page.mouse.wheel(0, random.randint(250, 700))
+        time.sleep(random.uniform(0.4, 1.5))
+    if random.random() < 0.3:
+        page.mouse.wheel(0, -random.randint(200, 500))
+        time.sleep(random.uniform(0.3, 1.0))
+
+
+def stealthify(ctx):
+    """Apply playwright-stealth to an open browser. Its usual use_sync() wrapper skips browsers opened with a
+    saved profile (launch_persistent_context), so the patches are applied to the context directly."""
+    if not STEALTH:
+        return ctx
+    from playwright_stealth import Stealth
+    plat = {"darwin": "MacIntel", "win32": "Win32"}.get(sys.platform, "Linux x86_64")  # match the real OS
+    Stealth(navigator_platform_override=plat, navigator_languages_override=("en-CA", "en")).apply_stealth_sync(ctx)
+    print("  Eurobasket: stealth mode on", flush=True)
+    return ctx
+
+
 def fetch(players):
     from playwright.sync_api import sync_playwright
     out = load()
     with sync_playwright() as p:
-        ctx = p.chromium.launch_persistent_context(PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
-                                                   viewport={"width": 1400, "height": 950})
+        ctx = stealthify(p.chromium.launch_persistent_context(
+            PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
+            viewport={"width": 1400, "height": 950}))
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         try:
             # stay signed in between runs: logging in again each day makes Eurobasket ask for a verification
@@ -160,6 +187,8 @@ def fetch(players):
                     page.goto(pl["eurobasket_url"], timeout=60000, wait_until="domcontentloaded")
                     wait_cloudflare(page)
                     rest()
+                if STEALTH:
+                    human_browse(page)
                 rows = parse(page.content())
                 eid = pl["eurobasket_url"].rstrip("/").split("/")[-1]
                 if rows:
