@@ -1,5 +1,6 @@
-# Daily refresh on GitHub's servers (no laptop needed): InStat pull, build, publish to GitHub Pages.
-# Needs repository secrets HUDL_EMAIL and HUDL_PASSWORD. InStat data is fetched fresh each run and is
+# Daily refresh on GitHub's servers (no laptop needed): InStat + Eurobasket pull, build, publish to GitHub Pages, email.
+# Needs repository secrets HUDL_EMAIL, HUDL_PASSWORD, EUROBASKET_EMAIL, EUROBASKET_PASSWORD, and for the email
+# GMAIL_ADDRESS, GMAIL_APP_PASSWORD (a Gmail app password) and EMAIL_TO (comma-separated recipients). InStat data is fetched fresh each run and is
 # never committed or cached; only docs/index.html is pushed. If InStat fails, yesterday's page stays up.
 name: Daily refresh
 
@@ -7,6 +8,11 @@ on:
   schedule:
     - cron: "0 8 * * *"    # 03:00 Toronto in winter (EST), 04:00 in summer; GitHub often starts it hours late
   workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Send the daily email (untick to test without emailing anyone)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -24,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install pandas pyarrow requests pillow playwright
+      - run: pip install pandas pyarrow requests pillow playwright beautifulsoup4 lxml
 
       # public feed caches only (SportsDataverse files, FIBA/LiveStats/FEB box scores)
       - uses: actions/cache@v4
@@ -40,14 +46,54 @@ jobs:
         # Hudl rejects windowless Chrome, so Chrome runs in a virtual display
         run: xvfb-run -a python instat_fetch.py
 
+      # Eurobasket's browser profile (login cookies) is kept between runs, so Eurobasket sees the same
+      # returning computer each day instead of a new one; it signs in only when the session has ended.
+      - uses: actions/cache@v4
+        with:
+          path: data/eurobasket_profile
+          key: eurobasket-profile-${{ github.run_id }}
+          restore-keys: eurobasket-profile-
+
+      - name: Eurobasket pull
+        # never fails the run: on a login limit, verification page or Cloudflare box it stops and the
+        # committed data/eurobasket_stats/ from the last good pull is used (status.json says why)
+        continue-on-error: true
+        env:
+          EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
+          EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
+        run: xvfb-run -a python eurobasket.py
+
       - name: Build page
         run: python build.py --public
 
       - name: Publish
         run: |
-          if git diff --quiet -- docs/ && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
+          if git diff --quiet -- docs/ data/eurobasket_stats/2026-27.json && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
           git config user.name "jordanngo205"
           git config user.email "jordanngo205@users.noreply.github.com"
-          git add docs/index.html docs/profile.html
+          git add docs/index.html docs/profile.html data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
-          git push
+          # if something was pushed while this ran, put the refresh on top of it and push again
+          for i in 1 2 3; do git push && break; git pull --rebase --no-edit; done
+
+      # Daily email: yesterday's games for the pool + link to the site. A preview (email.html) is attached
+      # to every run under Artifacts; the real email goes out on the schedule, or by hand with "send email" ticked.
+      - name: Email preview
+        run: python send_email.py --dry-run
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: email-preview
+          path: email.html
+
+      - name: Send daily email
+        if: github.event_name == 'schedule' || inputs.send_email
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
+          fi
+          python send_email.py
