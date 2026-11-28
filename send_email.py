@@ -71,7 +71,7 @@ def build():
 <h2 style="font:700 20px Arial;color:#ba0c2f;margin:0 0 6px">{title}</h2>
 <p style="margin:0 0 12px">{lead}</p>
 {f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
-<p style="margin:16px 0 4px"><a href="{SITE}" style="color:#ba0c2f">Open the SWNT Tracker</a> for 7-day stats, season averages and player views.</p>
+<p style="margin:16px 0 4px"><a href="{SITE}" style="color:#ba0c2f">Open the SWNT Tracker</a> for daily box stats, season averages, game logs and player views.</p>
 <p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p></div>"""
     return title, page
 
