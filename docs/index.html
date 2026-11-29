@@ -265,8 +265,12 @@ footer a { color: #ba0c2f; }
 .lg-av > b { place-self: center; font: 800 18px var(--display); color: rgba(255,255,255,.8); }
 .lg-av.lg { width: 58px; height: 58px; } .lg-av.lg i { width: 24px; height: 24px; } .lg-av.lg i img { width: 18px; height: 18px; }
 .lg-av.sm { width: 30px; height: 30px; } .lg-av.sm i { width: 15px; height: 15px; right: -3px; bottom: -2px; } .lg-av.sm i img { width: 11px; height: 11px; }
-.lg-av.xs { width: 26px; height: 26px; } .lg-av.xs i { display: none; }
-.lg-nm { display: inline-flex; align-items: center; gap: 9px; }
+.lg-av.xs { width: 28px; height: 28px; }
+.lg-av i { position: absolute; right: -4px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.lg-av i img { width: 13px; height: 13px; object-fit: contain; }
+.lg-av.sm i { width: 16px; height: 16px; right: -4px; bottom: -3px; } .lg-av.sm i img { width: 11px; height: 11px; }
+.lg-av.xs i { width: 15px; height: 15px; right: -4px; bottom: -3px; } .lg-av.xs i img { width: 10px; height: 10px; }
+.lg-nm { display: inline-flex; align-items: center; gap: 11px; }
 
 /* hero + week leaders */
 .lg-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; margin-bottom: 30px; align-items: stretch; }
@@ -340,7 +344,7 @@ footer a { color: #ba0c2f; }
 .lg-tm > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lg-board .lead .lg-tm { display: flex; margin-top: 3px; }
 .lg-board .lead .lg-logo { width: 16px; height: 16px; }
-.lg-board li { grid-template-columns: auto minmax(0, 1fr) 16px 48px 34px; gap: 8px; }
+.lg-board li { grid-template-columns: auto minmax(0, 1fr) 60px 36px; gap: 9px; }
 .lg-board li .lg-logo { width: 16px; height: 16px; }
 
 /* section heading above each table */
@@ -876,9 +880,10 @@ function thead(lead, sort, attr) {
 const cmp = (sort) => (a, b) => { const k = sort.k, x = a[k], y = b[k];
   return (typeof x === "string" ? String(x).localeCompare(String(y)) : (x ?? -1) - (y ?? -1)) * sort.dir || b.d.localeCompare(a.d); };
 const logoI = r => r.logo ? `<img class="lg-logo" src="${r.logo}" alt="">` : "";
-const avatar = (r, size = "") => `<span class="lg-av ${size}">${r.photo ? `<img src="${r.photo}" alt="">` : `<b>${esc(initials(r.name))}</b>`}</span>`;
-const nameTd = r => `<td class="l nm stick" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs")}<span>${esc(r.name)}</span></span></td>`;
-const teamTd = r => `<td class="l tm"><span class="lg-tm">${logoI(r)}<span>${esc(r.team)}</span></span></td>`;
+// headshot in a red disc; small ones carry the team logo as a corner badge
+const avatar = (r, size = "", badge = false) => `<span class="lg-av ${size}">${r.photo ? `<img src="${r.photo}" alt="">` : `<b>${esc(initials(r.name))}</b>`}${badge && r.logo ? `<i><img src="${r.logo}" alt=""></i>` : ""}</span>`;
+const nameTd = r => `<td class="l nm stick" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs", true)}<span>${esc(r.name)}</span></span></td>`;
+const teamTd = r => `<td class="l tm"><span class="lg-tm"><span>${esc(r.team)}</span></span></td>`;
 const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
 function gameTable(list) {
   const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
@@ -939,7 +944,7 @@ function board(title, list, key, d, unit) {
   const top = list[0], max = Math.max(...list.map(x => x[key])) || 1;
   return `<section class="lg-board"><h4>${title}</h4>
     <div class="lead" data-p="${top.slug}">${avatar(top, "lg")}<div><b>${esc(top.name)}</b><span class="lg-tm">${logoI(top)}<span>${esc(top.team)}</span></span></div><strong>${fmt(top[key], d)}<small>${unit}</small></strong></div>
-    <ol>${list.slice(1, 5).map(x => `<li data-p="${x.slug}">${avatar(x, "sm")}<span class="n">${esc(x.name)}</span>${logoI(x) || "<span></span>"}
+    <ol>${list.slice(1, 5).map(x => `<li data-p="${x.slug}">${avatar(x, "sm", true)}<span class="n">${esc(x.name)}</span>
       <span class="bar"><i style="width:${(100 * x[key] / max).toFixed(1)}%"></i></span><b>${fmt(x[key], d)}</b></li>`).join("")}</ol></section>`;
 }
 function boards(rows, label, minGp, cls = "") {
