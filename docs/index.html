@@ -330,6 +330,8 @@ footer a { color: #ba0c2f; }
 .lg-off span { color: #6c6064; }
 .lg-foot { margin-top: 26px; }
 .lg-lead { margin: -2px 0 12px; font-size: 15px; }
+.lg-solo { margin-bottom: 24px; }
+.lg-solo .lg-hero { grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); }
 .lg-head h2 small { display: block; font: 600 13px var(--mono); letter-spacing: .12em; color: #ba0c2f; margin-top: 8px; }
 @media (max-width: 1240px) { .lg-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
@@ -928,11 +930,11 @@ function perPlayer(rows) {
 /* ---- top section: hero + leader boards ---- */
 const oppTxt = r => `${r.ha === "@" ? "@" : "vs"} ${esc(r.oppn)}`;
 const shoot = r => `<span>FG <b>${r.fgm}-${r.fga}</b></span><span>3P <b>${r.tpm}-${r.tpa}</b></span><span>FT <b>${r.ftm}-${r.fta}</b></span><span><b>${r.min}</b> MIN</span>`;
-function hero(r) {
+function hero(r, label = "Performance of the week") {
   return `<section class="lg-hero" data-p="${r.slug}" tabindex="0">
     <div class="pic">${r.jersey ? `<span class="jn">${esc(r.jersey)}</span>` : ""}${r.photo ? `<img src="${r.photo}" alt="">` : `<b class="init">${esc(initials(r.name))}</b>`}</div>
     <div class="txt">
-      <div class="eb">Performance of the week</div>
+      <div class="eb">${label}</div>
       <h3>${esc(r.name)}</h3>
       <div class="ctx">${r.logo ? `<img src="${r.logo}" alt="">` : ""}${esc(r.team)} · <em class="${r.wl}">${r.wl} ${esc(r.sc)}</em> ${oppTxt(r)} · ${dfmt(r.d)} · ${esc(r.comp)}</div>
       <div class="line"><div><b>${r.pts}</b><span>PTS</span></div><div><b>${r.reb}</b><span>REB</span></div><div><b>${r.ast}</b><span>AST</span></div>
@@ -964,8 +966,9 @@ function renderYesterday() {
   const strip = `<div class="lg-strip"><div><b>${list.length}</b><span>games</span></div><div><b>${n}</b><span>players</span></div>
     <div><b>${list.filter(r => r.wl === "W").length}-${list.filter(r => r.wl === "L").length}</b><span>team record</span></div>
     <div><b>${by("international")} · ${by("ncaa")} · ${by("wnba")}</b><span>Intl · NCAA · WNBA</span></div></div>`;
+  const best = [...list].sort((a, b) => b.gs - a.gs)[0];  // best Hollinger game score, as for the weekly card
   const body = list.length
-    ? `<p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>`
+    ? `<div class="lg-solo">${hero(best, "Daily top performer")}</div><p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>`
       + section(`Box scores · ${dfmtY(yd)}`, "Same games as the daily email · Click a column to sort", gameTable(list, ySort, "data-yk"))
     : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. The International, NCAA and WNBA tabs have the last 7 days and full game logs.</span></div>`;
   $("#league").innerHTML = `<div class="lg-head"><h2>Yesterday<small>${dfmtY(yd)}</small></h2>${strip}</div>${body}
