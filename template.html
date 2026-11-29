@@ -841,7 +841,7 @@ function badges(r) {
   if (r.stl + r.blk >= 5) b.push([`${r.stl + r.blk} stocks`, "blue"]);
   return b.slice(0, 3).map(([t, c]) => `<span class="lg-badge ${c}">${esc(t)}</span>`).join("");
 }
-const SUBS = [["daily", "Last 7 days"], ["avg", "Season averages"], ["avgL", "By league"], ["avg7", "7-day averages"], ["log", "Game logs"]];
+const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"]];
 let lgTab = "international", lgSub = "daily", lgPlayer = "";
 let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 };  // averages tables / game tables
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
@@ -958,9 +958,7 @@ function renderLeague() {
   const el = $("#league"), rows = ROWS.filter(r => r.league === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
   const last = DATA.built, from = new Date(new Date(last) - 6 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter(r => r.d >= from);
-  if (lgSub === "avgL" && lgTab !== "international") lgSub = "avg";
-  const subs = SUBS.filter(([k]) => k !== "avgL" || lgTab === "international");
-  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${subs.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
+  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
   const nP = new Set(recent.map(r => r.slug)).size;
   const strip = `<div class="lg-strip"><div><b>${recent.length}</b><span>games · last 7 days</span></div><div><b>${nP}</b><span>players in action</span></div>
     <div><b>${recent.filter(r => r.wl === "W").length}-${recent.filter(r => r.wl === "L").length}</b><span>team record</span></div>
@@ -985,7 +983,7 @@ function renderLeague() {
     const src = lgSub === "avg7" ? recent : rows, av = averages(src);
     const label = lgSub === "avg7" ? "· 7 days" : "· season";
     body = av.length ? boards(src, label, lgSub === "avg7" ? 1 : 3)
-      + section(lgSub === "avg7" ? "Averages · last 7 days" : lgSub === "avgL" ? "Season averages · by league" : "Season averages", `Per game. ${sortNote}`, avgTable(av, lgSub === "avgL"))
+      + section(lgSub === "avg7" ? "Averages · last 7 days" : "Season averages", `Per game. ${sortNote}`, avgTable(av, false))
       : `<p class="lg-empty">No ${TABS[lgTab]} games in the last 7 days.</p>`;
   }
   el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}</h2>${strip}</div>${nav}${body}
