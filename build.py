@@ -9,6 +9,7 @@ writes a single self-contained HTML page (headshots/logos embedded as data URIs)
 """
 import base64, io, json, re, sys, datetime as dt
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
@@ -380,7 +381,8 @@ def main():
     # a league is in season if any game was played in the last week of data
     in_season = {lg: bool((data_date - box[box.league == lg].game_date.max()).days <= 7) for lg in ("NCAA", "WNBA")}
     payload = {
-        "built": dt.date.today().isoformat(), "data_through": str(data_date),
+        "built": dt.datetime.now(ZoneInfo("America/Toronto")).date().isoformat(),  # Toronto date: "yesterday" = built - 1 on the page and in the email
+        "data_through": str(data_date),
         "current": current, "in_season": in_season, "club_season": overseas.SEASON, "players": players,
     }
     logo_svg = (ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()
