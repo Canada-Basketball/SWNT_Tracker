@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scouting Report</title>
+<title>Detailed Player Profile</title>
 <link rel="icon" type="image/svg+xml" href="/*__CB_LOGO__*/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@ footer { margin-top: 36px; font-size: 12px; color: var(--muted); display: flex; 
 <div class="wrap">
   <div class="bar">
     <img src="/*__CB_LOGO__*/" alt="Canada Basketball">
-    <div class="t"><span>Canada Basketball · SWNT</span>Scouting Report</div>
+    <div class="t"><span>Canada Basketball · SWNT</span>Detailed Player Profile</div>
     <a class="back" href="./">← Player Watch</a>
     <button id="prev" aria-label="Previous player">←</button>
     <select id="pick" aria-label="Player"></select>
@@ -333,7 +333,7 @@ function show(p, key) {
   $("#pick").value = p.slug;
   $("#src").textContent = "Data: " + (p.sources || []).join(", ") + (prof ? " · percentiles from every " + (s.league === "NCAA" ? "NCAA" : "WNBA") + " box score this season" : "");
   window.history.replaceState(null, "", "#" + p.slug);
-  document.title = `${p.name} · Scouting Report`;
+  document.title = `${p.name} · Detailed Player Profile`;
 }
 $("#pick").innerHTML = P.slice().sort((a, b) => a.name.split(" ").pop().localeCompare(b.name.split(" ").pop()))
   .map(p => `<option value="${p.slug}">${esc(p.name)} · ${esc(p.seasons[0].short || p.seasons[0].team)}</option>`).join("");
