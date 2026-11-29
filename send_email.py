@@ -58,12 +58,14 @@ def eurobasket_status(today):
 def build():
     d = data()
     today = dt.datetime.now(ZoneInfo("America/Toronto")).date()
-    day = (today - dt.timedelta(days=1)).isoformat()
+    # "yesterday" = the day before the page was built, exactly as the site's Yesterday view counts it
+    day = (dt.date.fromisoformat(d["built"]) - dt.timedelta(days=1)).isoformat()
+    current = set(d["current"].values())
     rows = []
     for p in d["players"]:
         team_of = {s["key"]: s.get("short") or s.get("team") for s in p.get("seasons", [])}
         for g in p.get("games", []):
-            if g["d"] == day:
+            if g["d"] == day and (g["s"] in current or g["s"].endswith("|" + d["club_season"])):
                 rows.append((g["pts"], p["name"], g.get("team") or team_of.get(g["s"], ""), league(g["s"]), g))
     rows.sort(key=lambda r: -r[0])
     th = "padding:6px 8px;background:#85091e;color:#fff;font:600 11px Arial;text-align:right"
@@ -87,7 +89,7 @@ def build():
 <h2 style="font:700 20px Arial;color:#ba0c2f;margin:0 0 6px">{title}</h2>
 {alert}<p style="margin:0 0 12px">{lead}</p>
 {f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
-<p style="margin:16px 0 4px"><a href="{SITE}" style="color:#ba0c2f">Open the SWNT Tracker</a> for daily box stats, season averages, game logs and player views.</p>
+<p style="margin:16px 0 4px"><a href="{SITE}#yesterday" style="color:#ba0c2f">See these games on the SWNT Tracker</a>, plus 7-day stats, season averages, game logs and player views.</p>
 <p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p></div>"""
     return title, page
 

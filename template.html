@@ -329,6 +329,7 @@ footer a { color: #ba0c2f; }
 .lg-off b { font: 800 22px var(--display); text-transform: uppercase; }
 .lg-off span { color: #6c6064; }
 .lg-foot { margin-top: 26px; }
+.lg-lead { margin: -2px 0 12px; font-size: 15px; }
 @media (max-width: 1240px) { .lg-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .lg-boards, .lg-boards.wk { grid-template-columns: minmax(0, 1fr); }
@@ -843,7 +844,7 @@ function badges(r) {
 }
 const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"], ["yday", "Yesterday"]];
 let lgTab = "international", lgSub = "daily", lgPlayer = "";
-let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 };  // averages tables / game tables
+let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 }, ySort = { k: "pts", dir: -1 };  // averages / game tables / yesterday
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
 const tsS = x => x.fga || x.fta ? fmt(50 * x.pts / (x.fga + 0.44 * x.fta)) : "–";
 // heat chips on PTS / TRB / AST
@@ -885,15 +886,15 @@ const avatar = (r, size = "", badge = false) => `<span class="lg-av ${size}">${r
 const nameTd = r => `<td class="l nm stick" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs", true)}<span>${esc(r.name)}</span></span></td>`;
 const teamTd = r => `<td class="l tm"><span class="lg-tm"><span>${esc(r.team)}</span></span></td>`;
 const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
-function gameTable(list) {
+function gameTable(list, sort = gSort, attr = "data-gk") {
   const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
-  const rows = [...list].sort(cmp(gSort)), byDate = gSort.k === "d";
+  const rows = [...list].sort(cmp(sort)), byDate = sort.k === "d";
   let day = "", trs = "";
   rows.forEach(r => {
     if (byDate && r.d !== day) { day = r.d; trs += `<tr class="day"><td class="stick" colspan="1">${dfmtY(r.d)}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
     trs += `<tr>${nameTd(r)}<td class="l dt">${dfmt(r.d)}</td>${teamTd(r)}<td class="l op">${r.ha === "@" ? "@ " : ""}${esc(r.oppn)}</td><td class="l">${esc(r.comp)}</td>${resTd(r)}${statTds(r, 0)}</tr>`;
   });
-  return `<div class="lg-scroll"><table class="lgt">${thead(lead, gSort, "data-gk")}<tbody>${trs}</tbody></table></div>`;
+  return `<div class="lg-scroll"><table class="lgt">${thead(lead, sort, attr)}<tbody>${trs}</tbody></table></div>`;
 }
 function averages(rows) {
   const by = {};
@@ -976,10 +977,12 @@ function renderLeague() {
         + section("Box scores · last 7 days", sortNote, gameTable(recent));
     }
   } else if (lgSub === "yday") {
-    // "yesterday" = the day before the page was built (the daily build runs early morning, Toronto time)
-    const yd = new Date(new Date(DATA.built) - 864e5).toISOString().slice(0, 10), list = rows.filter(r => r.d === yd);
-    body = list.length ? section(`Yesterday · ${dfmtY(yd)} · ${list.length} game${list.length === 1 ? "" : "s"}`, sortNote, gameTable(list))
-      : `<div class="lg-off"><b>No ${TABS[lgTab]} games yesterday</b><span>${dfmtY(yd)}. ${rows[0] ? `Most recent game: ${dfmtY(rows[0].d)}. ` : ""}See Last 7 days or Game logs.</span></div>`;
+    // Same games as the daily email: every league, the day before the page was built (Toronto date), by points
+    const yd = new Date(new Date(DATA.built) - 864e5).toISOString().slice(0, 10), list = ROWS.filter(r => r.d === yd);
+    const top = [...list].sort((a, b) => b.pts - a.pts)[0];
+    const lead = list.length ? `<p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>` : "";
+    body = list.length ? section(`Yesterday · ${dfmtY(yd)}`, `All leagues · same games as the daily email · ${sortNote}`, lead + gameTable(list, ySort, "data-yk"))
+      : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. See Last 7 days or Game logs for recent games.</span></div>`;
   } else if (lgSub === "log") {
     const list = rows.filter(r => !lgPlayer || r.slug === lgPlayer);
     const pick = `<select id="lgp" aria-label="Player"><option value="">All players</option>${[...new Map(rows.map(r => [r.slug, r.name]))].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${s}"${s === lgPlayer ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
@@ -998,6 +1001,7 @@ $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
   const sortBy = (cur, k) => ({ k, dir: cur.k === k ? -cur.dir : (["name", "team", "comp", "oppn"].includes(k) ? 1 : -1) });
   const gh = e.target.closest("th[data-gk]"); if (gh) { gSort = sortBy(gSort, gh.dataset.gk); return renderLeague(); }
+  const yh = e.target.closest("th[data-yk]"); if (yh) { ySort = sortBy(ySort, yh.dataset.yk); return renderLeague(); }
   const h = e.target.closest("th[data-k]"); if (h) { lgSort = sortBy(lgSort, h.dataset.k); return renderLeague(); }
   const n = e.target.closest("[data-p]"); if (n) location.hash = "#" + n.dataset.p;
 });
@@ -1013,6 +1017,7 @@ function fromHash() {
   const h = location.hash.slice(1), p = P.find(x => x.slug === h);
   if (p) { showTab("watch"); openPlayer(p); return; }
   closePlayer();
+  if (h === "yesterday") { lgSub = "yday"; return showTab("international"); }  // the daily email links here
   showTab(TABS[h] || h === "watch" ? h : "international");
 }
 addEventListener("hashchange", fromHash);
