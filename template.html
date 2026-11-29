@@ -248,7 +248,7 @@ footer a { color: #ba0c2f; }
 .lg-empty { padding: 30px 0; color: #6c6064; }
 .report-in { display: inline-block; margin-top: 8px; font-weight: 600; color: #ba0c2f; text-decoration: none; }
 .report-in:hover { text-decoration: underline; }
-/* ---- league tabs: feed + hero + leader boards (Player Watch styles above are untouched) ---- */
+/* ---- league tabs: hero + leader boards + box-score tables (Player Watch styles above are untouched) ---- */
 .lg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; margin: 4px 0 18px; }
 .lg-head h2 { font: 800 clamp(40px, 5vw, 60px)/.9 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .005em; }
 .lg-strip { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--glass-line); border-radius: 12px; overflow: hidden; background: #fff; }
@@ -258,16 +258,11 @@ footer a { color: #ba0c2f; }
 .lg-strip span { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #6c6064; }
 .lg-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
 .lg-nav .lg-sub { padding: 0; }
-.lg-mode { display: inline-flex; border: 1px solid var(--glass-line); border-radius: 999px; padding: 3px; background: #f6f1f2; }
-.lg-mode button { font: 600 12.5px var(--body); border: 0; background: none; padding: 6px 14px; border-radius: 999px; cursor: pointer; color: #6c6064; }
-.lg-mode button[aria-pressed="true"] { background: #fff; color: #1b1517; box-shadow: 0 1px 3px rgba(40,10,14,.15); }
 
 /* avatar: headshot in a red disc, club/school logo badge */
 .lg-av { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #c8102e, #6e0a1b); display: inline-grid; place-items: end center; }
 .lg-av > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 50%; }
 .lg-av > b { place-self: center; font: 800 18px var(--display); color: rgba(255,255,255,.8); }
-.lg-av i { position: absolute; right: -4px; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-.lg-av i img { width: 16px; height: 16px; object-fit: contain; }
 .lg-av.lg { width: 58px; height: 58px; } .lg-av.lg i { width: 24px; height: 24px; } .lg-av.lg i img { width: 18px; height: 18px; }
 .lg-av.sm { width: 30px; height: 30px; } .lg-av.sm i { width: 15px; height: 15px; right: -3px; bottom: -2px; } .lg-av.sm i img { width: 11px; height: 11px; }
 .lg-av.xs { width: 26px; height: 26px; } .lg-av.xs i { display: none; }
@@ -316,30 +311,6 @@ footer a { color: #ba0c2f; }
 .lg-board li b { font: 700 15px var(--display); text-align: right; font-variant-numeric: tabular-nums; }
 .lg-board .lead:hover b, .lg-board li:hover .n { color: #ba0c2f; }
 
-/* game feed */
-.lg-day { display: flex; align-items: baseline; gap: 12px; font: 800 22px/1 var(--display); text-transform: uppercase; margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--glass-line); }
-.lg-day span { font: 500 11px var(--mono); letter-spacing: .1em; color: #6c6064; }
-.lg-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
-.lg-card { position: relative; background: #fff; border: 1px solid #ece5e6; border-radius: 14px; padding: 14px 16px 14px 19px; cursor: pointer; overflow: hidden;
-  box-shadow: 0 1px 3px rgba(40,10,14,.06), 0 8px 22px rgba(40,10,14,.07); transition: transform .16s ease, box-shadow .16s ease; display: flex; flex-direction: column; gap: 12px; }
-.lg-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #c9bfc1; }
-.lg-card.W::before { background: #1f7a4d; }
-.lg-card:hover { transform: translateY(-3px); box-shadow: 0 2px 6px rgba(40,10,14,.1), 0 16px 34px rgba(40,10,14,.14); }
-.lg-card header { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.lg-card .who { flex: 1; min-width: 0; }
-.lg-card .who b { display: block; font: 800 20px/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lg-card .who span { font-size: 12px; color: #6c6064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 3px; }
-.lg-card .res { text-align: right; font: 700 15px var(--display); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lg-card .res span { display: block; font: 400 11.5px var(--body); color: #6c6064; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
-.lg-card .res em, .lg-hero .ctx em { font-style: normal; }
-.lg-card .res em.W { color: #1f7a4d; } .lg-card .res em.L { color: #8b7f82; }
-.lg-card .big { display: grid; grid-template-columns: 1fr 1fr 1fr .72fr .72fr .72fr; align-items: end; background: #faf6f7; border-radius: 10px; padding: 10px 6px 8px; }
-.lg-card .big div { text-align: center; border-left: 1px solid #ece5e6; }
-.lg-card .big div:first-child { border-left: 0; }
-.lg-card .big b { display: block; font: 800 34px/1 var(--display); font-variant-numeric: tabular-nums; }
-.lg-card .big div:first-child b { color: #ba0c2f; }
-.lg-card .big .sm b { font-size: 21px; color: #4a4043; }
-.lg-card .big span { font: 500 10px var(--mono); letter-spacing: .08em; color: #6c6064; }
 .shoot { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 12px var(--mono); color: #6c6064; }
 .shoot b { color: #1b1517; font-weight: 500; }
 .bdg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -354,19 +325,72 @@ footer a { color: #ba0c2f; }
 .lg-off b { font: 800 22px var(--display); text-transform: uppercase; }
 .lg-off span { color: #6c6064; }
 .lg-foot { margin-top: 26px; }
-.lgt td.nm { padding-block: 5px; }
-@media (prefers-reduced-motion: reduce) { .lg-card { transition: none; } .lg-card:hover { transform: none; } }
 @media (max-width: 1240px) { .lg-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .lg-boards, .lg-boards.wk { grid-template-columns: minmax(0, 1fr); }
   .lg-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .lg-hero .pic { height: 220px; }
   .lg-hero .txt { padding: 4px 18px 20px; }
-  .lg-feed { grid-template-columns: minmax(0, 1fr); }
   .lg-strip { width: 100%; } .lg-strip div { flex: 1 1 45%; min-width: 0; padding: 8px 12px; }
   .lg-strip div:nth-child(3) { border-left: 0; } .lg-strip div:nth-child(n+3) { border-top: 1px solid var(--glass-line); }
-  .lg-card .big b { font-size: 28px; } .lg-card .big .sm b { font-size: 18px; }
 }
+/* logos sit beside the team name, not on the headshot */
+.lg-logo { width: 18px; height: 18px; object-fit: contain; flex: none; vertical-align: middle; }
+.lg-tm { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.lg-tm > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-board .lead .lg-tm { display: flex; margin-top: 3px; }
+.lg-board .lead .lg-logo { width: 16px; height: 16px; }
+.lg-board li { grid-template-columns: auto minmax(0, 1fr) 16px 48px 34px; gap: 8px; }
+.lg-board li .lg-logo { width: 16px; height: 16px; }
+
+/* section heading above each table */
+.lg-sec { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 30px 0 12px; }
+.lg-sec h3 { font: 800 24px/1 var(--display); text-transform: uppercase; margin: 0; }
+.lg-sec > span { display: inline-flex; align-items: center; gap: 12px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #6c6064; }
+.lg-sec select { font: 500 13px var(--body); text-transform: none; letter-spacing: 0; color: #1b1517; background: #fff; border: 1px solid var(--glass-line); border-radius: 8px; padding: 7px 10px; }
+
+/* box-score table */
+.lg-scroll { overflow: auto; border: 1px solid #ece5e6; border-radius: 14px; max-height: 80vh; background: #fff;
+  box-shadow: 0 1px 3px rgba(40,10,14,.06), 0 10px 26px rgba(40,10,14,.07); }
+.lgt { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 13px var(--body); font-variant-numeric: tabular-nums; }
+.lgt th { position: sticky; z-index: 2; background: #1b1517; color: #fff; text-align: right; white-space: nowrap; padding: 0 8px; }
+.lgt thead tr.grp th { top: 0; height: 26px; background: #1b1517; font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ff8a9b; text-align: center; border-bottom: 0; }
+.lgt thead tr:not(.grp) th { top: 26px; height: 34px; background: #85091e; font: 600 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; user-select: none; border-bottom: 0; }
+.lgt thead tr:not(.grp) th:hover { background: #a50f28; }
+.lgt th.l, .lgt td.l { text-align: left; }
+.lgt th i { display: inline-block; width: 8px; margin-left: 3px; font-style: normal; opacity: .35; }
+.lgt th i::after { content: "↕"; font-size: 9px; }
+.lgt th[aria-sort] { background: #ba0c2f !important; text-decoration: none; }
+.lgt th[aria-sort] i { opacity: 1; }
+.lgt th[aria-sort="descending"] i::after { content: "↓"; }
+.lgt th[aria-sort="ascending"] i::after { content: "↑"; }
+.lgt th.gs, .lgt td.gs { border-left: 1px solid rgba(0,0,0,.08); }
+.lgt thead th.gs { border-left-color: rgba(255,255,255,.16); }
+.lgt td { padding: 6px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid #f1eaeb; color: #3a3134; }
+.lgt td.pc { color: #6c6064; }
+.lgt td.key { font-weight: 600; color: #1b1517; }
+.lgt tbody tr:hover td { background-color: #fbf4f5; }
+.lgt .stick { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #ece5e6; }
+.lgt thead .stick { z-index: 3; }
+.lgt thead tr.grp .stick { background: #1b1517; }
+.lgt thead tr:not(.grp) .stick { background: #85091e; }
+.lgt tbody tr:hover .stick { background: #fbf4f5; }
+.lgt tr.day td { background: #f6f0f1; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #85091e; padding: 7px 10px; border-bottom: 1px solid #ece5e6; }
+.lgt tr.day td.stick { background: #f6f0f1; }
+.lgt td.nm { font-weight: 600; color: #1b1517; cursor: pointer; padding-block: 4px; }
+.lgt td.nm:hover { color: #ba0c2f; }
+.lg-nm { display: inline-flex; align-items: center; gap: 9px; }
+.lgt td.dt { color: #6c6064; font: 400 12px var(--mono); }
+.lgt td.op { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.lgt td.tm .lg-tm { max-width: 190px; }
+.lgt td.l { padding-right: 14px; }
+.lg-res { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font: 700 11px var(--body); color: #fff; background: #9a8f92; }
+.lg-res.W { background: #1f7a4d; }
+.lgt td .sc { font: 400 12px var(--mono); color: #3a3134; }
+.lgt td [class^="chip-"] { display: inline-block; min-width: 30px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 700; }
+.chip-h1 { background: #fde3e7; color: #85091e; }
+.chip-h2 { background: #f08a9b; color: #4a0712; }
+.chip-h3 { background: #ba0c2f; color: #fff; }
 </style>
 </head>
 <body>
@@ -782,27 +806,27 @@ $("#sort").addEventListener("change", render);
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openPlayer(P.find(p => p.slug === c.dataset.slug)); });
 /* ---- league tabs (International / NCAA / WNBA): every game our players played this season ---- */
-/* Feed of game cards (ESPN/Sleeper style) with a "performance of the week" hero and leader boards;
-   the full Cohen-style box-score tables are one click away (Cards | Table). Player Watch is separate. */
+/* Top: "performance of the week" hero + leader boards. Below: sortable box-score tables (Cohen-style columns).
+   Player Watch is separate and untouched. */
 const TABS = { international: "International", ncaa: "NCAA", wnba: "WNBA" };
 const leagueOf = s => s.startsWith("NCAA-") ? "ncaa" : s.startsWith("WNBA-") ? "wnba" : "international";
 const isCurrent = s => s === DATA.current.NCAA || s === DATA.current.WNBA || s.endsWith("|" + DATA.club_season);
-const PBY = Object.fromEntries(P.map(p => [p.slug, p]));
 // Hollinger game score: one number for "how good was that game"
 const gmsc = g => g.pts + 0.4 * g.fgm - 0.7 * g.fga - 0.4 * (g.fta - g.ftm) + 0.7 * g.oreb + 0.3 * (g.reb - g.oreb)
   + g.stl + 0.7 * g.ast + 0.7 * g.blk - 0.4 * g.pf - g.tov;
+const ratios = a => { a.fgp = a.fga ? a.fgm / a.fga : -1; a.fg2p = a.fg2a ? a.fg2m / a.fg2a : -1; a.tpp = a.tpa ? a.tpm / a.tpa : -1;
+  a.ftp = a.fta ? a.ftm / a.fta : -1; a.efg = a.fga ? (a.fgm + 0.5 * a.tpm) / a.fga : -1;
+  a.ts = a.fga || a.fta ? a.pts / (2 * (a.fga + 0.44 * a.fta)) : -1; return a; };
 const ROWS = P.flatMap(p => p.games.filter(g => isCurrent(g.s)).map(g => {
   const se = p.seasons.find(x => x.key === g.s || (x.parts || []).includes(g.s)) || {};
   const lg = leagueOf(g.s), comp = lg === "international" ? g.s.split("|")[0] : TABS[lg];
-  return { ...g, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg, comp,
-    photo: p.photo, logo: g.logo || se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey,
-    fg2m: g.fgm - g.tpm, fg2a: g.fga - g.tpa, dreb: g.reb - g.oreb, gs: gmsc(g) };
+  return ratios({ ...g, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg, comp,
+    photo: p.photo, logo: g.logo || se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey, oppn: g.oppab || g.opp,
+    fg2m: g.fgm - g.tpm, fg2a: g.fga - g.tpa, dreb: g.reb - g.oreb, gs: gmsc(g) });
 }));
 // season-high points per player per league, for the "Season high" badge
-const HIGH = {};
-ROWS.forEach(r => { const k = r.slug + "|" + r.league; HIGH[k] = Math.max(HIGH[k] || 0, r.pts); });
-const NGAMES = {};
-ROWS.forEach(r => { const k = r.slug + "|" + r.league; NGAMES[k] = (NGAMES[k] || 0) + 1; });
+const HIGH = {}, NGAMES = {};
+ROWS.forEach(r => { const k = r.slug + "|" + r.league; HIGH[k] = Math.max(HIGH[k] || 0, r.pts); NGAMES[k] = (NGAMES[k] || 0) + 1; });
 function badges(r) {
   const b = [], tens = [r.pts, r.reb, r.ast, r.stl, r.blk].filter(v => v >= 10).length;
   if (tens >= 3) b.push(["Triple-double", "gold"]); else if (tens === 2) b.push(["Double-double", "gold"]);
@@ -810,35 +834,79 @@ function badges(r) {
   if (r.pts >= 20) b.push([`${r.pts} PTS`, "red"]);
   if (r.tpm >= 4) b.push([`${r.tpm} threes`, "blue"]);
   if (r.ast >= 8 && tens < 2) b.push([`${r.ast} AST`, "green"]);
-  if (r.fga >= 8 && r.pts / (2 * (r.fga + 0.44 * r.fta)) >= 0.7) b.push(["Efficient", "green"]);
   if (r.stl + r.blk >= 5) b.push([`${r.stl + r.blk} stocks`, "blue"]);
   return b.slice(0, 3).map(([t, c]) => `<span class="lg-badge ${c}">${esc(t)}</span>`).join("");
 }
 const SUBS = [["daily", "Last 7 days"], ["avg", "Season averages"], ["avgL", "By league"], ["avg7", "7-day averages"], ["log", "Game logs"]];
-let lgTab = "international", lgSub = "daily", lgSort = { k: "pts", dir: -1 }, lgPlayer = "", lgMode = "cards";
+let lgTab = "international", lgSub = "daily", lgPlayer = "";
+let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 };  // averages tables / game tables
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
-const heat = (v, steps) => v >= steps[2] ? "var(--h5)" : v >= steps[1] ? "var(--h4)" : v >= steps[0] ? "var(--h3)" : "";
-const ink = (v, steps) => v >= steps[1] ? "#fff" : "inherit";
-const HEAT = { pts: [10, 15, 20], reb: [5, 8, 10], ast: [3, 5, 7] };
-const cell = (k, v, d = 0) => { const st = HEAT[k]; const bg = st ? heat(v, st) : "";
-  return `<td${bg ? ` class="hot" style="background:${bg};color:${ink(v, st)}"` : ""}>${typeof v === "number" ? fmt(v, d) : v}</td>`; };
-const STAT_TH = ["MIN","PTS","FGM","FGA","FG%","2P","2PA","2P%","3P","3PA","3P%","FTM","FTA","FT%","ORB","DRB","TRB","AST","PF","TO","STL","BLK","eFG%","TS%"];
-const STAT_K = ["min","pts","fgm","fga","fgp","fg2m","fg2a","fg2p","tpm","tpa","tpp","ftm","fta","ftp","oreb","dreb","reb","ast","pf","tov","stl","blk","efg","ts"];
 const tsS = x => x.fga || x.fta ? fmt(50 * x.pts / (x.fga + 0.44 * x.fta)) : "–";
-const statCells = (x, d) => [cell("min", x.min, d), cell("pts", x.pts, d), cell("", x.fgm, d), cell("", x.fga, d), `<td>${pctS(x.fgm, x.fga)}</td>`,
-  cell("", x.fg2m, d), cell("", x.fg2a, d), `<td>${pctS(x.fg2m, x.fg2a)}</td>`, cell("", x.tpm, d), cell("", x.tpa, d), `<td>${pctS(x.tpm, x.tpa)}</td>`,
-  cell("", x.ftm, d), cell("", x.fta, d), `<td>${pctS(x.ftm, x.fta)}</td>`, cell("", x.oreb, d), cell("", x.dreb, d), cell("reb", x.reb, d),
-  cell("ast", x.ast, d), cell("", x.pf, d), cell("", x.tov, d), cell("", x.stl, d), cell("", x.blk, d),
-  `<td>${pctS(x.fgm + 0.5 * x.tpm, x.fga)}</td>`, `<td>${tsS(x)}</td>`].join("");
+// heat chips on PTS / TRB / AST
+const HEAT = { pts: [10, 15, 20], reb: [5, 8, 10], ast: [3, 5, 7] };
+const heatCls = (k, v) => { const st = HEAT[k]; return !st ? "" : v >= st[2] ? "h3" : v >= st[1] ? "h2" : v >= st[0] ? "h1" : ""; };
+// columns, in groups (a divider before each group)
+const GROUPS = [["", ["min", "pts"]], ["FG", ["fgm", "fga", "fgp"]], ["2PT", ["fg2m", "fg2a", "fg2p"]], ["3PT", ["tpm", "tpa", "tpp"]],
+  ["FT", ["ftm", "fta", "ftp"]], ["Rebounds", ["oreb", "dreb", "reb"]], ["", ["ast", "stl", "blk", "tov", "pf"]], ["Efficiency", ["efg", "ts"]]];
+const LABEL = { min: "MIN", pts: "PTS", fgm: "M", fga: "A", fgp: "%", fg2m: "M", fg2a: "A", fg2p: "%", tpm: "M", tpa: "A", tpp: "%",
+  ftm: "M", fta: "A", ftp: "%", oreb: "OFF", dreb: "DEF", reb: "TRB", ast: "AST", stl: "STL", blk: "BLK", tov: "TO", pf: "PF", efg: "eFG%", ts: "TS%" };
+const TIP = { fgm: "Field goals made", fga: "Field goals attempted", fgp: "Field goal %", fg2m: "2-pointers made", fg2a: "2-pointers attempted", fg2p: "2-point %",
+  tpm: "3-pointers made", tpa: "3-pointers attempted", tpp: "3-point %", ftm: "Free throws made", fta: "Free throws attempted", ftp: "Free throw %",
+  oreb: "Offensive rebounds", dreb: "Defensive rebounds", reb: "Total rebounds", efg: "Effective FG%", ts: "True shooting %" };
+const PCT = { fgp: ["fgm", "fga"], fg2p: ["fg2m", "fg2a"], tpp: ["tpm", "tpa"], ftp: ["ftm", "fta"] };
+const BOX_COLS = GROUPS.flatMap(([, ks]) => ks.map((k, i) => ({ k, start: i === 0 })));
+function statTds(x, d) {
+  return BOX_COLS.map(({ k, start }) => {
+    let v;
+    if (PCT[k]) v = pctS(x[PCT[k][0]], x[PCT[k][1]]);
+    else if (k === "efg") v = pctS(x.fgm + 0.5 * x.tpm, x.fga);
+    else if (k === "ts") v = tsS(x);
+    else v = fmt(x[k], d);
+    const h = heatCls(k, x[k]), cls = [start ? "gs" : "", PCT[k] || k === "efg" || k === "ts" ? "pc" : "", ["pts", "reb", "ast"].includes(k) ? "key" : ""].filter(Boolean).join(" ");
+    return `<td${cls ? ` class="${cls}"` : ""}>${h ? `<span class="chip-${h}">${v}</span>` : v}</td>`;
+  }).join("");
+}
+// two header rows: column groups, then sortable column labels
+function thead(lead, sort, attr) {
+  const sortTh = (label, key, cls = "", tip = "") => `<th class="${cls}" ${attr}="${key}"${tip ? ` title="${tip}"` : ""}${sort.k === key ? ` aria-sort="${sort.dir < 0 ? "descending" : "ascending"}"` : ""}>${label}<i></i></th>`;
+  const g1 = `<tr class="grp"><th class="l stick" colspan="1"></th>${lead.length > 1 ? `<th class="l" colspan="${lead.length - 1}"></th>` : ""}${GROUPS.map(([t, ks]) => `<th colspan="${ks.length}" class="gs">${t}</th>`).join("")}</tr>`;
+  const g2 = `<tr>${lead.map(([t, k], i) => sortTh(t, k, "l" + (i === 0 ? " stick" : ""))).join("")}${BOX_COLS.map(({ k, start }) => sortTh(LABEL[k], k, start ? "gs" : "", TIP[k] || "")).join("")}</tr>`;
+  return `<thead>${g1}${g2}</thead>`;
+}
+const cmp = (sort) => (a, b) => { const k = sort.k, x = a[k], y = b[k];
+  return (typeof x === "string" ? String(x).localeCompare(String(y)) : (x ?? -1) - (y ?? -1)) * sort.dir || b.d.localeCompare(a.d); };
+const logoI = r => r.logo ? `<img class="lg-logo" src="${r.logo}" alt="">` : "";
+const avatar = (r, size = "") => `<span class="lg-av ${size}">${r.photo ? `<img src="${r.photo}" alt="">` : `<b>${esc(initials(r.name))}</b>`}</span>`;
+const nameTd = r => `<td class="l nm stick" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs")}<span>${esc(r.name)}</span></span></td>`;
+const teamTd = r => `<td class="l tm"><span class="lg-tm">${logoI(r)}<span>${esc(r.team)}</span></span></td>`;
+const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
+function gameTable(list) {
+  const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
+  const rows = [...list].sort(cmp(gSort)), byDate = gSort.k === "d";
+  let day = "", trs = "";
+  rows.forEach(r => {
+    if (byDate && r.d !== day) { day = r.d; trs += `<tr class="day"><td class="stick" colspan="1">${dfmtY(r.d)}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
+    trs += `<tr>${nameTd(r)}<td class="l dt">${dfmt(r.d)}</td>${teamTd(r)}<td class="l op">${r.ha === "@" ? "@ " : ""}${esc(r.oppn)}</td><td class="l">${esc(r.comp)}</td>${resTd(r)}${statTds(r, 0)}</tr>`;
+  });
+  return `<div class="lg-scroll"><table class="lgt">${thead(lead, gSort, "data-gk")}<tbody>${trs}</tbody></table></div>`;
+}
 function averages(rows) {
   const by = {};
   rows.forEach(r => { const k = r.slug + "|" + r.comp; (by[k] = by[k] || []).push(r); });
   return Object.values(by).map(gs => { const n = gs.length, a = { name: gs[0].name, slug: gs[0].slug, team: gs[0].team, comp: gs[0].comp, gp: n,
-      photo: gs[0].photo, logo: gs[0].logo };
+      photo: gs[0].photo, logo: gs[0].logo, d: "" };
     ["min","pts","fgm","fga","fg2m","fg2a","tpm","tpa","ftm","fta","oreb","dreb","reb","ast","pf","tov","stl","blk"].forEach(k => a[k] = gs.reduce((s, g) => s + (g[k] || 0), 0) / n);
-    a.fgp = a.fga ? a.fgm / a.fga : -1; a.fg2p = a.fg2a ? a.fg2m / a.fg2a : -1; a.tpp = a.tpa ? a.tpm / a.tpa : -1; a.ftp = a.fta ? a.ftm / a.fta : -1;
-    a.efg = a.fga ? (a.fgm + 0.5 * a.tpm) / a.fga : -1; a.ts = a.fga || a.fta ? a.pts / (2 * (a.fga + 0.44 * a.fta)) : -1;
-    return a; });
+    return ratios(a); });
+}
+function avgTable(av, grouped) {
+  const lead = [["Player", "name"], ["Team", "team"], ["League", "comp"], ["GP", "gp"]];
+  av.sort((a, b) => (grouped ? a.comp.localeCompare(b.comp) : 0) || cmp(lgSort)(a, b));
+  let grp = "", trs = "";
+  av.forEach(a => {
+    if (grouped && a.comp !== grp) { grp = a.comp; trs += `<tr class="day"><td class="stick">${esc(a.comp)}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
+    trs += `<tr>${nameTd(a)}${teamTd(a)}<td class="l">${esc(a.comp)}</td><td>${a.gp}</td>${statTds(a, 1)}</tr>`;
+  });
+  return `<div class="lg-scroll"><table class="lgt">${thead(lead, lgSort, "data-k")}<tbody>${trs}</tbody></table></div>`;
 }
 // per-player averages across all of a tab's competitions (for the leader boards)
 function perPlayer(rows) {
@@ -846,24 +914,13 @@ function perPlayer(rows) {
   rows.forEach(r => (by[r.slug] = by[r.slug] || []).push(r));
   return Object.values(by).map(gs => { const n = gs.length, s = k => gs.reduce((t, g) => t + (g[k] || 0), 0);
     return { slug: gs[0].slug, name: gs[0].name, team: gs[0].team, photo: gs[0].photo, logo: gs[0].logo, gp: n,
-      pts: s("pts") / n, reb: s("reb") / n, ast: s("ast") / n, stl: s("stl") / n, blk: s("blk") / n, tpm: s("tpm") / n,
+      pts: s("pts") / n, reb: s("reb") / n, ast: s("ast") / n,
       ts: s("fga") + s("fta") ? 100 * s("pts") / (2 * (s("fga") + 0.44 * s("fta"))) : 0, fga: s("fga") }; });
 }
 
-/* ---- pieces ---- */
-const avatar = (r, size = "") => `<span class="lg-av ${size}">${r.photo ? `<img src="${r.photo}" alt="">` : `<b>${esc(initials(r.name))}</b>`}${r.logo ? `<i><img src="${r.logo}" alt=""></i>` : ""}</span>`;
-const oppTxt = r => `${r.ha === "@" ? "@" : "vs"} ${esc(r.oppab || r.opp)}`;
+/* ---- top section: hero + leader boards ---- */
+const oppTxt = r => `${r.ha === "@" ? "@" : "vs"} ${esc(r.oppn)}`;
 const shoot = r => `<span>FG <b>${r.fgm}-${r.fga}</b></span><span>3P <b>${r.tpm}-${r.tpa}</b></span><span>FT <b>${r.ftm}-${r.fta}</b></span><span><b>${r.min}</b> MIN</span>`;
-function gameCard(r) {
-  return `<article class="lg-card ${r.wl}" data-p="${r.slug}" tabindex="0">
-    <header>${avatar(r)}<div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)} · ${esc(r.comp)}</span></div>
-      <div class="res"><em class="${r.wl}">${r.wl}</em> ${esc(r.sc)}<span>${oppTxt(r)}</span></div></header>
-    <div class="big"><div><b>${r.pts}</b><span>PTS</span></div><div><b>${r.reb}</b><span>REB</span></div><div><b>${r.ast}</b><span>AST</span></div>
-      <div class="sm"><b>${r.stl}</b><span>STL</span></div><div class="sm"><b>${r.blk}</b><span>BLK</span></div><div class="sm"><b>${r.tov}</b><span>TO</span></div></div>
-    <div class="shoot">${shoot(r)}</div>
-    ${badges(r) ? `<div class="bdg">${badges(r)}</div>` : ""}
-  </article>`;
-}
 function hero(r) {
   return `<section class="lg-hero" data-p="${r.slug}" tabindex="0">
     <div class="pic">${r.jersey ? `<span class="jn">${esc(r.jersey)}</span>` : ""}${r.photo ? `<img src="${r.photo}" alt="">` : `<b class="init">${esc(initials(r.name))}</b>`}</div>
@@ -881,22 +938,16 @@ function board(title, list, key, d, unit) {
   if (!list.length) return "";
   const top = list[0], max = Math.max(...list.map(x => x[key])) || 1;
   return `<section class="lg-board"><h4>${title}</h4>
-    <div class="lead" data-p="${top.slug}">${avatar(top, "lg")}<div><b>${esc(top.name)}</b><span>${esc(top.team)}</span></div><strong>${fmt(top[key], d)}<small>${unit}</small></strong></div>
-    <ol>${list.slice(1, 5).map(x => `<li data-p="${x.slug}">${avatar(x, "sm")}<span class="n">${esc(x.name)}</span>
+    <div class="lead" data-p="${top.slug}">${avatar(top, "lg")}<div><b>${esc(top.name)}</b><span class="lg-tm">${logoI(top)}<span>${esc(top.team)}</span></span></div><strong>${fmt(top[key], d)}<small>${unit}</small></strong></div>
+    <ol>${list.slice(1, 5).map(x => `<li data-p="${x.slug}">${avatar(x, "sm")}<span class="n">${esc(x.name)}</span>${logoI(x) || "<span></span>"}
       <span class="bar"><i style="width:${(100 * x[key] / max).toFixed(1)}%"></i></span><b>${fmt(x[key], d)}</b></li>`).join("")}</ol></section>`;
 }
-function boards(rows, label, minGp) {
+function boards(rows, label, minGp, cls = "") {
   const pp = perPlayer(rows).filter(x => x.gp >= minGp), by = k => [...pp].sort((a, b) => b[k] - a[k]);
   const ts = by("ts").filter(x => x.fga >= 5 * x.gp);
-  return `<div class="lg-boards">${board(`Points ${label}`, by("pts"), "pts", 1, "PPG")}${board(`Rebounds ${label}`, by("reb"), "reb", 1, "RPG")}${board(`Assists ${label}`, by("ast"), "ast", 1, "APG")}${board(`True shooting ${label}`, ts, "ts", 1, "TS%")}</div>`;
+  return `<div class="lg-boards ${cls}">${board(`Points ${label}`, by("pts"), "pts", 1, "PPG")}${board(`Rebounds ${label}`, by("reb"), "reb", 1, "RPG")}${board(`Assists ${label}`, by("ast"), "ast", 1, "APG")}${board(`True shooting ${label}`, ts, "ts", 1, "TS%")}</div>`;
 }
-const nameCell = r => `<td class="l nm" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs")}${esc(r.name)}</span></td>`;
-function boxTable(list) {
-  let day = "", trs = "";
-  list.forEach(r => { if (r.d !== day) { day = r.d; trs += `<tr class="day"><td colspan="${5 + STAT_TH.length}">${dfmtY(r.d)}</td></tr>`; }
-    trs += `<tr>${nameCell(r)}<td class="l">${esc(r.team)}</td><td class="l">${r.ha === "@" ? "@ " : ""}${esc(r.opp)}</td><td class="l">${esc(r.comp)}</td><td class="l">${r.wl} ${r.sc}</td>${statCells(r, 0)}</tr>`; });
-  return `<div class="lg-scroll"><table class="lgt"><thead><tr><th class="l">Name</th><th class="l">Team</th><th class="l">Opponent</th><th class="l">League</th><th class="l">Result</th>${STAT_TH.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${trs}</tbody></table></div>`;
-}
+const section = (title, note, html) => `<div class="lg-sec"><h3>${title}</h3>${note ? `<span>${note}</span>` : ""}</div>${html}`;
 
 function renderLeague() {
   const el = $("#league"), rows = ROWS.filter(r => r.league === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
@@ -904,42 +955,32 @@ function renderLeague() {
   const recent = rows.filter(r => r.d >= from);
   if (lgSub === "avgL" && lgTab !== "international") lgSub = "avg";
   const subs = SUBS.filter(([k]) => k !== "avgL" || lgTab === "international");
-  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${subs.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div>
-    ${lgSub === "daily" || lgSub === "log" ? `<div class="lg-mode" role="group" aria-label="Layout"><button data-mode="cards" aria-pressed="${lgMode === "cards"}">Cards</button><button data-mode="table" aria-pressed="${lgMode === "table"}">Table</button></div>` : ""}</div>`;
+  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${subs.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
   const nP = new Set(recent.map(r => r.slug)).size;
   const strip = `<div class="lg-strip"><div><b>${recent.length}</b><span>games · last 7 days</span></div><div><b>${nP}</b><span>players in action</span></div>
     <div><b>${recent.filter(r => r.wl === "W").length}-${recent.filter(r => r.wl === "L").length}</b><span>team record</span></div>
     <div><b>${recent.length ? fmt(recent.reduce((s, r) => s + r.pts, 0) / recent.length, 1) : "–"}</b><span>avg points</span></div></div>`;
+  const sortNote = "Click a column to sort";
   let body = "";
   if (!rows.length) body = `<p class="lg-empty">No ${TABS[lgTab]} games for our players this season yet.</p>`;
   else if (lgSub === "daily") {
     if (!recent.length) {
-      const lastD = rows[0].d;
-      body = `<div class="lg-off"><b>No ${TABS[lgTab]} games in the last 7 days</b><span>${lgTab === "wnba" && !DATA.in_season.WNBA ? "WNBA offseason. " : ""}Last game ${dfmtY(lastD)}. Season averages and game logs are in the tabs above.</span></div>`
+      body = `<div class="lg-off"><b>No ${TABS[lgTab]} games in the last 7 days</b><span>${lgTab === "wnba" && !DATA.in_season.WNBA ? "WNBA offseason. " : ""}Last game ${dfmtY(rows[0].d)}. Season averages and game logs are in the tabs above.</span></div>`
         + boards(rows, "· season", 3);
-    } else if (lgMode === "table") body = boxTable(recent);
-    else {
+    } else {
       const best = [...recent].sort((a, b) => b.gs - a.gs)[0];
-      const byDay = {};
-      recent.forEach(r => (byDay[r.d] = byDay[r.d] || []).push(r));
-      body = `<div class="lg-top">${hero(best)}${boards(recent, "· 7 days", 1).replace('class="lg-boards"', 'class="lg-boards wk"')}</div>`
-        + Object.entries(byDay).map(([d, gs]) => `<h3 class="lg-day">${dfmtY(d)}<span>${gs.length} game${gs.length > 1 ? "s" : ""}</span></h3><div class="lg-feed">${gs.map(gameCard).join("")}</div>`).join("");
+      body = `<div class="lg-top">${hero(best)}${boards(recent, "· 7 days", 1, "wk")}</div>`
+        + section("Box scores · last 7 days", sortNote, gameTable(recent));
     }
   } else if (lgSub === "log") {
     const list = rows.filter(r => !lgPlayer || r.slug === lgPlayer);
-    const pick = `<div class="lg-sub"><select id="lgp" aria-label="Player"><option value="">All players</option>${[...new Map(rows.map(r => [r.slug, r.name]))].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${s}"${s === lgPlayer ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></div>`;
-    if (lgMode === "table") body = pick + boxTable(list);
-    else { const byDay = {}; list.forEach(r => (byDay[r.d] = byDay[r.d] || []).push(r));
-      body = pick + Object.entries(byDay).map(([d, gs]) => `<h3 class="lg-day">${dfmtY(d)}<span>${gs.length} game${gs.length > 1 ? "s" : ""}</span></h3><div class="lg-feed">${gs.map(gameCard).join("")}</div>`).join(""); }
+    const pick = `<select id="lgp" aria-label="Player"><option value="">All players</option>${[...new Map(rows.map(r => [r.slug, r.name]))].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${s}"${s === lgPlayer ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+    body = section(`Game logs · ${list.length} game${list.length === 1 ? "" : "s"}`, `${pick} ${sortNote}`, gameTable(list));
   } else {
-    const src = lgSub === "avg7" ? recent : rows, av = averages(src), k = lgSort.k;
-    av.sort((a, b) => (lgSub === "avgL" ? a.comp.localeCompare(b.comp) : 0) || (typeof a[k] === "string" ? a[k].localeCompare(b[k]) : a[k] - b[k]) * lgSort.dir);
-    let grp = "";
-    const grpRow = a => { if (lgSub !== "avgL" || a.comp === grp) return ""; grp = a.comp; return `<tr class="day"><td colspan="${4 + STAT_TH.length}">${esc(a.comp)}</td></tr>`; };
-    const th = (h, key, l) => `<th${l ? ' class="l"' : ""} data-k="${key}"${key === k ? ` aria-sort="${lgSort.dir < 0 ? "descending" : "ascending"}"` : ""}>${h}</th>`;
-    body = av.length ? boards(src, lgSub === "avg7" ? "· 7 days" : "· season", lgSub === "avg7" ? 1 : 3)
-      + `<div class="lg-scroll"><table class="lgt"><thead><tr>${th("Name", "name", 1)}${th("Team", "team", 1)}${th("League", "comp", 1)}${th("GP", "gp")}${STAT_TH.map((h, i) => th(h, STAT_K[i])).join("")}</tr></thead><tbody>
-      ${av.map(a => `${grpRow(a)}<tr>${nameCell(a)}<td class="l">${esc(a.team)}</td><td class="l">${esc(a.comp)}</td><td>${a.gp}</td>${statCells(a, 1)}</tr>`).join("")}</tbody></table></div>`
+    const src = lgSub === "avg7" ? recent : rows, av = averages(src);
+    const label = lgSub === "avg7" ? "· 7 days" : "· season";
+    body = av.length ? boards(src, label, lgSub === "avg7" ? 1 : 3)
+      + section(lgSub === "avg7" ? "Averages · last 7 days" : lgSub === "avgL" ? "Season averages · by league" : "Season averages", `Per game. ${sortNote}`, avgTable(av, lgSub === "avgL"))
       : `<p class="lg-empty">No ${TABS[lgTab]} games in the last 7 days.</p>`;
   }
   el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}</h2>${strip}</div>${nav}${body}
@@ -947,8 +988,9 @@ function renderLeague() {
 }
 $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
-  const m = e.target.closest("[data-mode]"); if (m) { lgMode = m.dataset.mode; return renderLeague(); }
-  const h = e.target.closest("th[data-k]"); if (h) { const k = h.dataset.k; lgSort = { k, dir: lgSort.k === k ? -lgSort.dir : (k === "name" || k === "team" || k === "comp" ? 1 : -1) }; return renderLeague(); }
+  const sortBy = (cur, k) => ({ k, dir: cur.k === k ? -cur.dir : (["name", "team", "comp", "oppn"].includes(k) ? 1 : -1) });
+  const gh = e.target.closest("th[data-gk]"); if (gh) { gSort = sortBy(gSort, gh.dataset.gk); return renderLeague(); }
+  const h = e.target.closest("th[data-k]"); if (h) { lgSort = sortBy(lgSort, h.dataset.k); return renderLeague(); }
   const n = e.target.closest("[data-p]"); if (n) location.hash = "#" + n.dataset.p;
 });
 $("#league").addEventListener("keydown", e => { const n = e.target.closest("[data-p]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "#" + n.dataset.p; } });
