@@ -841,7 +841,7 @@ function badges(r) {
   if (r.stl + r.blk >= 5) b.push([`${r.stl + r.blk} stocks`, "blue"]);
   return b.slice(0, 3).map(([t, c]) => `<span class="lg-badge ${c}">${esc(t)}</span>`).join("");
 }
-const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"]];
+const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"], ["yday", "Yesterday"]];
 let lgTab = "international", lgSub = "daily", lgPlayer = "";
 let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 };  // averages tables / game tables
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
@@ -975,6 +975,11 @@ function renderLeague() {
       body = `<div class="lg-top">${hero(best)}${boards(recent, "· 7 days", 1, "wk")}</div>`
         + section("Box scores · last 7 days", sortNote, gameTable(recent));
     }
+  } else if (lgSub === "yday") {
+    // "yesterday" = the day before the page was built (the daily build runs early morning, Toronto time)
+    const yd = new Date(new Date(DATA.built) - 864e5).toISOString().slice(0, 10), list = rows.filter(r => r.d === yd);
+    body = list.length ? section(`Yesterday · ${dfmtY(yd)} · ${list.length} game${list.length === 1 ? "" : "s"}`, sortNote, gameTable(list))
+      : `<div class="lg-off"><b>No ${TABS[lgTab]} games yesterday</b><span>${dfmtY(yd)}. ${rows[0] ? `Most recent game: ${dfmtY(rows[0].d)}. ` : ""}See Last 7 days or Game logs.</span></div>`;
   } else if (lgSub === "log") {
     const list = rows.filter(r => !lgPlayer || r.slug === lgPlayer);
     const pick = `<select id="lgp" aria-label="Player"><option value="">All players</option>${[...new Map(rows.map(r => [r.slug, r.name]))].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${s}"${s === lgPlayer ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
