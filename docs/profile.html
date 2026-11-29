@@ -68,18 +68,26 @@ td.l, th.l { text-align: left; }
 
 /* panels */
 .dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 24px; align-items: start; }
-.sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; margin-top: 18px; align-items: start; }
-/* three columns on every laptop/desktop width, each stacking on its own so short sections leave no gaps */
-.sections .scol { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
-.sections .wide { grid-column: 1 / -1; }
-@media (max-width: 899px) { .sections { grid-template-columns: minmax(0, 1fr); } .sections .scol { display: contents; } }
-.sections .sec { min-width: 0; scroll-margin-top: 16px; }
-.sections .panel h2 { flex-wrap: wrap; white-space: nowrap; }
-.sections .panel h2 small { white-space: normal; flex: 1 1 180px; }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.jump button { font: 700 14px var(--display); letter-spacing: .05em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.jump button:hover { background: var(--red); border-color: var(--red); color: #fff; }
+/* boxed rows (below the stat strip): grey page, white boxes, light table headers, captions under titles */
+body { background: #f3f0f0; }
+.prow { display: grid; gap: 22px; margin-top: 22px; align-items: stretch; }
+.prow.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prow.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prow.n1 { grid-template-columns: minmax(0, 1fr); }
+.prow > .sec { min-width: 0; display: flex; }
+.prow .panel { flex: 1; min-width: 0; background: #fff; border-radius: 16px; padding: 18px 20px 16px; border: 1px solid #ece5e6;
+  box-shadow: 0 1px 2px rgba(40,10,14,.06), 0 6px 20px rgba(40,10,14,.06); }
+.prow .panel h2 { flex-direction: column; align-items: flex-start; gap: 4px; border: 0; padding-left: 0; }
+.prow .panel h2 small { text-align: left; font-size: 12px; }
+.prow th { background: transparent; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.prow td { border-bottom-color: #f0eaeb; }
+.prow .scroll { overflow-x: auto; }
+#sec-shots th, #sec-shots td { padding-left: 5px; padding-right: 5px; }
+#sec-splits th, #sec-splits td { padding-left: 4px; padding-right: 4px; font-size: 12px; }
+#sec-games .panel { display: flex; flex-direction: column; }
+#sec-games .bars { flex: 1; display: flex; align-items: center; }
+#sec-games .bars text { font-size: 13px; }
+@media (max-width: 899px) { .prow.n3, .prow.n2 { grid-template-columns: minmax(0, 1fr); } }
 .dash > .full { grid-column: 1 / -1; }
 .dash > .col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 @media (max-width: 1400px) { .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash > .col { display: contents; } }
@@ -342,7 +350,7 @@ function shotsPanel(p, s) {
   shots.forEach(([x, y, m]) => { const k = zoneOf(x, y); z[k].n++; z[k].m += m; });
   return `<section class="panel"><h2>Shot Profile <small>${shots.length} FGA charted · colour = FG% vs typical for that spot</small></h2>
     <div class="shots">${courtSVG(shots, { r: 1.35, maxY: 30, interactive: true })}</div>
-    <div class="scroll"><table class="num"><tr><th class="l">Zone</th><th>FGA</th><th>Share</th><th>FG%</th><th>Typical</th><th>vs typical</th></tr>
+    <div class="scroll"><table class="num"><tr><th class="l">Zone</th><th>FGA</th><th>Share</th><th>FG%</th><th>Avg</th><th>vs avg</th></tr>
     ${z.map((v, i) => { const pct = v.n ? 100 * v.m / v.n : null, diff = pct == null ? null : pct - ZONES[i][1];
       return `<tr><td class="l">${ZONES[i][0]}</td><td>${v.m}/${v.n}</td><td>${fmt(100 * v.n / shots.length, 0)}%</td><td>${fmt(pct)}</td><td>${ZONES[i][1]}%</td>
         <td>${diff == null ? "–" : `<span class="chip-d" style="background:var(${fgVar(diff)});color:${Math.abs(diff) >= 15 ? "#fff" : "var(--ink)"}">${diff > 0 ? "+" : ""}${fmt(diff, 0)}</span>`}</td></tr>`; }).join("")}
@@ -351,7 +359,7 @@ function shotsPanel(p, s) {
 function trend(p, s) {
   const gs = gamesFor(p, s).slice().reverse();
   if (!gs.length) return "";
-  const W = 560, H = 180, pl = 26, pr = 30, pt = 8, pb = 20, n = gs.length, bw = (W - pl - pr) / Math.max(n, 12);
+  const W = 560, H = 300, pl = 34, pr = 44, pt = 10, pb = 26, n = gs.length, bw = (W - pl - pr) / Math.max(n, 5);
   const top = Math.max(10, ...gs.map(g => g.pts)) * 1.1, y = v => pt + (H - pt - pb) * (1 - v / top), yt = v => pt + (H - pt - pb) * (1 - v / 100);
   const avg = gs.reduce((a, g) => a + g.pts, 0) / n;
   // rolling 5-game TS%
@@ -361,7 +369,7 @@ function trend(p, s) {
   const bars = gs.map((g, i) => `<rect class="bar" x="${(pl + i * bw + bw * .15).toFixed(1)}" y="${y(g.pts).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${(y(0) - y(g.pts)).toFixed(1)}" rx="2"
     data-tip="${dfmt(g.d)} ${g.ha} ${esc(g.opp)} (${g.wl} ${g.sc}): ${g.pts} PTS, ${g.fgm}-${g.fga} FG, ${g.min} min"/>`).join("");
   const grid = [0, .5, 1].map(f => `<line x1="${pl}" x2="${W - pr}" y1="${y(top * f / 1.1)}" y2="${y(top * f / 1.1)}"/><text x="${pl - 4}" y="${y(top * f / 1.1) + 3}" text-anchor="end">${Math.round(top * f / 1.1)}</text>`).join("");
-  return `<section class="panel"><h2>Game by Game <small>bars = points · line = rolling 5-game TS% (right axis)</small></h2><div class="bars">
+  return `<section class="panel"><h2>Game by Game <small>points per game · line = 5-game TS%</small></h2><div class="bars">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game"><g class="g">${grid}</g>${bars}
     <line class="avg" x1="${pl}" x2="${W - pr}" y1="${y(avg)}" y2="${y(avg)}"/><path class="ts" d="${line}"/>
     <text x="${W - pr + 4}" y="${yt(50) + 3}">50%</text><text x="${W - pr + 4}" y="${yt(100) + 3}">100%</text>
@@ -386,16 +394,13 @@ function similar(prof) {
   </table></div></section>`;
 }
 
-// three columns that stack independently (no gaps under short sections); Similar Players full width below.
-// On phones the columns dissolve and `order` restores the reading order of `secs`.
-const COLUMNS = [["skill", "games", "clutch"], ["pct", "history"], ["shots", "splits"]];
-// seasons without league-wide data (overseas): percentile profile is only a short note, so balance differently
-const COLUMNS_NOPROF = [["shots"], ["games", "pct"], ["splits", "history"]];
+// Rows of boxes: Skill · Percentile · Shot / Game by Game · Clutch · Splits / Season History / Similar Players.
+// Boxes in a row share a height and the same column widths; sections with no data drop out and the row closes up.
+const ROWS = [["skill", "pct", "shots"], ["games", "clutch", "splits"], ["history"], ["similar"]];
 function sectionsHTML(secs) {
-  const COLS = secs.some(([id]) => id === "skill") ? COLUMNS : COLUMNS_NOPROF;
-  const by = Object.fromEntries(secs.map(([id, , h], i) => [id, `<div class="sec" id="sec-${id}" style="order:${i}">${h}</div>`]));
-  const cols = COLS.map(ids => `<div class="scol">${ids.map(id => by[id] || "").join("")}</div>`).join("");
-  return `<div class="sections">${cols}${by.similar ? by.similar.replace('class="sec"', 'class="sec wide"') : ""}</div>`;
+  const by = Object.fromEntries(secs.map(([id, , h]) => [id, h]));
+  return ROWS.map(ids => ids.filter(i => by[i])).filter(r => r.length)
+    .map(r => `<div class="prow n${r.length}">${r.map(i => `<div class="sec" id="sec-${i}">${by[i]}</div>`).join("")}</div>`).join("");
 }
 
 function show(p, key) {
@@ -405,9 +410,7 @@ function show(p, key) {
   const secs = [["skill", "Skill Profile", skillsPanel(prof)], ["pct", "Percentile Profile", percentiles(p, s, prof)],
     ["shots", "Shot Profile", shotsPanel(p, s)], ["games", "Game by Game", trend(p, s)], ["splits", "Splits", splits(p, s, prof)],
     ["clutch", "Clutch", quarters(prof)], ["similar", "Similar Players", similar(prof)], ["history", "Season History", seasonHistory(p)]].filter(x => x[2]);
-  $("#app").innerHTML = hero(p, s) + strip(s, prof, p)
-    + `<nav class="jump" aria-label="Sections">${secs.map(([id, t]) => `<button data-jump="${id}">${t}</button>`).join("")}</nav>`
-    + sectionsHTML(secs);
+  $("#app").innerHTML = hero(p, s) + strip(s, prof, p) + sectionsHTML(secs);
   $("#pick").value = p.slug;
   $("#src").textContent = "Data: " + (p.sources || []).join(", ") + (prof ? " · percentiles from every " + (s.league === "NCAA" ? "NCAA" : "WNBA") + " box score this season" : "");
   window.history.replaceState(null, "", "#" + p.slug);
@@ -421,7 +424,6 @@ $("#pick").addEventListener("change", e => show(P.find(p => p.slug === e.target.
 $("#prev").addEventListener("click", () => go(-1));
 $("#next").addEventListener("click", () => go(1));
 $("#app").addEventListener("click", e => {
-  const j = e.target.closest("[data-jump]"); if (j) return document.getElementById("sec-" + j.dataset.jump).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   const b = e.target.closest("[data-s]"); if (b) show(cur, b.dataset.s); });
 document.addEventListener("pointermove", e => {
   const t = e.target.closest?.("[data-tip]"), tip = $("#tip");
