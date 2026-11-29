@@ -226,7 +226,22 @@ footer a { color: #ba0c2f; }
 }
 .report-link { text-decoration: none; color: inherit; white-space: nowrap; }
 .sitetabs { background: #fff; border-bottom: 1px solid var(--glass-line); position: sticky; top: 0; z-index: 5; }
-.sitetabs-in { max-width: 1840px; margin: 0 auto; padding-inline: max(16px, 3vw); display: flex; gap: 4px; overflow-x: auto; }
+.sitetabs-in { max-width: 1840px; margin: 0 auto; padding-inline: max(16px, 3vw); display: flex; gap: 4px 16px; align-items: center; }
+.sitetabs-tabs { display: flex; gap: 4px; overflow-x: auto; min-width: 0; flex: 1 1 auto; }
+.profile-cta { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 999px;
+  background: linear-gradient(135deg, #d80621, #85091e); color: #fff; text-decoration: none; white-space: nowrap;
+  font: 700 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(133,9,30,.3), 0 8px 22px rgba(186,12,47,.35); position: relative; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.profile-cta svg { width: 22px; height: 22px; fill: #fff; background: rgba(255,255,255,.18); border-radius: 50%; padding: 3px; }
+.profile-cta b { font: 700 18px/1 var(--body); transition: transform .15s ease; }
+.profile-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%); animation: cta-shine 4s ease-in-out 1s infinite; }
+@keyframes cta-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.profile-cta:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(133,9,30,.35), 0 12px 30px rgba(186,12,47,.45); }
+.profile-cta:hover b { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .profile-cta, .profile-cta b { transition: none; } .profile-cta::after { animation: none; display: none; } }
+@media (max-width: 720px) { .sitetabs-in { flex-wrap: wrap; padding-bottom: 10px; } .sitetabs-tabs { flex-basis: 100%; }
+  .profile-cta { margin-left: 0; width: 100%; justify-content: center; padding: 11px 16px; font-size: 15px; } }
 .sitetabs button { font: 700 15px var(--display); letter-spacing: .04em; text-transform: uppercase; background: none; border: 0; border-bottom: 3px solid transparent;
   padding: 14px 14px 11px; color: #6c6064; cursor: pointer; white-space: nowrap; }
 .sitetabs button[aria-selected="true"] { color: #ba0c2f; border-bottom-color: #ba0c2f; }
@@ -331,7 +346,7 @@ footer a { color: #ba0c2f; }
 .lg-foot { margin-top: 26px; }
 .lg-lead { margin: -2px 0 12px; font-size: 15px; }
 .lg-solo { margin-bottom: 24px; }
-.lg-solo .lg-hero { grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); }
+@media (min-width: 641px) { .lg-solo .lg-hero { grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); } }
 .lg-head h2 small { display: block; font: 600 13px var(--mono); letter-spacing: .12em; color: #ba0c2f; margin-top: 8px; }
 @media (max-width: 1240px) { .lg-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
@@ -410,8 +425,9 @@ footer a { color: #ba0c2f; }
     <div class="meta" id="meta"></div>
   </div>
 </header>
-<nav class="sitetabs" id="sitetabs" aria-label="Sections"><div class="sitetabs-in">
-  <button data-tab="yesterday">Yesterday</button><button data-tab="international">International</button><button data-tab="ncaa">NCAA</button><button data-tab="wnba">WNBA</button><button data-tab="watch">SWNT Player Watch</button>
+<nav class="sitetabs" id="sitetabs" aria-label="Sections"><div class="sitetabs-in"><div class="sitetabs-tabs">
+  <button data-tab="yesterday">Yesterday</button><button data-tab="international">International</button><button data-tab="ncaa">NCAA</button><button data-tab="wnba">WNBA</button><button data-tab="watch">SWNT Player Watch</button></div>
+  <a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>
 </div></nav>
 <div class="wrap" id="league" hidden></div>
 <div class="wrap" id="watch">
@@ -430,7 +446,6 @@ footer a { color: #ba0c2f; }
     <div class="chips view" id="view" role="group" aria-label="View">
       <button class="chip" data-v="grid" aria-pressed="true">Grid</button><button class="chip" data-v="ring" aria-pressed="false">Ring</button>
     </div>
-    <a class="chip report-link" href="profile.html">Scouting report →</a>
   </div>
   <div class="grid" id="grid"></div>
   <section class="ring" id="ring" hidden aria-roledescription="carousel" aria-label="Players, one at a time">
@@ -744,7 +759,7 @@ function openPlayer(p, skey) {
     const last5 = sg.slice(0, 5);
     const posName = { G: "Guard", F: "Forward", C: "Center" }[p.pos] || p.pos;
     const kick = `${p.jersey ? "#" + esc(p.jersey) + " · " : ""}${esc(posName)}`;
-    dlg.innerHTML = head(`${esc(p.seasons[0].team_full)} · ${p.seasons[0].league} · last game ${dfmtY(p.last_game)}<br><span style="opacity:.75">Source: ${esc((p.sources || []).join(", "))}</span><br><a class="report-in" href="profile.html#${p.slug}">Scouting report →</a>`, kick) + `
+    dlg.innerHTML = head(`${esc(p.seasons[0].team_full)} · ${p.seasons[0].league} · last game ${dfmtY(p.last_game)}<br><span style="opacity:.75">Source: ${esc((p.sources || []).join(", "))}</span><br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>`, kick) + `
     <div class="dbody">
       <section>
         <h3>Season averages</h3>
