@@ -870,12 +870,13 @@ const HEAT = { pts: [10, 15, 20], reb: [5, 8, 10], ast: [3, 5, 7] };
 const heatCls = (k, v) => { const st = HEAT[k]; return !st ? "" : v >= st[2] ? "h3" : v >= st[1] ? "h2" : v >= st[0] ? "h1" : ""; };
 // columns, in groups (a divider before each group)
 const GROUPS = [["", ["min", "pts"]], ["FG", ["fgm", "fga", "fgp"]], ["2PT", ["fg2m", "fg2a", "fg2p"]], ["3PT", ["tpm", "tpa", "tpp"]],
-  ["FT", ["ftm", "fta", "ftp"]], ["Rebounds", ["oreb", "dreb", "reb"]], ["", ["ast", "stl", "blk", "tov", "pf"]], ["Efficiency", ["efg", "ts"]]];
+  ["FT", ["ftm", "fta", "ftp"]], ["Rebounds", ["oreb", "dreb", "reb"]], ["", ["ast", "stl", "blk", "tov", "pf"]], ["Efficiency", ["efg", "ts", "gs"]]];
 const LABEL = { min: "MIN", pts: "PTS", fgm: "M", fga: "A", fgp: "%", fg2m: "M", fg2a: "A", fg2p: "%", tpm: "M", tpa: "A", tpp: "%",
-  ftm: "M", fta: "A", ftp: "%", oreb: "OFF", dreb: "DEF", reb: "TRB", ast: "AST", stl: "STL", blk: "BLK", tov: "TO", pf: "PF", efg: "eFG%", ts: "TS%" };
+  ftm: "M", fta: "A", ftp: "%", oreb: "OFF", dreb: "DEF", reb: "TRB", ast: "AST", stl: "STL", blk: "BLK", tov: "TO", pf: "PF", efg: "eFG%", ts: "TS%", gs: "GmSc" };
 const TIP = { fgm: "Field goals made", fga: "Field goals attempted", fgp: "Field goal %", fg2m: "2-pointers made", fg2a: "2-pointers attempted", fg2p: "2-point %",
   tpm: "3-pointers made", tpa: "3-pointers attempted", tpp: "3-point %", ftm: "Free throws made", fta: "Free throws attempted", ftp: "Free throw %",
-  oreb: "Offensive rebounds", dreb: "Defensive rebounds", reb: "Total rebounds", efg: "Effective FG%", ts: "True shooting %" };
+  oreb: "Offensive rebounds", dreb: "Defensive rebounds", reb: "Total rebounds", efg: "Effective FG%", ts: "True shooting %",
+  gs: "Game score (Hollinger): PTS + 0.4 FGM − 0.7 FGA − 0.4 missed FT + 0.7 OREB + 0.3 DREB + STL + 0.7 AST + 0.7 BLK − 0.4 PF − TOV. About 10 is solid, 20+ is excellent." };
 const PCT = { fgp: ["fgm", "fga"], fg2p: ["fg2m", "fg2a"], tpp: ["tpm", "tpa"], ftp: ["ftm", "fta"] };
 const BOX_COLS = GROUPS.flatMap(([, ks]) => ks.map((k, i) => ({ k, start: i === 0 })));
 function statTds(x, d) {
@@ -884,8 +885,9 @@ function statTds(x, d) {
     if (PCT[k]) v = pctS(x[PCT[k][0]], x[PCT[k][1]]);
     else if (k === "efg") v = pctS(x.fgm + 0.5 * x.tpm, x.fga);
     else if (k === "ts") v = tsS(x);
+    else if (k === "gs") v = fmt(x.gs, 1);
     else v = fmt(x[k], d);
-    const h = heatCls(k, x[k]), cls = [start ? "gs" : "", PCT[k] || k === "efg" || k === "ts" ? "pc" : "", ["pts", "reb", "ast"].includes(k) ? "key" : ""].filter(Boolean).join(" ");
+    const h = heatCls(k, x[k]), cls = [start ? "gs" : "", PCT[k] || k === "efg" || k === "ts" ? "pc" : "", ["pts", "reb", "ast", "gs"].includes(k) ? "key" : ""].filter(Boolean).join(" ");
     return `<td${cls ? ` class="${cls}"` : ""}>${h ? `<span class="chip-${h}">${v}</span>` : v}</td>`;
   }).join("");
 }
@@ -919,7 +921,7 @@ function averages(rows) {
   rows.forEach(r => { const k = r.slug + "|" + r.comp; (by[k] = by[k] || []).push(r); });
   return Object.values(by).map(gs => { const n = gs.length, a = { name: gs[0].name, slug: gs[0].slug, team: gs[0].team, comp: gs[0].comp, gp: n,
       photo: gs[0].photo, logo: gs[0].logo, d: "" };
-    ["min","pts","fgm","fga","fg2m","fg2a","tpm","tpa","ftm","fta","oreb","dreb","reb","ast","pf","tov","stl","blk"].forEach(k => a[k] = gs.reduce((s, g) => s + (g[k] || 0), 0) / n);
+    ["min","pts","fgm","fga","fg2m","fg2a","tpm","tpa","ftm","fta","oreb","dreb","reb","ast","pf","tov","stl","blk","gs"].forEach(k => a[k] = gs.reduce((s, g) => s + (g[k] || 0), 0) / n);
     return ratios(a); });
 }
 function avgTable(av, grouped) {
@@ -987,7 +989,7 @@ function renderYesterday() {
       + section(`Box scores · ${dfmtY(yd)}`, "Same games as the daily email · Click a column to sort", gameTable(list, ySort, "data-yk"))
     : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. The International, NCAA and WNBA tabs have the last 7 days and full game logs.</span></div>`;
   $("#league").innerHTML = `<div class="lg-head"><h2>Yesterday<small>${dfmtY(yd)}</small></h2>${strip}</div>${body}
-    <p class="note lg-foot">Click any player for her full player view.</p>`;
+    <p class="note lg-foot">Click any player for her full player view. Daily top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent).</p>`;
 }
 
 function renderLeague() {
@@ -1024,7 +1026,7 @@ function renderLeague() {
       : `<p class="lg-empty">No ${TABS[lgTab]} games in the last 7 days.</p>`;
   }
   el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}</h2>${strip}</div>${nav}${body}
-    <p class="note lg-foot">Click any player for her full player view. Game score (Hollinger) ranks single games; true shooting needs 5+ shots a game.</p>`;
+    <p class="note lg-foot">Click any player for her full player view. Top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent). True shooting leaders need 5+ shots a game.</p>`;
 }
 $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
