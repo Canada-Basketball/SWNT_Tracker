@@ -69,9 +69,10 @@ td.l, th.l { text-align: left; }
 /* panels */
 .dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 24px; align-items: start; }
 .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; margin-top: 18px; align-items: start; }
-/* three across on every laptop/desktop width: Skill · Percentile · Shot / Game by Game · Splits · Clutch / Similar Players · Season History */
-.sections #sec-similar { grid-column: span 2; }
-@media (max-width: 899px) { .sections { grid-template-columns: minmax(0, 1fr); } .sections #sec-similar { grid-column: auto; } }
+/* three columns on every laptop/desktop width, each stacking on its own so short sections leave no gaps */
+.sections .scol { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+.sections .wide { grid-column: 1 / -1; }
+@media (max-width: 899px) { .sections { grid-template-columns: minmax(0, 1fr); } .sections .scol { display: contents; } }
 .sections .sec { min-width: 0; scroll-margin-top: 16px; }
 .sections .panel h2 { flex-wrap: wrap; white-space: nowrap; }
 .sections .panel h2 small { white-space: normal; flex: 1 1 180px; }
@@ -385,6 +386,18 @@ function similar(prof) {
   </table></div></section>`;
 }
 
+// three columns that stack independently (no gaps under short sections); Similar Players full width below.
+// On phones the columns dissolve and `order` restores the reading order of `secs`.
+const COLUMNS = [["skill", "games", "clutch"], ["pct", "history"], ["shots", "splits"]];
+// seasons without league-wide data (overseas): percentile profile is only a short note, so balance differently
+const COLUMNS_NOPROF = [["shots"], ["games", "pct"], ["splits", "history"]];
+function sectionsHTML(secs) {
+  const COLS = secs.some(([id]) => id === "skill") ? COLUMNS : COLUMNS_NOPROF;
+  const by = Object.fromEntries(secs.map(([id, , h], i) => [id, `<div class="sec" id="sec-${id}" style="order:${i}">${h}</div>`]));
+  const cols = COLS.map(ids => `<div class="scol">${ids.map(id => by[id] || "").join("")}</div>`).join("");
+  return `<div class="sections">${cols}${by.similar ? by.similar.replace('class="sec"', 'class="sec wide"') : ""}</div>`;
+}
+
 function show(p, key) {
   cur = p; const s = p.seasons.find(x => x.key === key) || p.seasons[0]; skey = s.key;
   const prof = p.profile?.[s.key];
@@ -394,7 +407,7 @@ function show(p, key) {
     ["clutch", "Clutch", quarters(prof)], ["similar", "Similar Players", similar(prof)], ["history", "Season History", seasonHistory(p)]].filter(x => x[2]);
   $("#app").innerHTML = hero(p, s) + strip(s, prof, p)
     + `<nav class="jump" aria-label="Sections">${secs.map(([id, t]) => `<button data-jump="${id}">${t}</button>`).join("")}</nav>`
-    + `<div class="sections">${secs.map(([id, , h]) => `<div class="sec" id="sec-${id}">${h}</div>`).join("")}</div>`;
+    + sectionsHTML(secs);
   $("#pick").value = p.slug;
   $("#src").textContent = "Data: " + (p.sources || []).join(", ") + (prof ? " · percentiles from every " + (s.league === "NCAA" ? "NCAA" : "WNBA") + " box score this season" : "");
   window.history.replaceState(null, "", "#" + p.slug);
