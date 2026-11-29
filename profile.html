@@ -68,6 +68,17 @@ td.l, th.l { text-align: left; }
 
 /* panels */
 .dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 24px; align-items: start; }
+.sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; margin-top: 18px; align-items: start; }
+/* three across on every laptop/desktop width: Skill · Percentile · Shot / Game by Game · Splits · Clutch / Similar Players · Season History */
+.sections #sec-similar { grid-column: span 2; }
+@media (max-width: 899px) { .sections { grid-template-columns: minmax(0, 1fr); } .sections #sec-similar { grid-column: auto; } }
+.sections .sec { min-width: 0; scroll-margin-top: 16px; }
+.sections .panel h2 { flex-wrap: wrap; white-space: nowrap; }
+.sections .panel h2 small { white-space: normal; flex: 1 1 180px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.jump button { font: 700 14px var(--display); letter-spacing: .05em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.jump button:hover { background: var(--red); border-color: var(--red); color: #fff; }
 .dash > .full { grid-column: 1 / -1; }
 .dash > .col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 @media (max-width: 1400px) { .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash > .col { display: contents; } }
@@ -193,11 +204,11 @@ function strip(s, prof, p) {
 function percentiles(p, s, prof) {
   if (!prof) {
     const lg = SHORT[s.league] || s.league;
-    return `<section class="panel"><h2>Percentile profile</h2><p class="note">Percentiles need every player in the league, and that data exists only for NCAA and WNBA.
+    return `<section class="panel"><h2>Percentile Profile</h2><p class="note">Percentiles need every player in the league, and that data exists only for NCAA and WNBA.
       ${esc(lg)} is covered game by game for our players only, so this season has no peer comparison.${p.profile && Object.keys(p.profile).length ? " Pick an NCAA or WNBA season above to see one." : ""}</p></section>`;
   }
   const lg = s.league === "NCAA" ? "NCAA" : "WNBA";
-  return `<section class="panel"><h2>Percentile profile <small>vs ${prof.peers.toLocaleString()} ${lg} ${prof.group}<br>${prof.min_mpg}+ MPG, ${prof.min_gp}+ GP</small></h2>
+  return `<section class="panel"><h2>Percentile Profile <small>vs ${prof.peers.toLocaleString()} ${lg} ${prof.group}<br>${prof.min_mpg}+ MPG, ${prof.min_gp}+ GP</small></h2>
     ${prof.qualified ? "" : `<p class="note" style="margin-bottom:10px">Below the playing-time cut so far; ranked against the qualified group anyway.</p>`}
     ${prof.metrics.map(([k, label, v, pc]) => `<div class="pbar${pc == null ? " na" : ""}"><span class="lb">${label}</span>
       <span class="tr"><i style="width:${pc ?? 0}%;background:${pVar(pc)}"></i></span><span class="pc num" style="color:${pc == null ? "var(--muted)" : "var(--ink)"}">${pc ?? "–"}</span><span class="v num">${v ?? "–"}</span></div>`).join("")}
@@ -222,7 +233,7 @@ function radarSVG(skills) {
 function skillsPanel(prof) {
   if (!prof) return "";
   const t = prof.skills, vs = `vs ${prof.peers.toLocaleString()} ${prof.league} ${prof.group}`;
-  return `<section class="panel"><h2>Skill profile <small>${vs}<br>each skill = average percentile of its stats · dashed ring = group average</small></h2>
+  return `<section class="panel"><h2>Skill Profile <small>${vs}<br>each skill = average percentile of its stats · dashed ring = group average</small></h2>
     <div class="radar">${radarSVG(t)}</div>
     <div class="tiles num">${t.map(([nm, v], i) => `<div style="grid-column:${i % 3 + 1};grid-row:${Math.floor(i / 3) + 1}"><span>${nm}</span><b style="background:${pVar(v)};color:${pInk(v)}">${v ?? "–"}</b></div>`).join("")}
       <div class="ov"><span>Overall</span><b>${prof.overall ?? "–"}</b><em>${esc(vs)}</em></div></div>
@@ -241,7 +252,7 @@ function quarters(prof) {
   const row = (k, x, extra = "") => `<tr${extra}><td class="l">${k}</td><td><b>${x[0]}</b></td><td>${x[1]}-${x[2]}</td><td>${pct(x[1], x[2])}</td><td>${x[3]}-${x[4]}</td></tr>`;
   const qs = Object.entries(prof.quarters).map(([q, x]) => row(+q === 5 ? "OT" : "Q" + q, x)).join("");
   const cl = prof.clutch;
-  return `<section class="panel"><h2>By quarter &amp; clutch <small>season totals<br>clutch = Q4/OT, last 5:00, score within 5</small></h2><div class="scroll"><table class="num">
+  return `<section class="panel"><h2>Clutch <small>by quarter, season totals<br>clutch = Q4/OT, last 5:00, score within 5</small></h2><div class="scroll"><table class="num">
     <tr><th class="l">Period</th><th>PTS</th><th>FG</th><th>FG%</th><th>FT</th></tr>${qs}
     ${cl ? row(`Clutch <small style="color:var(--muted)">(${cl[5]} game${cl[5] === 1 ? "" : "s"})</small>`, cl, ' style="border-top:2px solid var(--ink)"')
       : `<tr style="border-top:2px solid var(--ink)"><td class="l">Clutch</td><td colspan="4" style="text-align:left;color:var(--muted)">no clutch possessions yet</td></tr>`}
@@ -275,10 +286,10 @@ function zoneOf(x, y) {
 }
 function shotsPanel(p, s) {
   const shots = p.shots[s.key] || [];
-  if (!shots.length) return `<section class="panel"><h2>Shot profile</h2><p class="note">No shot locations for this season.</p></section>`;
+  if (!shots.length) return `<section class="panel"><h2>Shot Profile</h2><p class="note">No shot locations for this season.</p></section>`;
   const z = ZONES.map(() => ({ n: 0, m: 0 }));
   shots.forEach(([x, y, m]) => { const k = zoneOf(x, y); z[k].n++; z[k].m += m; });
-  return `<section class="panel"><h2>Shot profile <small>${shots.length} FGA charted · colour = FG% vs typical for that spot</small></h2>
+  return `<section class="panel"><h2>Shot Profile <small>${shots.length} FGA charted · colour = FG% vs typical for that spot</small></h2>
     <div class="shots">${courtSVG(shots, { r: 1.35, maxY: 30, interactive: true })}</div>
     <div class="scroll"><table class="num"><tr><th class="l">Zone</th><th>FGA</th><th>Share</th><th>FG%</th><th>Typical</th><th>vs typical</th></tr>
     ${z.map((v, i) => { const pct = v.n ? 100 * v.m / v.n : null, diff = pct == null ? null : pct - ZONES[i][1];
@@ -299,7 +310,7 @@ function trend(p, s) {
   const bars = gs.map((g, i) => `<rect class="bar" x="${(pl + i * bw + bw * .15).toFixed(1)}" y="${y(g.pts).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${(y(0) - y(g.pts)).toFixed(1)}" rx="2"
     data-tip="${dfmt(g.d)} ${g.ha} ${esc(g.opp)} (${g.wl} ${g.sc}): ${g.pts} PTS, ${g.fgm}-${g.fga} FG, ${g.min} min"/>`).join("");
   const grid = [0, .5, 1].map(f => `<line x1="${pl}" x2="${W - pr}" y1="${y(top * f / 1.1)}" y2="${y(top * f / 1.1)}"/><text x="${pl - 4}" y="${y(top * f / 1.1) + 3}" text-anchor="end">${Math.round(top * f / 1.1)}</text>`).join("");
-  return `<section class="panel"><h2>Game by game <small>bars = points · line = rolling 5-game TS% (right axis)</small></h2><div class="bars">
+  return `<section class="panel"><h2>Game by Game <small>bars = points · line = rolling 5-game TS% (right axis)</small></h2><div class="bars">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game"><g class="g">${grid}</g>${bars}
     <line class="avg" x1="${pl}" x2="${W - pr}" y1="${y(avg)}" y2="${y(avg)}"/><path class="ts" d="${line}"/>
     <text x="${W - pr + 4}" y="${yt(50) + 3}">50%</text><text x="${W - pr + 4}" y="${yt(100) + 3}">100%</text>
@@ -308,7 +319,7 @@ function trend(p, s) {
 }
 function seasonHistory(p) {
   const rows = p.seasons.filter(x => !x.parts || x.key.startsWith("All club"));
-  return `<section class="panel"><h2>Season history</h2><div class="scroll"><table class="num">
+  return `<section class="panel"><h2>Season History</h2><div class="scroll"><table class="num">
     <tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>PTS</th><th title="change in points per game from the season before">ΔPTS</th><th>REB</th><th>AST</th><th>3P%</th><th>TS%</th><th>+/-</th><th>OVR</th></tr>
     ${rows.map((x, i) => { const prev = rows[i + 1], dp = prev ? x.ppg - prev.ppg : null, ov = p.profile?.[x.key]?.overall;
       return `<tr><td class="l">${esc(x.label)} ${esc(SHORT[x.league] || x.league)}</td><td class="l">${esc(x.short || x.team)}</td><td>${x.gp}</td><td><b>${fmt(x.ppg)}</b></td>
@@ -318,7 +329,7 @@ function seasonHistory(p) {
 }
 function similar(prof) {
   if (!prof || !prof.similar.length) return "";
-  return `<section class="panel"><h2>Similar players <small>closest percentile profile in the same league-season</small></h2><div class="scroll"><table class="num">
+  return `<section class="panel"><h2>Similar Players <small>closest percentile profile in the same league-season</small></h2><div class="scroll"><table class="num">
     <tr><th class="l">Player</th><th class="l">Team</th><th>Pos</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>TS%</th><th>Match</th></tr>
     ${prof.similar.map(q => `<tr><td class="l">${esc(q.name)}</td><td class="l">${esc(q.team)}</td><td>${esc(q.pos)}</td><td>${q.gp}</td><td>${fmt(q.mpg)}</td><td>${fmt(q.ppg)}</td><td>${fmt(q.rpg)}</td><td>${fmt(q.apg)}</td><td>${fmt(q.ts)}</td><td><b>${q.match}%</b></td></tr>`).join("")}
   </table></div></section>`;
@@ -327,9 +338,13 @@ function similar(prof) {
 function show(p, key) {
   cur = p; const s = p.seasons.find(x => x.key === key) || p.seasons[0]; skey = s.key;
   const prof = p.profile?.[s.key];
-  $("#app").innerHTML = hero(p, s) + strip(s, prof, p) +
-    `<div class="dash">${(prof ? [percentiles(p, s, prof) + quarters(prof), skillsPanel(prof) + splits(p, s, prof) + seasonHistory(p), shotsPanel(p, s) + trend(p, s) + similar(prof)]
-      : [percentiles(p, s, prof) + trend(p, s), shotsPanel(p, s), splits(p, s) + seasonHistory(p)]).map(c => `<div class="col">${c}</div>`).join("")}</div>`;
+  // fixed order; sections with no data for this season (no league-wide percentiles, no play-by-play) drop out
+  const secs = [["skill", "Skill Profile", skillsPanel(prof)], ["pct", "Percentile Profile", percentiles(p, s, prof)],
+    ["shots", "Shot Profile", shotsPanel(p, s)], ["games", "Game by Game", trend(p, s)], ["splits", "Splits", splits(p, s, prof)],
+    ["clutch", "Clutch", quarters(prof)], ["similar", "Similar Players", similar(prof)], ["history", "Season History", seasonHistory(p)]].filter(x => x[2]);
+  $("#app").innerHTML = hero(p, s) + strip(s, prof, p)
+    + `<nav class="jump" aria-label="Sections">${secs.map(([id, t]) => `<button data-jump="${id}">${t}</button>`).join("")}</nav>`
+    + `<div class="sections">${secs.map(([id, , h]) => `<div class="sec" id="sec-${id}">${h}</div>`).join("")}</div>`;
   $("#pick").value = p.slug;
   $("#src").textContent = "Data: " + (p.sources || []).join(", ") + (prof ? " · percentiles from every " + (s.league === "NCAA" ? "NCAA" : "WNBA") + " box score this season" : "");
   window.history.replaceState(null, "", "#" + p.slug);
@@ -342,7 +357,9 @@ const go = d => { const o = order(), i = o.indexOf(cur.slug); show(P.find(p => p
 $("#pick").addEventListener("change", e => show(P.find(p => p.slug === e.target.value)));
 $("#prev").addEventListener("click", () => go(-1));
 $("#next").addEventListener("click", () => go(1));
-$("#app").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) show(cur, b.dataset.s); });
+$("#app").addEventListener("click", e => {
+  const j = e.target.closest("[data-jump]"); if (j) return document.getElementById("sec-" + j.dataset.jump).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  const b = e.target.closest("[data-s]"); if (b) show(cur, b.dataset.s); });
 document.addEventListener("pointermove", e => {
   const t = e.target.closest?.("[data-tip]"), tip = $("#tip");
   if (!t) { tip.hidden = true; return; }
