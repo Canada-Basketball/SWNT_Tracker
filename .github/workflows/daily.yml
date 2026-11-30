@@ -6,7 +6,10 @@ name: Daily refresh
 
 on:
   schedule:
-    - cron: "0 8 * * *"    # 03:00 Toronto in winter (EST), 04:00 in summer; GitHub often starts it hours late
+    # Backup only. The daily run is normally started at 6:43 Toronto by a Claude scheduled task (a manual
+    # "Run workflow", which starts at once); GitHub starts scheduled runs hours late (often around noon Toronto).
+    # The scheduled run still refreshes the site but skips the email if one already went out today.
+    - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
       send_email:
@@ -20,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # the scheduled run checks whether today's email already went out
 
 concurrency: daily-refresh
 
@@ -109,7 +113,20 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # one email a day: the (late) scheduled backup run skips it if another run already sent it today (Toronto date)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            today=$(TZ=America/Toronto date +%F)
+            for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
+                --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
+              id=${row%%,*}; [ "$(TZ=America/Toronto date -d "${row#*,}" +%F)" = "$today" ] || continue
+              if gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
+                  --jq '.jobs[].steps[] | select(.name == "Send daily email" and .conclusion == "success") | .name' | grep -q .; then
+                echo "Today's email already went out (run $id); skipping."; exit 0
+              fi
+            done
+          fi
           if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
           fi
