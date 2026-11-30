@@ -85,6 +85,7 @@ jobs:
           exit $rc
 
       - name: Build page
+        id: build
         run: python build.py --public
 
       - name: Publish
@@ -94,21 +95,26 @@ jobs:
           git config user.email "jordanngo205@users.noreply.github.com"
           git add docs/index.html docs/profile.html data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
-          # if something was pushed while this ran, put the refresh on top of it and push again
-          for i in 1 2 3; do git push && break; git pull --rebase --no-edit; done
+          # if something was pushed while this ran (e.g. another refresh), put this refresh on top and push again;
+          # the files are all generated, so where both touched the same file this run's newer build wins
+          for i in 1 2 3; do git push && exit 0; git pull --rebase --no-edit -X theirs; done
+          exit 1
 
       # Daily email: yesterday's games for the pool + link to the site. A preview (email.html) is attached
       # to every run under Artifacts; the real email goes out on the schedule, or by hand with "send email" ticked.
+      # the email needs only a successful build, not a successful publish
       - name: Email preview
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python send_email.py --dry-run
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         with:
           name: email-preview
           path: email.html
 
       - name: Send daily email
-        if: github.event_name == 'schedule' || inputs.send_email
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_email) }}
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
