@@ -1,0 +1,32 @@
+# Manual only: send one tracker's email now from the page already published on main (no scraping, no build).
+# For re-sends or an extra send; the daily run still sends both emails each morning.
+name: Send email now
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Which email"
+        type: choice
+        options: [canadians, swnt]
+        default: canadians
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send email
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ "${{ inputs.site }}" = "canadians" ]; then python send_email.py --site canadians; else python send_email.py; fi
