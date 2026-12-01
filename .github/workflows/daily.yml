@@ -6,7 +6,7 @@ name: Daily refresh
 
 on:
   schedule:
-    # Backup only. The daily run is normally started at 6:43 Toronto by a Claude scheduled task (a manual
+    # Backup only. The daily run is normally started at 8:28 Toronto by a Claude scheduled task (a manual
     # "Run workflow", which starts at once); GitHub starts scheduled runs hours late (often around noon Toronto).
     # The scheduled run still refreshes the site but skips the email if one already went out today.
     - cron: "23 8 * * *"
@@ -30,7 +30,7 @@ concurrency: daily-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 140   # up to 75 min waiting for NCAA data + the Eurobasket retry
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +39,13 @@ jobs:
           python-version: "3.12"
 
       - run: pip install pandas pyarrow requests pillow playwright beautifulsoup4 lxml playwright-stealth
+
+      # NCAA stats (SportsDataverse/ESPN) update once each morning, around 7 a.m. Toronto. Wait until the file
+      # has yesterday's games (checks every 5 min, up to 75 min), so the email includes last night's college games.
+      - name: Wait for yesterday's NCAA games
+        if: github.event_name != 'schedule'   # the noon backup run is long past the update
+        timeout-minutes: 80
+        run: python wait_for_ncaa.py
 
       # public feed caches only (SportsDataverse files, FIBA/LiveStats/FEB box scores)
       - uses: actions/cache@v4
