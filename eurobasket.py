@@ -84,12 +84,14 @@ def wait_cloudflare(page, secs=180):
     raise Blocked("Cloudflare showed its 'Verify you are human' box" if human else "Cloudflare's check did not clear")
 
 
-def sign_in(page):
+def sign_in(page, login=LOGIN):
+    """Sign in on Eurobasket. Its sister sites (usbasket.com, latinbasket.com, ...) keep their own login,
+    so pass that site's login page (same form, same account) to sign in there."""
     email, pw = creds()
     if not (email and pw):
         raise Stop("no EUROBASKET_EMAIL / EUROBASKET_PASSWORD in .env")
     if "login.aspx" not in page.url:
-        page.goto(LOGIN, timeout=60000, wait_until="domcontentloaded")
+        page.goto(login, timeout=60000, wait_until="domcontentloaded")
         wait_cloudflare(page)
     rest()
     page.fill("#Text1", email)
@@ -218,17 +220,27 @@ def fetch(players):
     return True
 
 
-def show_list(page, href):
+GATED = "Already a subscriber"  # list pages show this instead of the players when not signed in on that site
+
+
+def show_list(page, href, signed=set()):
     """Print the player links on one Eurobasket list page (names and links only)."""
     page.goto(href, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+    site = re.match(r"https?://[^/]+", href).group(0)
+    if page.locator(f"text={GATED}").count() and site not in signed:
+        print(f"  not signed in on {site}; signing in there", flush=True)
+        signed.add(site)
+        sign_in(page, f"{site}/news_system/login.aspx?")
+        page.goto(href, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
     try:
         page.wait_for_load_state("networkidle", timeout=15000)
     except Exception:
         pass
     al = page.eval_on_selector_all("a[href]", "as => as.map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 80)])")
     pl = [(t, h) for h, t in al if re.search(r"/player/|Player\.aspx|PlayerID", h, re.I)]
+    gated = page.locator(f"text={GATED}").count() or page.locator("text=ONLY FOR SUBSCRIBERS").count()
     print(f"\nLIST {href}\n  title {page.title()!r}; {len(al)} links, {len(pl)} player links; "
-          f"{'subscribers-only notice' if page.locator('text=ONLY FOR SUBSCRIBERS').count() else 'no paywall notice'}", flush=True)
+          f"{'still shows the subscriber prompt' if gated else 'signed in'}", flush=True)
     for t, h in pl[:400]:
         print(f"    {t} | {h}", flush=True)
     if not pl:  # show the end of the page (past the menus) and its text, to see how the list is drawn
