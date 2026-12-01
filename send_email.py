@@ -93,7 +93,8 @@ def build():
 {alert}<p style="margin:0 0 12px">{lead}</p>
 {f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
 <p style="margin:16px 0 4px"><a href="{SITE}#yesterday" style="color:#ba0c2f">See these games on the {NAME}</a>, plus 7-day stats, season averages, game logs and player views.</p>
-<p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p></div>"""
+<p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p>
+<p style="margin:10px 0 0;color:#6c6064;font-size:12px">Statistical information maintained by Jordan Ngo. Please reach out to Nick/Jordan if there are any issues.</p></div>"""
     return title, page
 
 

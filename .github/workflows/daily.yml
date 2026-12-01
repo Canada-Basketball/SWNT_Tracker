@@ -115,10 +115,10 @@ jobs:
 
       - name: Publish
         run: |
-          if git diff --quiet -- docs/ data/eurobasket_stats/ data/canadians.json && [ -z "$(git ls-files --others docs/ data/eurobasket_photos/)" ]; then echo "page unchanged"; exit 0; fi
+          if git diff --quiet -- docs/ data/eurobasket_stats/ data/canadians.json && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
           git config user.name "jordanngo205"
           git config user.email "jordanngo205@users.noreply.github.com"
-          git add docs/index.html docs/profile.html docs/canadians/ data/canadians.json data/eurobasket_stats/ data/eurobasket_photos/ 2>/dev/null || git add docs/ data/canadians.json data/eurobasket_stats/
+          git add docs/index.html docs/profile.html docs/canadians/ data/canadians.json data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
           # if something was pushed while this ran (e.g. another refresh), put this refresh on top and push again;
           # the files are all generated, so where both touched the same file this run's newer build wins
