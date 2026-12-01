@@ -380,6 +380,8 @@ def main():
             pl["photo"] = local_uri(local, PHOTO_W)
         elif p.get("fiba_photo") and (fp := data_uri(FIBA_HEADSHOT.format(**p["fiba_photo"]), PHOTO_W)):
             pl["photo"] = fp  # Canada national-team headshot from the latest FIBA event
+        elif p.get("photo_url") and (pu := data_uri(p["photo_url"], PHOTO_W)):
+            pl["photo"] = pu  # ESPN headshot from her college / WNBA years (Canadians tracker overseas players)
         elif p.get("eurobasket_url") and (ebp := next(iter(sorted((ROOT / "data" / "eurobasket_photos").glob(
                 p["eurobasket_url"].rstrip("/").split("/")[-1] + ".*"))), None)):
             pl["photo"] = local_uri(ebp, PHOTO_W)  # headshot saved from her Eurobasket page by eurobasket.py

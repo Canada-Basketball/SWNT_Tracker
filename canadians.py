@@ -3,7 +3,8 @@
   D-I and WNBA  SportsDataverse's ESPN roster files: players whose hometown (birth place) is in Canada.
                 Same data family as the box scores build.py already downloads.
   Overseas      data/canadians_overseas.json: Eurobasket's list of Canadian women abroad, with each
-                player's Eurobasket link (stats come from those pages, like the SWNT players).
+                player's Eurobasket link (stats come from those pages, like the SWNT players) and, for
+                players who were in D-I or the WNBA, "photo_url": their ESPN headshot from those years.
   SWNT          every players.json player is Canadian, so all of them are included, with their extra
                 sources (InStat, FIBA photos, league feeds). Catches players whose ESPN hometown is not
                 in Canada (e.g. Avery Howell).
@@ -90,6 +91,8 @@ def main():
              "pos": o.get("pos", ""), "country": o["country"]}
         if o.get("eurobasket_url"):
             p["eurobasket_url"] = o["eurobasket_url"]
+        if o.get("photo_url"):
+            p["photo_url"] = o["photo_url"]  # ESPN headshot from her college / WNBA years
         add(p)
     OUT.write_text(json.dumps(pool, indent=1, ensure_ascii=False))
     from collections import Counter
