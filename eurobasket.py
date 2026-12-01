@@ -218,6 +218,40 @@ def fetch(players):
     return True
 
 
+def discover(start_url, max_lists=4):
+    """Find Eurobasket's list of Canadian women's players: open a known Canadian's page with the usual
+    signed-in browser, follow the links that point at Canada / players abroad, and print the player links
+    each list holds. Prints names and links only; saves no pages."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        ctx = stealthify(p.chromium.launch_persistent_context(
+            PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
+            viewport={"width": 1400, "height": 950}))
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        links = lambda: page.eval_on_selector_all("a[href]", "as => as.map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 80)])")
+        try:
+            page.goto(start_url, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+            if page.locator("text=ONLY FOR SUBSCRIBERS").count():
+                sign_in(page); page.goto(start_url, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+            print(f"start page: {page.title()!r}", flush=True)
+            cand = []
+            for href, text in links():
+                if re.search(r"canad|abroad|nationalit|foreign", href + " " + text, re.I) and href not in cand:
+                    cand.append(href); print(f"  candidate: {text!r} -> {href}", flush=True)
+            for href in [h for h in cand if "eurobasket.com" in h][:max_lists]:
+                rest(*PAUSE)
+                page.goto(href, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+                pl = [(t, h) for h, t in links() if "/player/" in h]
+                print(f"\nLIST {href}\n  title {page.title()!r}; {len(pl)} player links", flush=True)
+                for t, h in pl[:300]:
+                    print(f"    {t} | {h}", flush=True)
+                more = [(t, h) for h, t in links() if re.search(r"women|female|abroad|page=|Page", h + t, re.I) and "eurobasket.com" in h]
+                for t, h in more[:25]:
+                    print(f"  nav: {t!r} -> {h}", flush=True)
+        finally:
+            ctx.close()
+
+
 def save(out):
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(out, separators=(",", ":")))
@@ -268,6 +302,9 @@ def player(data, url):
 if __name__ == "__main__":
     if "--login" in sys.argv:
         login()
+    elif "--discover" in sys.argv:  # python eurobasket.py --discover [start player url]
+        rest_args = [a for a in sys.argv[1:] if a.startswith("http")]
+        discover(rest_args[0] if rest_args else "https://basketball.eurobasket.com/player/Shaina_Pellington/366290")
     else:
         roster = json.loads((ROOT / "players.json").read_text())
         r = fetch([p for p in roster if p.get("eurobasket_url")])
