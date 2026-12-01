@@ -83,11 +83,7 @@
   "height": "6'3\"",
   "born": "1992",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796",
-  "photo_pages": [
-   "https://portlandpilots.com/sports/womens-basketball/roster/cassandra-brown/3619",
-   "https://www.basketball.ca/athlete/cassandra-brown"
-  ]
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796"
  },
  {
   "name": "Shayeann Day-Wilson",
@@ -142,7 +138,7 @@
   "marked": false,
   "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792",
   "photo_pages": [
-   "https://www.atlanticuniversitysport.com/sports/wbkb/2021-22/players/ariannamaciassaes"
+   "https://www.smuhuskies.ca/sports/wbkb/2021-22/bios/macias_arianna_9h4e"
   ]
  },
  {
@@ -155,7 +151,7 @@
   "marked": false,
   "eurobasket_url": "https://basketball.eurobasket.com/player/Maezell-Del-Mundo/695624",
   "photo_pages": [
-   "https://www.ocaa.com/sports/wbkb/2023-24/players/maezelldelmundo8f9h"
+   "https://humberhawks.ca/sports/wbkb/2024-25/bios/del_mundo_maezell_14q6"
   ]
  },
  {
@@ -285,7 +281,10 @@
   "height": "6'1\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969",
+  "photo_pages": [
+   "https://teams.geegees.ca/sports/wbkb/2022-23/bios/lefebvre-okankwu_brigitte_594a"
+  ]
  },
  {
   "name": "Lisa Tesson",
@@ -491,7 +490,7 @@
   "marked": true,
   "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987",
   "photo_pages": [
-   "https://elitebasketballagents.com/player/zayn-urbaniak-dornstauder/"
+   "https://www.womenimpulsor.com/player/zayn-urbaniak-dornstauder/"
   ]
  },
  {
@@ -553,7 +552,7 @@
   "marked": false,
   "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263",
   "photo_pages": [
-   "https://www.fiba.basketball/en/events/fiba-womens-americup-2025/teams/canada/188566-emily-potter"
+   "https://www.fiba.basketball/en/players/188566-emily-potter"
   ]
  },
  {
@@ -685,8 +684,7 @@
   "marked": true,
   "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909",
   "photo_pages": [
-   "https://www.oua.ca/sports/wbkb/2017-18/players/tiffanyreynoldshpge",
-   "https://themwba.ca/2023/09/09/mwba-stalwart-inks-pro-deal/"
+   "https://www.vmcdn.ca/f/files/tbnewswatch/images/local/thunderwolves-basketball/2022-23/women/lakehead-toronto-jan-13/tiffany-reynolds.jpg;w=960;h=640;bgcolor=000000"
   ]
  },
  {
@@ -757,7 +755,10 @@
   "height": "6'1\"",
   "born": "1999",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Marie-Forsyth/366285"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marie-Forsyth/366285",
+  "photo_pages": [
+   "https://www.fiba.basketball/en/players/217046-marie-louise-forsyth"
+  ]
  },
  {
   "name": "Lydia Melaschenko",
