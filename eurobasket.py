@@ -170,6 +170,31 @@ def page_url(url):
     return f"https://basketball.eurobasket.com/player/{m.group(1)}/{m.group(2)}" if m else url
 
 
+PHOTOS = ROOT / "data" / "eurobasket_photos"  # <player id>.jpg|png|webp, saved once from her player page
+
+
+def save_photo(ctx, page, eid):
+    """Save the player's headshot from her page (the og:image), once. Skips Eurobasket's placeholder and logos."""
+    if any(PHOTOS.glob(f"{eid}.*")):
+        return
+    try:
+        src = page.eval_on_selector("meta[property='og:image']", "m => m.content")
+    except Exception:
+        return
+    if not src or re.search(r"logo|noimage|no_image|nophoto|default|silhouette|placeholder", src, re.I):
+        return
+    try:
+        r = ctx.request.get(src, timeout=30000)
+        ct = (r.headers.get("content-type") or "").lower()
+        if r.ok and ct.startswith("image/") and len(r.body()) > 3000:
+            PHOTOS.mkdir(parents=True, exist_ok=True)
+            ext = "png" if "png" in ct else "webp" if "webp" in ct else "jpg"
+            (PHOTOS / f"{eid}.{ext}").write_bytes(r.body())
+            print(f"    saved photo {eid}.{ext} ({len(r.body()) // 1024} KB)", flush=True)
+    except Exception as ex:
+        print(f"    photo not saved ({type(ex).__name__})", flush=True)
+
+
 FETCHED = FILE.parent / "fetched.json"  # {player id: time last updated}, so a retry skips players already done
 
 
@@ -217,6 +242,7 @@ def fetch(players):
                     human_browse(page)
                 rows = parse(page.content())
                 eid = pl["eurobasket_url"].rstrip("/").split("/")[-1]
+                save_photo(ctx, page, eid)
                 if rows:
                     out[eid] = rows
                 fetched[eid] = dt.datetime.now(TZ).isoformat(timespec="minutes")
