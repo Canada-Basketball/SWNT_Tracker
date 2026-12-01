@@ -276,7 +276,7 @@ footer a { color: #ba0c2f; }
 
 /* avatar: headshot in a red disc, club/school logo badge */
 .lg-av { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(180deg, #c8102e, #6e0a1b); display: inline-grid; place-items: end center; }
-.lg-av > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 50%; }
+.lg-av > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 50%; overflow: hidden; }
 .lg-av > b { place-self: center; font: 800 18px var(--display); color: rgba(255,255,255,.8); }
 .lg-av.lg { width: 58px; height: 58px; } .lg-av.lg i { width: 24px; height: 24px; } .lg-av.lg i img { width: 18px; height: 18px; }
 .lg-av.sm { width: 30px; height: 30px; } .lg-av.sm i { width: 15px; height: 15px; right: -3px; bottom: -2px; } .lg-av.sm i img { width: 11px; height: 11px; }
