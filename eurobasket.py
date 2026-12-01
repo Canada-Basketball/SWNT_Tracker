@@ -359,6 +359,50 @@ def find_links(path):
             ctx.close()
 
 
+def search_links(path):
+    """For players on the list with no link: type the name into Eurobasket's search box (women's site) and take
+    the matching player link from the results. Then check whether sister-site players (asia-basket, latinbasket,
+    australiabasket) open with stats on eurobasket.com under the same ID. Prints FOUND / MISSING / SISTER lines."""
+    from playwright.sync_api import sync_playwright
+    rows = json.loads(Path(path).read_text())
+    todo = [r for r in rows if not r.get("eurobasket_url")]
+    sisters = [r for r in rows if r.get("eurobasket_url") and "basketball.eurobasket.com" not in r["eurobasket_url"]]
+    with sync_playwright() as p:
+        ctx = stealthify(p.chromium.launch_persistent_context(
+            PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
+            viewport={"width": 1400, "height": 950}))
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        links = lambda: page.eval_on_selector_all("a[href]", "as => as.map(a => [a.href, (a.innerText || a.title || '').trim()])")
+        try:
+            for r in todo:
+                rest(*PAUSE)
+                page.goto("https://www.eurobasket.com/?women=1", timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+                box = page.locator("input[placeholder*='Search' i], input[name*='search' i], input[id*='search' i]").first
+                if not box.count():
+                    print(f"MISSING | {r['name']} | {r['team']} | no search box found", flush=True); continue
+                box.fill(r["name"]); rest(1, 2); box.press("Enter")
+                try:
+                    page.wait_for_load_state("networkidle", timeout=20000)
+                except Exception:
+                    pass
+                rest(2, 4)
+                first, last = _norm(r["name"]).split()[0], _norm(r["name"]).split()[-1]
+                hits = [h.split("?")[0] for h, t in links() if "/player/" in h and last in _norm(t + " " + h) and first[:3] in _norm(t + " " + h)]
+                hits = list(dict.fromkeys(hits))
+                print(f"{'FOUND' if len(hits) == 1 else 'MISSING' if not hits else 'SEVERAL'} | {r['name']} | {r['team']} | "
+                      f"{' '.join(hits) if hits else 'no match on ' + page.url}", flush=True)
+            for r in sisters:
+                rest(*PAUSE)
+                pid = r["eurobasket_url"].rstrip("/").split("/")[-1]; slug = r["eurobasket_url"].rstrip("/").split("/")[-2]
+                url = f"https://basketball.eurobasket.com/player/{slug}/{pid}"
+                page.goto(url, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+                gated = bool(page.locator("text=ONLY FOR SUBSCRIBERS").count())
+                print(f"SISTER | {r['name']} | {url} | {'subscribers only' if gated else 'open'}; "
+                      f"{len(parse(page.content()))} games this season | title {page.title()[:60]!r}", flush=True)
+        finally:
+            ctx.close()
+
+
 def save(out):
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(out, separators=(",", ":")))
@@ -409,6 +453,8 @@ def player(data, url):
 if __name__ == "__main__":
     if "--login" in sys.argv:
         login()
+    elif "--search-links" in sys.argv:  # python eurobasket.py --search-links data/canadians_overseas.json
+        search_links(next(a for a in sys.argv[1:] if a.endswith(".json")))
     elif "--find-links" in sys.argv:  # python eurobasket.py --find-links data/canadians_overseas.json
         find_links(next(a for a in sys.argv[1:] if a.endswith(".json")))
     elif "--discover" in sys.argv:  # python eurobasket.py --discover [start player url | list urls...]
