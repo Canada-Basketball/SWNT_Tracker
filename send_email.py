@@ -71,16 +71,23 @@ def build():
             if g["d"] == day and (g["s"] in current or g["s"].endswith("|" + d["club_season"])):
                 rows.append((g["pts"], p["name"], g.get("team") or team_of.get(g["s"], ""), league(g["s"]), g))
     rows.sort(key=lambda r: -r[0])
-    th = "padding:6px 8px;background:#85091e;color:#fff;font:600 11px Arial;text-align:right"
-    td = "padding:6px 8px;border-bottom:1px solid #eee;font:13px Arial;text-align:right"
-    head = "".join(f'<th style="{th}{";text-align:left" if i < 4 else ""}">{h}</th>' for i, h in enumerate(
-        ["Player", "Team", "League", "Result", "MIN", "PTS", "REB", "AST", "STL", "BLK", "TO", "FG", "3P", "FT"]))
+    th = "padding:7px 6px;background:#85091e;color:#fff;font:600 11px Arial;text-align:right;white-space:nowrap"
+    td = "padding:7px 6px;border-bottom:1px solid #eee;font:13px Arial;text-align:right;white-space:nowrap;vertical-align:middle"
+    cols = ["Player", "Result", "MIN", "PTS", "REB", "AST", "STL", "BLK", "TO", "FG", "3P", "FT"]
+    head = "".join(f'<th style="{th}{";text-align:left" if i < 2 else ""}">{h}</th>' for i, h in enumerate(cols))
     body = ""
-    for pts, name, team, lg, g in rows:
-        cells = [name, team, lg, f'{g["wl"]} {g["sc"]} {"@" if g.get("ha") == "@" else "vs"} {g["opp"]}', g["min"], f"<b>{pts}</b>",
-                 g["reb"], g["ast"], g["stl"], g["blk"], g["tov"], f'{g["fgm"]}-{g["fga"]}', f'{g["tpm"]}-{g["tpa"]}', f'{g["ftm"]}-{g["fta"]}']
-        body += "<tr>" + "".join(f'<td style="{td}{";text-align:left" if i < 4 else ""}">{c if i == 5 else html.escape(str(c))}</td>'
-                                 for i, c in enumerate(cells)) + "</tr>"
+    for n, (pts, name, team, lg, g) in enumerate(rows):
+        bg = ";background:#faf6f7" if n % 2 else ""
+        who = (f'<b style="font:600 13px Arial">{html.escape(name)}</b><br>'
+               f'<span style="font:12px Arial;color:#6c6064">{html.escape(team)} · {html.escape(lg)}</span>')
+        res = (f'<span style="color:{"#1a7f37" if g["wl"] == "W" else "#ba0c2f"};font-weight:600">{g["wl"]}</span> {g["sc"]}<br>'
+               f'<span style="font:12px Arial;color:#6c6064">{"@" if g.get("ha") == "@" else "vs"} {html.escape(str(g["opp"]))}</span>')
+        stats = [g["min"], f"<b>{pts}</b>", g["reb"], g["ast"], g["stl"], g["blk"], g["tov"],
+                 f'{g["fgm"]}-{g["fga"]}', f'{g["tpm"]}-{g["tpa"]}', f'{g["ftm"]}-{g["fta"]}']
+        body += (f'<tr><td style="{td};text-align:left;white-space:normal;min-width:130px{bg}">{who}</td>'
+                 f'<td style="{td};text-align:left;white-space:normal;min-width:120px{bg}">{res}</td>'
+                 + "".join(f'<td style="{td}{bg}">{c if i == 1 else html.escape(str(c))}</td>' for i, c in enumerate(stats))
+                 + "</tr>")
     st_file = ROOT / "data" / "eurobasket_stats" / "status.json"
     st = json.loads(st_file.read_text()) if st_file.exists() else None
     eb, alert = eurobasket_status(today)
@@ -91,7 +98,7 @@ def build():
     page = f"""<div style="font:14px Arial;color:#1b1517;max-width:900px">
 <h2 style="font:700 20px Arial;color:#ba0c2f;margin:0 0 6px">{title}</h2>
 {alert}<p style="margin:0 0 12px">{lead}</p>
-{f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
+{f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table>' if rows else ''}
 <p style="margin:16px 0 4px"><a href="{SITE}#yesterday" style="color:#ba0c2f">See these games on the {NAME}</a>, plus 7-day stats, season averages, game logs and player views.</p>
 <p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p>
 <p style="margin:10px 0 0;color:#6c6064;font-size:12px">Statistical information maintained by Jordan Ngo. Please reach out to Nick/Jordan if there are any issues.</p></div>"""
