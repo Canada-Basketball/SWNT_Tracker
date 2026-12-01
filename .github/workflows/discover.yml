@@ -1,0 +1,37 @@
+# Manual only: helper runs for the Canadian women's tracker (finding players on Eurobasket).
+# Started by hand from the Actions tab; never runs on a schedule and never publishes or emails.
+name: Find Canadians
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_url:
+        description: "Eurobasket player page to start from (a Canadian player)"
+        default: "https://basketball.eurobasket.com/player/Shaina_Pellington/366290"
+
+permissions:
+  contents: read
+
+concurrency: daily-refresh   # shares the Eurobasket browser profile with the daily run, so never at the same time
+
+jobs:
+  eurobasket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests playwright beautifulsoup4 lxml playwright-stealth
+      - uses: actions/cache/restore@v4   # read-only: reuse the daily run's signed-in profile, don't overwrite it
+        with:
+          path: data/eurobasket_profile
+          key: eurobasket-profile-none
+          restore-keys: eurobasket-profile-
+      - name: List Canadian players on Eurobasket
+        env:
+          EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
+          EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
+          EUROBASKET_STEALTH: "1"
+        run: xvfb-run -a python eurobasket.py --discover "${{ inputs.start_url }}"
