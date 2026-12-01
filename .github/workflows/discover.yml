@@ -5,9 +5,9 @@ name: Find Canadians
 on:
   workflow_dispatch:
     inputs:
-      start_url:
-        description: "Eurobasket player page to start from (a Canadian player)"
-        default: "https://basketball.eurobasket.com/player/Shaina_Pellington/366290"
+      urls:
+        description: "A Canadian player's Eurobasket page, or one or more list pages (space-separated)"
+        default: "https://www.eurobasket.com/Canada/basketball-Players-Abroad.aspx?women=1 https://www.usbasket.com/Canada/basketball-Players-Abroad.aspx?women=1"
 
 permissions:
   contents: read
@@ -34,4 +34,4 @@ jobs:
           EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
           EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
           EUROBASKET_STEALTH: "1"
-        run: xvfb-run -a python eurobasket.py --discover "${{ inputs.start_url }}"
+        run: xvfb-run -a python eurobasket.py --discover ${{ inputs.urls }}
