@@ -5,8 +5,11 @@ name: Find Canadians
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "links = find Eurobasket links for data/canadians_overseas.json; lists = read the urls below"
+        default: "links"
       urls:
-        description: "A Canadian player's Eurobasket page, or one or more list pages (space-separated)"
+        description: "For mode lists: a Canadian player's Eurobasket page, or one or more list pages (space-separated)"
         default: "https://www.eurobasket.com/Canada/basketball-Players-Abroad.aspx?women=1 https://www.usbasket.com/Canada/basketball-Players-Abroad.aspx?women=1"
 
 permissions:
@@ -17,7 +20,7 @@ concurrency: daily-refresh   # shares the Eurobasket browser profile with the da
 jobs:
   eurobasket:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,9 +32,11 @@ jobs:
           path: data/eurobasket_profile
           key: eurobasket-profile-none
           restore-keys: eurobasket-profile-
-      - name: List Canadian players on Eurobasket
+      - name: Find Canadian players on Eurobasket
         env:
           EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
           EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
           EUROBASKET_STEALTH: "1"
-        run: xvfb-run -a python eurobasket.py --discover ${{ inputs.urls }}
+        run: |
+          if [ "${{ inputs.mode }}" = "links" ]; then xvfb-run -a python eurobasket.py --find-links data/canadians_overseas.json
+          else xvfb-run -a python eurobasket.py --discover ${{ inputs.urls }}; fi

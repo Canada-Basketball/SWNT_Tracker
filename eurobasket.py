@@ -285,6 +285,80 @@ def discover(start_url, max_lists=4):
             ctx.close()
 
 
+# Eurobasket's sister site and country page name for each country on the Canadians-abroad list
+SITES = {"Australia": "www.australiabasket.com", "China": "www.asia-basket.com", "Japan": "www.asia-basket.com",
+         "Taiwan": "www.asia-basket.com", "Philippines": "www.asia-basket.com", "Ecuador": "www.latinbasket.com",
+         "El Salvador": "www.latinbasket.com", "Nicaragua": "www.latinbasket.com"}
+PAGE_NAME = {"Holland": "Netherlands", "Czech Republic": "Czech-Republic", "United Kingdom": "United-Kingdom",
+             "El Salvador": "El-Salvador"}
+
+
+def _norm(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def find_links(path):
+    """Fill in the Eurobasket link of each player on the Canadians-abroad list that has none, using public
+    pages only: country page -> her team's page -> her link (matched by name). Prints FOUND / MISSING lines."""
+    from playwright.sync_api import sync_playwright
+    todo = [r for r in json.loads(Path(path).read_text()) if not r.get("eurobasket_url")]
+    by_country = {}
+    for r in todo:
+        by_country.setdefault(r["country"], []).append(r)
+    print(f"{len(todo)} players without a link, in {len(by_country)} countries", flush=True)
+    with sync_playwright() as p:
+        ctx = stealthify(p.chromium.launch_persistent_context(
+            PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
+            viewport={"width": 1400, "height": 950}))
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        links = lambda: page.eval_on_selector_all("a[href]", "as => as.map(a => [a.href, (a.innerText || a.title || '').trim()])")
+        seen_team = {}
+        def visit(url):
+            rest(*PAUSE)
+            page.goto(url, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page)
+            try:
+                page.wait_for_load_state("networkidle", timeout=10000)
+            except Exception:
+                pass
+            return links()
+        try:
+            for country, players in by_country.items():
+                site = SITES.get(country, "www.eurobasket.com")
+                url = f"https://{site}/{PAGE_NAME.get(country, country.replace(' ', '-'))}/basketball.aspx?women=1"
+                try:
+                    al = visit(url)
+                except Stop:
+                    raise
+                except Exception as ex:
+                    print(f"  {country}: country page failed ({type(ex).__name__})", flush=True); continue
+                teams = [(h, t) for h, t in al if "/team/" in h.lower()]
+                print(f"  {country}: {len(teams)} team links on {url}", flush=True)
+                for r in players:
+                    key = [w for w in _norm(r["team"]).split() if len(w) > 2] or _norm(r["team"]).split()
+                    cand = [h for h, t in teams if key and all(w in _norm(t + " " + h) for w in key[:1])]
+                    hit = None
+                    for th in dict.fromkeys(cand[:3]):
+                        if th not in seen_team:
+                            try:
+                                seen_team[th] = [(h, t) for h, t in visit(th) if "/player/" in h]
+                            except Stop:
+                                raise
+                            except Exception:
+                                seen_team[th] = []
+                        last, first = _norm(r["name"]).split()[-1], _norm(r["name"]).split()[0]
+                        for h, t in seen_team[th]:
+                            nt = _norm(t + " " + h)
+                            if last in nt and (first[:3] in nt):
+                                hit = h.split("?")[0]; break
+                        if hit:
+                            break
+                    print(f"{'FOUND' if hit else 'MISSING'} | {r['name']} | {r['team']} | {hit or ('team page not found' if not cand else 'not on team page')}", flush=True)
+        finally:
+            ctx.close()
+
+
 def save(out):
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(out, separators=(",", ":")))
@@ -335,6 +409,8 @@ def player(data, url):
 if __name__ == "__main__":
     if "--login" in sys.argv:
         login()
+    elif "--find-links" in sys.argv:  # python eurobasket.py --find-links data/canadians_overseas.json
+        find_links(next(a for a in sys.argv[1:] if a.endswith(".json")))
     elif "--discover" in sys.argv:  # python eurobasket.py --discover [start player url | list urls...]
         urls = [a for a in sys.argv[1:] if a.startswith("http")]
         lists = [u for u in urls if "Players-Abroad" in u or "/player/" not in u]

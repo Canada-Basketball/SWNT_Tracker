@@ -1,0 +1,670 @@
+[
+ {
+  "name": "Jose-Ann Johnson",
+  "country": "Albania",
+  "team": "Partizani",
+  "pos": "C",
+  "height": "6'4\"",
+  "born": "1993",
+  "marked": true
+ },
+ {
+  "name": "Kennedy Dickie",
+  "country": "Australia",
+  "team": "Eltham W.",
+  "pos": "F",
+  "height": "6'0\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Jessica Hanson",
+  "country": "Australia",
+  "team": "Bulleen B.",
+  "pos": "PG",
+  "height": "5'9\"",
+  "born": "1997",
+  "marked": false
+ },
+ {
+  "name": "Claire Mitchell",
+  "country": "Australia",
+  "team": "Mt Gambier",
+  "pos": "PG",
+  "height": "5'6\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Kim Pierre-Louis",
+  "country": "Australia",
+  "team": "Joondalup W.",
+  "pos": "F",
+  "height": "6'0\"",
+  "born": "1993",
+  "marked": true
+ },
+ {
+  "name": "Olivia Weekes",
+  "country": "Australia",
+  "team": "Bulleen B.",
+  "pos": "G",
+  "height": "5'11\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Cassandra Brown",
+  "country": "China",
+  "team": "Xinjiang",
+  "pos": "F/C",
+  "height": "6'3\"",
+  "born": "1992",
+  "marked": false
+ },
+ {
+  "name": "Shayeann Day-Wilson",
+  "country": "China",
+  "team": "Hebei",
+  "pos": "G",
+  "height": "5'6\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Brynn Masikewich",
+  "country": "Croatia",
+  "team": "Zadar",
+  "pos": "C",
+  "height": "6'3\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Cassandre Prosper",
+  "country": "Czech Republic",
+  "team": "USK Praha",
+  "pos": "G",
+  "height": "6'3\"",
+  "born": "2005",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/wd/618607"
+ },
+ {
+  "name": "Shaunae Brown",
+  "country": "Ecuador",
+  "team": "Cuenca",
+  "pos": "G",
+  "height": "5'5\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Arianna Macias",
+  "country": "Ecuador",
+  "team": "Iccan",
+  "pos": "G",
+  "height": "5'9\"",
+  "born": "1997",
+  "marked": false
+ },
+ {
+  "name": "Maezell Del Mundo",
+  "country": "United Kingdom",
+  "team": "Milton Keynes",
+  "pos": "G",
+  "height": "5'9\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Cara Misskey",
+  "country": "United Kingdom",
+  "team": "Leicester R.",
+  "pos": "G",
+  "height": "5'6\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Mackenzie Smith",
+  "country": "United Kingdom",
+  "team": "Caledonia G.",
+  "pos": "F",
+  "height": "5'10\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Julia Tuchscherer",
+  "country": "United Kingdom",
+  "team": "London L.",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2004",
+  "marked": false
+ },
+ {
+  "name": "Jadyn Weltz",
+  "country": "United Kingdom",
+  "team": "Caledonia G.",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Jazmyn Kellogg",
+  "country": "El Salvador",
+  "team": "Metapan",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Kayla Alexander",
+  "country": "Spain",
+  "team": "AzulMarino",
+  "pos": "C",
+  "height": "6'4\"",
+  "born": "1991",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kayla-Alexander/131400"
+ },
+ {
+  "name": "Tatyanna Burke",
+  "country": "Spain",
+  "team": "Lanzarote",
+  "pos": "G",
+  "height": "5'11\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Yvonne Ejim",
+  "country": "Spain",
+  "team": "AzulMarino",
+  "pos": "F",
+  "height": "5'11\"",
+  "born": "2002",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Yvonne-Ejim/441053"
+ },
+ {
+  "name": "Keylyn Filewich",
+  "country": "Spain",
+  "team": "ISB",
+  "pos": "C",
+  "height": "6'1\"",
+  "born": "1998",
+  "marked": false
+ },
+ {
+  "name": "Samantha Hill",
+  "country": "Spain",
+  "team": "Jairis",
+  "pos": "G",
+  "height": "5'10\"",
+  "born": "1994",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Hill/259991"
+ },
+ {
+  "name": "Brigitte Lefebvre-Okankwu",
+  "country": "Spain",
+  "team": "Coruna",
+  "pos": "F",
+  "height": "6'1\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Lisa Tesson",
+  "country": "Spain",
+  "team": "Cortegada",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Quinn Urbaniak-Dornstauder",
+  "country": "Spain",
+  "team": "Estepona",
+  "pos": "C",
+  "height": "6'4\"",
+  "born": "1995",
+  "marked": false
+ },
+ {
+  "name": "Amelie Collin",
+  "country": "France",
+  "team": "Dijonnais",
+  "pos": "G",
+  "height": "5'9\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Tineya Hylton",
+  "country": "France",
+  "team": "Franconville",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Shaina Pellington",
+  "country": "France",
+  "team": "Toulouse",
+  "pos": "G",
+  "height": "5'8\"",
+  "born": "1999",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Shaina_Pellington/366290"
+ },
+ {
+  "name": "Natsuki Szczokin",
+  "country": "France",
+  "team": "Nice",
+  "pos": "PG",
+  "height": "5'6\"",
+  "born": "2001",
+  "marked": true
+ },
+ {
+  "name": "Abigail Becker",
+  "country": "Germany",
+  "team": "Muenster",
+  "pos": "C",
+  "height": "6'4\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Andrea Dodig",
+  "country": "Germany",
+  "team": "Bad Homburg",
+  "pos": "G",
+  "height": "5'9\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Paris Kirk",
+  "country": "Germany",
+  "team": "Mainz",
+  "pos": "F/C",
+  "height": "6'2\"",
+  "born": "2004",
+  "marked": false
+ },
+ {
+  "name": "Kiyara Letlow",
+  "country": "Germany",
+  "team": "Heidelberg",
+  "pos": "F",
+  "height": "6'1\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Mikayla McFarlane",
+  "country": "Germany",
+  "team": "Wasserburg",
+  "pos": "F",
+  "height": "5'11\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Cheyenne Rowe",
+  "country": "Germany",
+  "team": "Bochum",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2004",
+  "marked": false
+ },
+ {
+  "name": "Tara Wallack",
+  "country": "Germany",
+  "team": "ALBA Berlin",
+  "pos": "G",
+  "height": "6'2\"",
+  "born": "2003",
+  "marked": false,
+  "eurobasket_url": "https://www.eurobasket.com/player/Tara-Wallack/520144"
+ },
+ {
+  "name": "Lashae Dwyer",
+  "country": "Greece",
+  "team": "Aris",
+  "pos": "G",
+  "height": "5'6\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Jahnae Gyles",
+  "country": "Ireland",
+  "team": "Swords Thunder",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": "1997",
+  "marked": false
+ },
+ {
+  "name": "Piper Ingalls",
+  "country": "Ireland",
+  "team": "Dublin Lions",
+  "pos": "G",
+  "height": "5'5\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Zayn Urbaniak-Dornstauder",
+  "country": "Ireland",
+  "team": "Trinity Meteors",
+  "pos": "C",
+  "height": "6'3\"",
+  "born": "1997",
+  "marked": true
+ },
+ {
+  "name": "Marlee Ball",
+  "country": "Iceland",
+  "team": "Valur",
+  "pos": "G",
+  "height": "5'11\"",
+  "born": "1996",
+  "marked": true
+ },
+ {
+  "name": "Oceane Kounkou",
+  "country": "Italy",
+  "team": "Salerno",
+  "pos": "G",
+  "height": "5'10\"",
+  "born": "1998",
+  "marked": false
+ },
+ {
+  "name": "Nicole Fransson",
+  "country": "Japan",
+  "team": "Himeji E.",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2000",
+  "marked": false
+ },
+ {
+  "name": "Latasha Lattimore",
+  "country": "Japan",
+  "team": "Sunshine R.",
+  "pos": "F",
+  "height": "6'4\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Emily Potter",
+  "country": "Japan",
+  "team": "Aishin AW",
+  "pos": "C",
+  "height": "6'5\"",
+  "born": "1995",
+  "marked": false
+ },
+ {
+  "name": "Niyah Becker",
+  "country": "Lithuania",
+  "team": "Kibirkstis",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2000",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Niyah-Becker/400080"
+ },
+ {
+  "name": "Marah Dykstra",
+  "country": "Luxembourg",
+  "team": "Contern",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2004",
+  "marked": false
+ },
+ {
+  "name": "Sarah Gates",
+  "country": "Luxembourg",
+  "team": "Contern",
+  "pos": "G",
+  "height": "5'10\"",
+  "born": "1999",
+  "marked": false
+ },
+ {
+  "name": "Isabella Gaudet",
+  "country": "Holland",
+  "team": "Jolly J.",
+  "pos": "G",
+  "height": "5'8\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Cassie Joli-Coeur",
+  "country": "Holland",
+  "team": "QSTA Utd",
+  "pos": "F",
+  "height": "6'3\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Roxane Makolo",
+  "country": "Nicaragua",
+  "team": "Leonas",
+  "pos": "G",
+  "height": "5'10\"",
+  "born": "2000",
+  "marked": true
+ },
+ {
+  "name": "Saicha Grant-Allen",
+  "country": "Philippines",
+  "team": "Akari Sparks",
+  "pos": "C",
+  "height": "6'5\"",
+  "born": "1995",
+  "marked": false
+ },
+ {
+  "name": "Allie McCarthy",
+  "country": "Portugal",
+  "team": "Academica",
+  "pos": "G/F",
+  "height": "6'0\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Nehita Oko-Oboh",
+  "country": "Portugal",
+  "team": "CAB Madeira",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Summer Pahl",
+  "country": "Portugal",
+  "team": "Ferragudo",
+  "pos": "G/F",
+  "height": "5'11\"",
+  "born": "2000",
+  "marked": false
+ },
+ {
+  "name": "Tiffany Reynolds",
+  "country": "Portugal",
+  "team": "Coimbroes",
+  "pos": "G",
+  "height": "5'9\"",
+  "born": "1998",
+  "marked": true
+ },
+ {
+  "name": "Sarah Te-Biasu",
+  "country": "Portugal",
+  "team": "Benfica",
+  "pos": "G",
+  "height": "5'5\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Madalyn Weinert",
+  "country": "Portugal",
+  "team": "CAB Madeira",
+  "pos": "G/F",
+  "height": "5'10\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Faith Dut",
+  "country": "Romania",
+  "team": "Sf.Gheorghe",
+  "pos": "F",
+  "height": "6'4\"",
+  "born": "2001",
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Faith-Dut/477478"
+ },
+ {
+  "name": "Oceana Hamilton",
+  "country": "Romania",
+  "team": "Rapid",
+  "pos": "C",
+  "height": "6'4\"",
+  "born": "1995",
+  "marked": false
+ },
+ {
+  "name": "Samantha Russell",
+  "country": "Serbia",
+  "team": "Ras",
+  "pos": "F",
+  "height": "6'0\"",
+  "born": null,
+  "marked": false
+ },
+ {
+  "name": "Marie Forsyth",
+  "country": "Switzerland",
+  "team": "Helios",
+  "pos": "SG",
+  "height": "6'1\"",
+  "born": "1999",
+  "marked": false
+ },
+ {
+  "name": "Lydia Melaschenko",
+  "country": "Switzerland",
+  "team": "Troistorrents",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": "2004",
+  "marked": false
+ },
+ {
+  "name": "Hannah Riddick",
+  "country": "Switzerland",
+  "team": "Fribourg",
+  "pos": "F",
+  "height": "6'1\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Madison Torresin",
+  "country": "Switzerland",
+  "team": "GC Zurich",
+  "pos": "G/F",
+  "height": "6'1\"",
+  "born": "1996",
+  "marked": false
+ },
+ {
+  "name": "Ella Wiebe",
+  "country": "Switzerland",
+  "team": "Aarau",
+  "pos": "F",
+  "height": "6'1\"",
+  "born": "2003",
+  "marked": false
+ },
+ {
+  "name": "Keishana Washington",
+  "country": "Slovakia",
+  "team": "Piestanske C.",
+  "pos": "G",
+  "height": "5'7\"",
+  "born": "2000",
+  "marked": false
+ },
+ {
+  "name": "Merissah Russell",
+  "country": "Sweden",
+  "team": "Lulea Basket",
+  "pos": "G",
+  "height": "6'0\"",
+  "born": "2002",
+  "marked": false,
+  "eurobasket_url": "https://www.eurobasket.com/player/Merissah-Russell/441054"
+ },
+ {
+  "name": "Mya Proctor",
+  "country": "Taiwan",
+  "team": "Cathay Life",
+  "pos": "G",
+  "height": "6'0\"",
+  "born": "2001",
+  "marked": false
+ },
+ {
+  "name": "Kiandra Browne",
+  "country": "Turkey",
+  "team": "Utku",
+  "pos": "F",
+  "height": "6'2\"",
+  "born": "2002",
+  "marked": false
+ },
+ {
+  "name": "Adut Bulgak",
+  "country": "Turkey",
+  "team": "Emlak",
+  "pos": "C/F",
+  "height": "6'4\"",
+  "born": "1992",
+  "marked": true
+ },
+ {
+  "name": "Shay Colley",
+  "country": "Czech Republic",
+  "team": "Brno",
+  "pos": "G",
+  "height": null,
+  "born": null,
+  "marked": false,
+  "added_by_hand": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Shaylisha-Colley/260034"
+ }
+]
