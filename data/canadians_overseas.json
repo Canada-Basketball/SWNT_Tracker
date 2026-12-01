@@ -7,7 +7,10 @@
   "height": "6'4\"",
   "born": "1993",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Jose-Ann-Johnson/238064"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jose-Ann-Johnson/238064",
+  "photo_pages": [
+   "https://goduquesne.com/sports/womens-basketball/roster/jose-ann-johnson/2124"
+  ]
  },
  {
   "name": "Kennedy Dickie",
@@ -28,7 +31,10 @@
   "height": "5'9\"",
   "born": "1997",
   "marked": false,
-  "eurobasket_url": "https://basketball.australiabasket.com/player/Jessica-Hanson/378353"
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Jessica-Hanson/378353",
+  "photo_pages": [
+   "https://gothunderbirds.ca/sports/womens-basketball/roster/jessica-hanson/7557"
+  ]
  },
  {
   "name": "Claire Mitchell",
@@ -38,7 +44,10 @@
   "height": "5'6\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.australiabasket.com/player/Claire-Mitchell/412233"
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Claire-Mitchell/412233",
+  "photo_pages": [
+   "https://athletics.uwaterloo.ca/sports/womens-basketball/roster/claire-mitchell/7075"
+  ]
  },
  {
   "name": "Kim Pierre-Louis",
@@ -48,7 +57,11 @@
   "height": "6'0\"",
   "born": "1993",
   "marked": true,
-  "eurobasket_url": "https://basketball.australiabasket.com/player/Kim-Pierre-Louis/225314"
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kim-Pierre-Louis/225314",
+  "photo_pages": [
+   "https://www.fiba.basketball/en/players/220730-kim-pierre-louis",
+   "https://umassathletics.com/sports/womens-basketball/roster/kim-pierrelouis/3762"
+  ]
  },
  {
   "name": "Olivia Weekes",
@@ -58,7 +71,10 @@
   "height": "5'11\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.australiabasket.com/player/Olivia-Weekes/625977"
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Olivia-Weekes/625977",
+  "photo_pages": [
+   "https://gothunderbirds.ca/sports/womens-basketball/roster/olivia-weekes/12496"
+  ]
  },
  {
   "name": "Cassandra Brown",
@@ -68,7 +84,11 @@
   "height": "6'3\"",
   "born": "1992",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796",
+  "photo_pages": [
+   "https://portlandpilots.com/sports/womens-basketball/roster/cassandra-brown/3619",
+   "https://www.basketball.ca/athlete/cassandra-brown"
+  ]
  },
  {
   "name": "Shayeann Day-Wilson",
@@ -121,7 +141,10 @@
   "height": "5'9\"",
   "born": "1997",
   "marked": false,
-  "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792"
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792",
+  "photo_pages": [
+   "https://www.atlanticuniversitysport.com/sports/wbkb/2021-22/players/ariannamaciassaes"
+  ]
  },
  {
   "name": "Maezell Del Mundo",
@@ -131,7 +154,10 @@
   "height": "5'9\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Maezell-Del-Mundo/695624"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Maezell-Del-Mundo/695624",
+  "photo_pages": [
+   "https://www.ocaa.com/sports/wbkb/2023-24/players/maezelldelmundo8f9h"
+  ]
  },
  {
   "name": "Cara Misskey",
@@ -141,7 +167,10 @@
   "height": "5'6\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Cara-Misskey/598324"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cara-Misskey/598324",
+  "photo_pages": [
+   "https://reginacougars.com/sports/womens-basketball/roster/cara-misskey/9441"
+  ]
  },
  {
   "name": "Mackenzie Smith",
@@ -162,7 +191,10 @@
   "height": "6'2\"",
   "born": "2004",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Julia-Tuchscherer/625969"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Julia-Tuchscherer/625969",
+  "photo_pages": [
+   "https://www.thelondonlions.com/news/london-lions-add-canadian-centre-julia-tuchscherer"
+  ]
  },
  {
   "name": "Jadyn Weltz",
@@ -183,7 +215,10 @@
   "height": "5'7\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.latinbasket.com/player/Jazmyn-Kellogg/696884"
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Jazmyn-Kellogg/696884",
+  "photo_pages": [
+   "https://stmu.ca/player/jazmyn-kellogg/"
+  ]
  },
  {
   "name": "Kayla Alexander",
@@ -203,7 +238,11 @@
   "height": "5'11\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Tatyanna-Burke/531429"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tatyanna-Burke/531429",
+  "photo_pages": [
+   "https://sprott.carleton.ca/2024/tatyanna-burke-bib-24/",
+   "https://noticiascanarias.es/deportes/tatyanna-burke-se-une-al-magec-tias-lanzarote-para-la-nueva-temporada"
+  ]
  },
  {
   "name": "Yvonne Ejim",
@@ -223,7 +262,11 @@
   "height": "6'1\"",
   "born": "1998",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Keylyn-Filewich/412157"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keylyn-Filewich/412157",
+  "photo_pages": [
+   "https://wesmen.ca/sports/womens-basketball/roster/keylyn-filewich/554",
+   "https://gothunderbirds.ca/sports/womens-basketball/roster/keylyn-filewich/8633"
+  ]
  },
  {
   "name": "Samantha Hill",
@@ -233,7 +276,10 @@
   "height": "5'10\"",
   "born": "1994",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Hill/259991"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Hill/259991",
+  "photo_pages": [
+   "https://hokiesports.com/sports/womens-basketball/roster/player/samantha-hill-3"
+  ]
  },
  {
   "name": "Brigitte Lefebvre-Okankwu",
@@ -243,7 +289,10 @@
   "height": "6'1\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969",
+  "photo_pages": [
+   "https://thefulcrum.ca/sports/athlete-profile-brigitte-lefebvre-okankwu/"
+  ]
  },
  {
   "name": "Lisa Tesson",
@@ -264,7 +313,10 @@
   "height": "6'4\"",
   "born": "1995",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Quinn-Urbaniak-Dornstauder/260032"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Quinn-Urbaniak-Dornstauder/260032",
+  "photo_pages": [
+   "https://www.bebasket.fr/joueur/quinn-urbaniak-dornstauder"
+  ]
  },
  {
   "name": "Amelie Collin",
@@ -274,7 +326,10 @@
   "height": "5'9\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Amelie-Collin/627329"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Amelie-Collin/627329",
+  "photo_pages": [
+   "https://godinos.com/sports/womens-basketball/roster/am-lie-collin/16826"
+  ]
  },
  {
   "name": "Tineya Hylton",
@@ -305,7 +360,10 @@
   "height": "5'6\"",
   "born": "2001",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Natsuki-Szczokin/531466"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Natsuki-Szczokin/531466",
+  "photo_pages": [
+   "https://teams.geegees.ca/sports/wbkb/2023-24/bios/szczokin_natsuki_8hi4"
+  ]
  },
  {
   "name": "Abigail Becker",
@@ -315,7 +373,11 @@
   "height": "6'4\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Abigail-Becker/598400"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Abigail-Becker/598400",
+  "photo_pages": [
+   "https://govikesgo.com/sports/womens-basketball/roster/abigail-becker/7576",
+   "https://unibaskets.ms/2026/08/14/kanadische-centerin-abigail-becker-wechselt-zum-ubc-muenster/"
+  ]
  },
  {
   "name": "Andrea Dodig",
@@ -325,7 +387,10 @@
   "height": "5'9\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Andrea-Dodig/531433"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Andrea-Dodig/531433",
+  "photo_pages": [
+   "https://huskies.usask.ca/sports/womens-basketball/roster/andrea-dodig/6445"
+  ]
  },
  {
   "name": "Paris Kirk",
@@ -346,7 +411,10 @@
   "height": "6'1\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiyara-Letlow/597923"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiyara-Letlow/597923",
+  "photo_pages": [
+   "https://www.cbu.ca/newsroom/articles/kiyara-letlow-named-u-sports-rookie-of-the-year/"
+  ]
  },
  {
   "name": "Mikayla McFarlane",
@@ -356,7 +424,10 @@
   "height": "5'11\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Mikayla-McFarlane/627469"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mikayla-McFarlane/627469",
+  "photo_pages": [
+   "https://gogaelsgo.com/sports/womens-basketball/roster/mikayla-mcfarlane/15017"
+  ]
  },
  {
   "name": "Cheyenne Rowe",
@@ -398,7 +469,11 @@
   "height": "5'7\"",
   "born": "1997",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Jahnae-Gyles/378313"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jahnae-Gyles/378313",
+  "photo_pages": [
+   "https://www.ocaa.com/sports/wbkb/2019-20/players/jahnaegylesaphm",
+   "https://tolkabasketball.ie/articles/129375"
+  ]
  },
  {
   "name": "Piper Ingalls",
@@ -408,7 +483,10 @@
   "height": "5'5\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Piper-Ingalls/538006"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Piper-Ingalls/538006",
+  "photo_pages": [
+   "https://brandonu.ca/womens-week/womens-week-2023/piper-ingalls"
+  ]
  },
  {
   "name": "Zayn Urbaniak-Dornstauder",
@@ -418,7 +496,10 @@
   "height": "6'3\"",
   "born": "1997",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987",
+  "photo_pages": [
+   "https://elitebasketballagents.com/player/zayn-urbaniak-dornstauder/"
+  ]
  },
  {
   "name": "Marlee Ball",
@@ -428,7 +509,11 @@
   "height": "5'11\"",
   "born": "1996",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285",
+  "photo_pages": [
+   "https://teamengland.org/team-england-athletes/marlee-ball",
+   "https://algomathunderbirds.ca/sports/womens-basketball/roster/marlee-ball/595"
+  ]
  },
  {
   "name": "Oceane Kounkou",
@@ -449,7 +534,10 @@
   "height": "6'2\"",
   "born": "2000",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Nicole-Fransson/489805"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Nicole-Fransson/489805",
+  "photo_pages": [
+   "https://gospartans.ca/sports/womens-basketball/roster/nicole-fransson/3998"
+  ]
  },
  {
   "name": "Latasha Lattimore",
@@ -470,7 +558,10 @@
   "height": "6'5\"",
   "born": "1995",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263",
+  "photo_pages": [
+   "https://www.fiba.basketball/en/events/fiba-womens-americup-2025/teams/canada/188566-emily-potter"
+  ]
  },
  {
   "name": "Niyah Becker",
@@ -501,7 +592,10 @@
   "height": "5'10\"",
   "born": "1999",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Gates/457947"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Gates/457947",
+  "photo_pages": [
+   "https://marauders.ca/news/2023/7/6/womens-basketball-mcmaster-marauder-womens-basketball-star-sarah-gates-signs-professional-contract-with-bbz-opladen-hawks.aspx"
+  ]
  },
  {
   "name": "Isabella Gaudet",
@@ -511,7 +605,10 @@
   "height": "5'8\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Isabella-Gaudet/627468"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Isabella-Gaudet/627468",
+  "photo_pages": [
+   "https://gogaelsgo.com/sports/womens-basketball/roster/bella-gaudet/15012"
+  ]
  },
  {
   "name": "Cassie Joli-Coeur",
@@ -521,7 +618,10 @@
   "height": "6'3\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Cassie-Joli-Coeur/672236"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cassie-Joli-Coeur/672236",
+  "photo_pages": [
+   "https://unitedbasketball.nl/en/news/united-basketball-strengthens-frontcourt-with-canadian-cassie-joli-coeur/"
+  ]
  },
  {
   "name": "Roxane Makolo",
@@ -542,7 +642,11 @@
   "height": "6'5\"",
   "born": "1995",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Saicha-Grant-Allen/225257"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Saicha-Grant-Allen/225257",
+  "photo_pages": [
+   "https://www.fiba.basketball/en/players/188560-saicha-patrica-grant-allen",
+   "https://daytonflyers.com/sports/womens-basketball/roster/saicha--grant-allen/4001"
+  ]
  },
  {
   "name": "Allie McCarthy",
@@ -563,7 +667,10 @@
   "height": "6'2\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Nehita-Oko-Oboh/672288"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Nehita-Oko-Oboh/672288",
+  "photo_pages": [
+   "https://athletics.uwaterloo.ca/news/2025/6/20/womens-basketball-nehita-oko-obohs-star-rising-further-with-hoopqueens-team-tide.aspx"
+  ]
  },
  {
   "name": "Summer Pahl",
@@ -584,7 +691,11 @@
   "height": "5'9\"",
   "born": "1998",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909",
+  "photo_pages": [
+   "https://www.oua.ca/sports/wbkb/2017-18/players/tiffanyreynoldshpge",
+   "https://themwba.ca/2023/09/09/mwba-stalwart-inks-pro-deal/"
+  ]
  },
  {
   "name": "Sarah Te-Biasu",
@@ -605,7 +716,10 @@
   "height": "5'10\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Madalyn-Weinert/627563"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madalyn-Weinert/627563",
+  "photo_pages": [
+   "https://gobadgers.ca/sports/womens-basketball/roster/madalyn-weinert/12483"
+  ]
  },
  {
   "name": "Faith Dut",
@@ -625,7 +739,10 @@
   "height": "6'4\"",
   "born": "1995",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceana-Hamilton/303816"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceana-Hamilton/303816",
+  "photo_pages": [
+   "https://rolltide.com/sports/womens-basketball/roster/oceana-hamilton/400"
+  ]
  },
  {
   "name": "Samantha Russell",
@@ -635,7 +752,10 @@
   "height": "6'0\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Russell/625934"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Russell/625934",
+  "photo_pages": [
+   "https://acadiaathletics.ca/sports/wbkb/2024-25/bios/russell_samantha_t46n"
+  ]
  },
  {
   "name": "Marie Forsyth",
@@ -677,7 +797,11 @@
   "height": "6'1\"",
   "born": "1996",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Madison-Torresin/395132"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madison-Torresin/395132",
+  "photo_pages": [
+   "https://wcupagoldenrams.com/sports/womens-basketball/roster/madison-torresin/9075",
+   "https://elitebasketballagents.com/player/madison-torresin/"
+  ]
  },
  {
   "name": "Ella Wiebe",
@@ -687,7 +811,10 @@
   "height": "6'1\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Ella-Wiebe/626003"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Ella-Wiebe/626003",
+  "photo_pages": [
+   "https://huskies.usask.ca/sports/womens-basketball/roster/ella-murphy-wiebe/6082"
+  ]
  },
  {
   "name": "Keishana Washington",
@@ -718,7 +845,10 @@
   "height": "6'0\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Mya-Proctor/531381"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Mya-Proctor/531381",
+  "photo_pages": [
+   "https://godinos.com/sports/womens-basketball/roster/mya-proctor/16062"
+  ]
  },
  {
   "name": "Kiandra Browne",
@@ -739,7 +869,11 @@
   "height": "6'4\"",
   "born": "1992",
   "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779",
+  "photo_pages": [
+   "https://auprosports.com/basketball/athletes/adut-bulgak/",
+   "https://basquetgirona.com/en/noticia/adut-bulgak-new-player-for-spar-girona/"
+  ]
  },
  {
   "name": "Shay Colley",
