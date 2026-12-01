@@ -298,7 +298,10 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
     "canadians": [("<title>Canada SWNT Tracker</title>", "<title>Canadian Women's Basketball Tracker</title>"),
                   ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
                    '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
-                  (">SWNT Player Watch</button>", ">Player Watch</button>"),
+                  # Player Watch and the Detailed Player Profile are SWNT-only
+                  ('<button data-tab="watch">SWNT Player Watch</button>', ""),
+                  ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
+                  ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
                   ('"Canada · Senior Women"', '"Canada"'),
                   ("<span>Canada Basketball · SWNT</span>", "<span>Canada Basketball · Canadians Tracker</span>")],
 }
@@ -403,14 +406,14 @@ def main():
     payload = {
         "built": dt.datetime.now(ZoneInfo("America/Toronto")).date().isoformat(),  # Toronto date: "yesterday" = built - 1 on the page and in the email
         "data_through": str(data_date),
-        "current": current, "in_season": in_season, "club_season": overseas.SEASON, "players": players,
+        "site": SITE, "current": current, "in_season": in_season, "club_season": overseas.SEASON, "players": players,
     }
     logo_svg = (ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()
     html = site_text((ROOT / "template.html").read_text()).replace(
         "/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))).replace(
         "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
     # scouting-report demo page: same data, its own template
-    if (ROOT / "profile.html").exists():
+    if (ROOT / "profile.html").exists() and SITE != "canadians":
         tpl = (ROOT / "template.html").read_text()
         chart = tpl[tpl.index("/* ---- shot chart"):tpl.index("/* ---- cards ---- */")]  # one shot-chart source
         page = site_text((ROOT / "profile.html").read_text()).replace("/*__SHOTCHART__*/", chart).replace(

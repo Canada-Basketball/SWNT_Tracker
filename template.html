@@ -800,7 +800,9 @@ function openPlayer(p, skey) {
   if (location.hash !== "#" + p.slug) history.replaceState(null, "", "#" + p.slug);
 }
 function closePlayer() { const d = $("#dlg"); if (d.open) d.close(); }
-$("#dlg").addEventListener("close", () => { cur = null; hideTip(); if (location.hash !== "#watch") history.replaceState(null, "", "#watch"); });
+$("#dlg").addEventListener("close", () => { cur = null; hideTip();
+  const back = DATA.site === "canadians" ? "#" + lgTab : "#watch";  // back to the tab the pop-up opened over
+  if (location.hash !== back) history.replaceState(null, "", back); });
 $("#dlg").addEventListener("click", e => {
   if (e.target === e.currentTarget || e.target.closest("[data-close]")) return closePlayer();
   const sb = e.target.closest("[data-season]"); if (sb && cur) openPlayer(cur, sb.dataset.season);
@@ -1047,9 +1049,10 @@ function showTab(t) {
 }
 function fromHash() {
   const h = location.hash.slice(1), p = P.find(x => x.slug === h);
-  if (p) { showTab("watch"); openPlayer(p); return; }
+  const watch = DATA.site !== "canadians";  // the Canadians tracker has no Player Watch tab: pop-ups open over the tables
+  if (p) { if (watch) showTab("watch"); else if (!lgTab || $("#league").hidden) showTab("international"); openPlayer(p); return; }
   closePlayer();
-  showTab(TABS[h] || h === "watch" || h === "yesterday" ? h : "international");  // the daily email links to #yesterday
+  showTab(TABS[h] || (h === "watch" && watch) || h === "yesterday" ? h : "international");  // the daily email links to #yesterday
 }
 addEventListener("hashchange", fromHash);
 fromHash();
