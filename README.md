@@ -71,7 +71,7 @@ Edit `players.json`. Fields:
 | `fiba_photo` | `{person, competition}` for the FIBA headshot |
 | `team`, `note`, `pos` | Fallbacks shown when a source has nothing |
 
-Overseas Canadians' photos: `data/canadians_overseas.json` lists each player's bio pages found by web search (`photo_pages`: university roster, FIBA, club or news page; never Eurobasket). The manual **Fetch photos** workflow (`photos.py`) saves the headshot from those pages into `data/photos/` and commits it; players who were in D-I or the WNBA use their ESPN headshot (`photo_url`) instead.
+Overseas Canadians' photos: `data/canadians_overseas.json` lists each player's bio pages found by web search (`photo_pages`: university roster, FIBA, club or news page; never Eurobasket). The manual **Fetch photos** workflow (`photos.py`) saves the headshot from those pages into `data/photos/` and commits it; players who were in D-I or the WNBA use their ESPN headshot (`photo_url`) instead. Photos in `data/photos/` are head-and-shoulders cutouts with the background removed (transparent PNG), so they sit on the red card like the ESPN headshots; a new photo should be cut out the same way (e.g. with `rembg`).
 
 Overrides: drop an image in `data/photos/<player-slug>.png` (e.g. `sami-hill.png`) to replace a photo, or in `data/logos/<club-slug>.png` (e.g. `lulea-basket.png`) to replace a club logo.
 
