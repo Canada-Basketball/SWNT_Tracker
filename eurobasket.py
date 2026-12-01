@@ -218,6 +218,24 @@ def fetch(players):
     return True
 
 
+def show_list(page, href):
+    """Print the player links on one Eurobasket list page (names and links only)."""
+    page.goto(href, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+    try:
+        page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    al = page.eval_on_selector_all("a[href]", "as => as.map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 80)])")
+    pl = [(t, h) for h, t in al if re.search(r"/player/|Player\.aspx|PlayerID", h, re.I)]
+    print(f"\nLIST {href}\n  title {page.title()!r}; {len(al)} links, {len(pl)} player links; "
+          f"{'subscribers-only notice' if page.locator('text=ONLY FOR SUBSCRIBERS').count() else 'no paywall notice'}", flush=True)
+    for t, h in pl[:400]:
+        print(f"    {t} | {h}", flush=True)
+    if not pl:  # show what the page does link to, to find the right list
+        for h, t in al[60:140]:
+            print(f"    link: {t!r} -> {h}", flush=True)
+
+
 def discover(start_url, max_lists=4):
     """Find Eurobasket's list of Canadian women's players: open a known Canadian's page with the usual
     signed-in browser, follow the links that point at Canada / players abroad, and print the player links
@@ -302,9 +320,31 @@ def player(data, url):
 if __name__ == "__main__":
     if "--login" in sys.argv:
         login()
-    elif "--discover" in sys.argv:  # python eurobasket.py --discover [start player url]
-        rest_args = [a for a in sys.argv[1:] if a.startswith("http")]
-        discover(rest_args[0] if rest_args else "https://basketball.eurobasket.com/player/Shaina_Pellington/366290")
+    elif "--discover" in sys.argv:  # python eurobasket.py --discover [start player url | list urls...]
+        urls = [a for a in sys.argv[1:] if a.startswith("http")]
+        lists = [u for u in urls if "Players-Abroad" in u or "/player/" not in u]
+        if lists:  # list pages given directly: sign in via a player page first, then read each list
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                ctx = stealthify(p.chromium.launch_persistent_context(
+                    PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
+                    viewport={"width": 1400, "height": 950}))
+                page = ctx.pages[0] if ctx.pages else ctx.new_page()
+                start = "https://basketball.eurobasket.com/player/Shaina_Pellington/366290"
+                page.goto(start, timeout=60000, wait_until="domcontentloaded"); wait_cloudflare(page); rest()
+                if page.locator("text=ONLY FOR SUBSCRIBERS").count():
+                    sign_in(page)
+                for u in lists:
+                    rest(*PAUSE)
+                    try:
+                        show_list(page, u)
+                    except Stop:
+                        raise
+                    except Exception as ex:
+                        print(f"  {u}: {type(ex).__name__}: {ex}", flush=True)
+                ctx.close()
+        else:
+            discover(urls[0] if urls else "https://basketball.eurobasket.com/player/Shaina_Pellington/366290")
     else:
         roster = json.loads((ROOT / "players.json").read_text())
         r = fetch([p for p in roster if p.get("eurobasket_url")])
