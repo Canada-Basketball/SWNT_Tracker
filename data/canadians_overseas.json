@@ -6,7 +6,8 @@
   "pos": "C",
   "height": "6'4\"",
   "born": "1993",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jose-Ann-Johnson/238064"
  },
  {
   "name": "Kennedy Dickie",
@@ -15,7 +16,8 @@
   "pos": "F",
   "height": "6'0\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kennedy-Dickie/523280"
  },
  {
   "name": "Jessica Hanson",
@@ -24,7 +26,8 @@
   "pos": "PG",
   "height": "5'9\"",
   "born": "1997",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Jessica-Hanson/378353"
  },
  {
   "name": "Claire Mitchell",
@@ -33,7 +36,8 @@
   "pos": "PG",
   "height": "5'6\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Claire-Mitchell/412233"
  },
  {
   "name": "Kim Pierre-Louis",
@@ -42,7 +46,8 @@
   "pos": "F",
   "height": "6'0\"",
   "born": "1993",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kim-Pierre-Louis/225314"
  },
  {
   "name": "Olivia Weekes",
@@ -51,7 +56,8 @@
   "pos": "G",
   "height": "5'11\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Olivia-Weekes/625977"
  },
  {
   "name": "Cassandra Brown",
@@ -60,7 +66,8 @@
   "pos": "F/C",
   "height": "6'3\"",
   "born": "1992",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796"
  },
  {
   "name": "Shayeann Day-Wilson",
@@ -78,7 +85,8 @@
   "pos": "C",
   "height": "6'3\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brynn-Masikewich/441055"
  },
  {
   "name": "Cassandre Prosper",
@@ -106,7 +114,8 @@
   "pos": "G",
   "height": "5'9\"",
   "born": "1997",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792"
  },
  {
   "name": "Maezell Del Mundo",
@@ -115,7 +124,8 @@
   "pos": "G",
   "height": "5'9\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Maezell-Del-Mundo/695624"
  },
  {
   "name": "Cara Misskey",
@@ -124,7 +134,8 @@
   "pos": "G",
   "height": "5'6\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cara-Misskey/598324"
  },
  {
   "name": "Mackenzie Smith",
@@ -133,7 +144,8 @@
   "pos": "F",
   "height": "5'10\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mackenzie-Smith/615400"
  },
  {
   "name": "Julia Tuchscherer",
@@ -142,7 +154,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2004",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Julia-Tuchscherer/625969"
  },
  {
   "name": "Jadyn Weltz",
@@ -151,7 +164,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jadyn-Weltz/610720"
  },
  {
   "name": "Jazmyn Kellogg",
@@ -179,7 +193,8 @@
   "pos": "G",
   "height": "5'11\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tatyanna-Burke/531429"
  },
  {
   "name": "Yvonne Ejim",
@@ -198,7 +213,8 @@
   "pos": "C",
   "height": "6'1\"",
   "born": "1998",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keylyn-Filewich/412157"
  },
  {
   "name": "Samantha Hill",
@@ -226,7 +242,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lisa-Tesson/610777"
  },
  {
   "name": "Quinn Urbaniak-Dornstauder",
@@ -235,7 +252,8 @@
   "pos": "C",
   "height": "6'4\"",
   "born": "1995",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Quinn-Urbaniak-Dornstauder/260032"
  },
  {
   "name": "Amelie Collin",
@@ -253,7 +271,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tineya-Hylton/639894"
  },
  {
   "name": "Shaina Pellington",
@@ -272,7 +291,8 @@
   "pos": "PG",
   "height": "5'6\"",
   "born": "2001",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Natsuki-Szczokin/531466"
  },
  {
   "name": "Abigail Becker",
@@ -281,7 +301,8 @@
   "pos": "C",
   "height": "6'4\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Abigail-Becker/598400"
  },
  {
   "name": "Andrea Dodig",
@@ -290,7 +311,8 @@
   "pos": "G",
   "height": "5'9\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Andrea-Dodig/531433"
  },
  {
   "name": "Paris Kirk",
@@ -299,7 +321,8 @@
   "pos": "F/C",
   "height": "6'2\"",
   "born": "2004",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Paris-Kirk/668483"
  },
  {
   "name": "Kiyara Letlow",
@@ -308,7 +331,8 @@
   "pos": "F",
   "height": "6'1\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiyara-Letlow/597923"
  },
  {
   "name": "Mikayla McFarlane",
@@ -317,7 +341,8 @@
   "pos": "F",
   "height": "5'11\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mikayla-McFarlane/627469"
  },
  {
   "name": "Cheyenne Rowe",
@@ -326,7 +351,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2004",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cheyenne-Rowe/657277"
  },
  {
   "name": "Tara Wallack",
@@ -345,7 +371,8 @@
   "pos": "G",
   "height": "5'6\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lashae-Dwyer/611084"
  },
  {
   "name": "Jahnae Gyles",
@@ -354,7 +381,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": "1997",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jahnae-Gyles/378313"
  },
  {
   "name": "Piper Ingalls",
@@ -372,7 +400,8 @@
   "pos": "C",
   "height": "6'3\"",
   "born": "1997",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987"
  },
  {
   "name": "Marlee Ball",
@@ -381,7 +410,8 @@
   "pos": "G",
   "height": "5'11\"",
   "born": "1996",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285"
  },
  {
   "name": "Oceane Kounkou",
@@ -390,7 +420,8 @@
   "pos": "G",
   "height": "5'10\"",
   "born": "1998",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceane-Kounkou/481076"
  },
  {
   "name": "Nicole Fransson",
@@ -408,7 +439,8 @@
   "pos": "F",
   "height": "6'4\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231"
  },
  {
   "name": "Emily Potter",
@@ -417,7 +449,8 @@
   "pos": "C",
   "height": "6'5\"",
   "born": "1995",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263"
  },
  {
   "name": "Niyah Becker",
@@ -436,7 +469,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2004",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marah-Dykstra/657274"
  },
  {
   "name": "Sarah Gates",
@@ -445,7 +479,8 @@
   "pos": "G",
   "height": "5'10\"",
   "born": "1999",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Gates/457947"
  },
  {
   "name": "Isabella Gaudet",
@@ -472,7 +507,8 @@
   "pos": "G",
   "height": "5'10\"",
   "born": "2000",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Roxane-Makolo/366288"
  },
  {
   "name": "Saicha Grant-Allen",
@@ -499,7 +535,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Nehita-Oko-Oboh/672288"
  },
  {
   "name": "Summer Pahl",
@@ -508,7 +545,8 @@
   "pos": "G/F",
   "height": "5'11\"",
   "born": "2000",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Summer-Pahl/490419"
  },
  {
   "name": "Tiffany Reynolds",
@@ -517,7 +555,8 @@
   "pos": "G",
   "height": "5'9\"",
   "born": "1998",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909"
  },
  {
   "name": "Sarah Te-Biasu",
@@ -526,7 +565,8 @@
   "pos": "G",
   "height": "5'5\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Te-Biasu/441046"
  },
  {
   "name": "Madalyn Weinert",
@@ -535,7 +575,8 @@
   "pos": "G/F",
   "height": "5'10\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madalyn-Weinert/627563"
  },
  {
   "name": "Faith Dut",
@@ -554,7 +595,8 @@
   "pos": "C",
   "height": "6'4\"",
   "born": "1995",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceana-Hamilton/303816"
  },
  {
   "name": "Samantha Russell",
@@ -563,7 +605,8 @@
   "pos": "F",
   "height": "6'0\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Russell/625934"
  },
  {
   "name": "Marie Forsyth",
@@ -572,7 +615,8 @@
   "pos": "SG",
   "height": "6'1\"",
   "born": "1999",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marie-Forsyth/366285"
  },
  {
   "name": "Lydia Melaschenko",
@@ -581,7 +625,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": "2004",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lydia-Melaschenko/667624"
  },
  {
   "name": "Hannah Riddick",
@@ -590,7 +635,8 @@
   "pos": "F",
   "height": "6'1\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Hannah-Riddick/520142"
  },
  {
   "name": "Madison Torresin",
@@ -599,7 +645,8 @@
   "pos": "G/F",
   "height": "6'1\"",
   "born": "1996",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madison-Torresin/395132"
  },
  {
   "name": "Ella Wiebe",
@@ -608,7 +655,8 @@
   "pos": "F",
   "height": "6'1\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Ella-Wiebe/626003"
  },
  {
   "name": "Keishana Washington",
@@ -617,7 +665,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": "2000",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keishana-Washington/400085"
  },
  {
   "name": "Merissah Russell",
@@ -645,7 +694,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492"
  },
  {
   "name": "Adut Bulgak",
@@ -654,7 +704,8 @@
   "pos": "C/F",
   "height": "6'4\"",
   "born": "1992",
-  "marked": true
+  "marked": true,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779"
  },
  {
   "name": "Shay Colley",
