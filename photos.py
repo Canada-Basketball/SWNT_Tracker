@@ -21,7 +21,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "data" / "photos"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                     "Chrome/131.0 Safari/537.36"}
-SKIP = re.compile(r"logo|placeholder|default|silhouette|favicon|sprite|icon", re.I)
+SKIP = re.compile(r"logo|placeholder|default|silhouette|favicon|sprite|icon|ixnotudf6nlodgl1l3c5", re.I)  # last: FIBA stock image
 FIBA = ("https://assets.fiba.basketball/image/upload/w_2800/c_pad,ar_12:10/c_pad,ar_10:12/"
         "ar_10:12,c_crop,g_face,z_0.25/e_trim/c_lpad,ar_1:1/w_2800/q_auto/f_png/"
         ".headshot--person_{person}--competition_{competition}")
