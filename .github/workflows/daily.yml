@@ -16,6 +16,10 @@ on:
         description: "Send the daily email (untick to test without emailing anyone)"
         type: boolean
         default: true
+      eurobasket:
+        description: "Pull Eurobasket (untick to test the build without visiting Eurobasket)"
+        type: boolean
+        default: true
       stealth:
         description: "Eurobasket stealth mode (playwright-stealth patches + scrolling); always on for the daily schedule"
         type: boolean
@@ -30,7 +34,7 @@ concurrency: daily-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 140   # up to 75 min waiting for NCAA data + the Eurobasket retry
+    timeout-minutes: 260   # up to 75 min waiting for NCAA data + ~45 min of Eurobasket pages (+ one retry)
     steps:
       - uses: actions/checkout@v4
 
@@ -46,6 +50,12 @@ jobs:
         if: github.event_name != 'schedule'   # the noon backup run is long past the update
         timeout-minutes: 80
         run: python wait_for_ncaa.py
+
+      # Canadians tracker (docs/canadians/): refresh its player list (D-I and WNBA Canadians from the ESPN roster
+      # files, the overseas list, the SWNT pool). If the roster files are unavailable, yesterday's list is used.
+      - name: Canadians list
+        continue-on-error: true
+        run: python canadians.py
 
       # public feed caches only (SportsDataverse files, FIBA/LiveStats/FEB box scores)
       - uses: actions/cache@v4
@@ -70,12 +80,14 @@ jobs:
           restore-keys: eurobasket-profile-
 
       - name: Eurobasket pull
+        if: github.event_name == 'schedule' || inputs.eurobasket
         # never fails the run: on a login limit, verification page or Cloudflare box it stops and the
         # committed data/eurobasket_stats/ from the last good pull is used (status.json says why)
         # If Cloudflare blocks it (exit code 2), wait 15 minutes and try once more; the daily email says if it
         # still did not get through.
+        # SWNT players first, then the Canadians tracker's overseas players (~83 pages, about 45 minutes)
         continue-on-error: true
-        timeout-minutes: 35
+        timeout-minutes: 110
         env:
           EUROBASKET_EMAIL: ${{ secrets.EUROBASKET_EMAIL }}
           EUROBASKET_PASSWORD: ${{ secrets.EUROBASKET_PASSWORD }}
@@ -95,12 +107,18 @@ jobs:
         id: build
         run: python build.py --public
 
+      # same data and code, the Canadians tracker's list; a failure here never stops the SWNT page or email
+      - name: Build Canadians page
+        id: build_canadians
+        continue-on-error: true
+        run: python build.py --public --site canadians --offline
+
       - name: Publish
         run: |
-          if git diff --quiet -- docs/ data/eurobasket_stats/ && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
+          if git diff --quiet -- docs/ data/eurobasket_stats/ data/canadians.json && [ -z "$(git ls-files --others docs/)" ]; then echo "page unchanged"; exit 0; fi
           git config user.name "jordanngo205"
           git config user.email "jordanngo205@users.noreply.github.com"
-          git add docs/index.html docs/profile.html data/eurobasket_stats/
+          git add docs/index.html docs/profile.html docs/canadians/ data/canadians.json data/eurobasket_stats/
           git commit -m "Daily data refresh $(date -u +%F)"
           # if something was pushed while this ran (e.g. another refresh), put this refresh on top and push again;
           # the files are all generated, so where both touched the same file this run's newer build wins
@@ -144,3 +162,38 @@ jobs:
             echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
           fi
           python send_email.py
+
+      - name: Canadians email preview
+        if: ${{ !cancelled() && steps.build_canadians.outcome == 'success' }}
+        run: python send_email.py --dry-run --site canadians
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.build_canadians.outcome == 'success' }}
+        with:
+          name: email-preview-canadians
+          path: email-canadians.html
+
+      - name: Send Canadians email
+        if: ${{ !cancelled() && steps.build_canadians.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_email) }}
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # one Canadians email a day: the (late) scheduled backup run skips it if another run already sent it today (Toronto date)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            today=$(TZ=America/Toronto date +%F)
+            for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
+                --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
+              id=${row%%,*}; [ "$(TZ=America/Toronto date -d "${row#*,}" +%F)" = "$today" ] || continue
+              if gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
+                  --jq '.jobs[].steps[] | select(.name == "Send Canadians email" and .conclusion == "success") | .name' | grep -q .; then
+                echo "Today's Canadians email already went out (run $id); skipping."; exit 0
+              fi
+            done
+          fi
+          if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
+          fi
+          python send_email.py --site canadians

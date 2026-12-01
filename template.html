@@ -485,7 +485,8 @@ function status(p) {
   return { cls: "none", text: `${cur.league} offseason`, rank: 2 };
 }
 function seasonLabel(key) { const [lg, y] = key.split("-"); return lg === "NCAA" ? `${+y - 1}-${String(y).slice(2)}` : y; }
-const P = DATA.players.map(p => ({ ...p, slug: slug(p.name), st: status(p) }));
+// players with no games yet (e.g. a new Canadians-tracker player) come without game and season lists
+const P = DATA.players.map(p => ({ games: [], seasons: [], shots: {}, ...p, slug: slug(p.name), st: status(p) }));
 
 /* ---- shot chart (hexbin on half court; feet, rim at 0,0) ---- */
 /* Colour = FG% compared with the typical FG% for those shot spots (women's pro/college averages):

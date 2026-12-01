@@ -1,0 +1,100 @@
+"""Player list for the Canadian women's tracker (docs/canadians/): every Canadian in D-I, the WNBA and overseas.
+
+  D-I and WNBA  SportsDataverse's ESPN roster files: players whose hometown (birth place) is in Canada.
+                Same data family as the box scores build.py already downloads.
+  Overseas      data/canadians_overseas.json: Eurobasket's list of Canadian women abroad, with each
+                player's Eurobasket link (stats come from those pages, like the SWNT players).
+  SWNT          every players.json player is Canadian, so all of them are included, with their extra
+                sources (InStat, FIBA photos, league feeds). Catches players whose ESPN hometown is not
+                in Canada (e.g. Avery Howell).
+  By hand       data/canadians_extra.json: anyone else, same fields as players.json (optional).
+
+Writes data/canadians.json (players.json format, plus "level": NCAA / WNBA / Overseas).
+Usage: python canadians.py
+"""
+import datetime as dt
+import io
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).parent
+REL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
+OUT = ROOT / "data" / "canadians.json"
+PROVINCES = {"ON", "PQ", "QC", "BC", "AB", "MB", "SK", "NS", "NB", "NF", "NL", "PE", "PEI", "YT", "NT", "NU"}
+
+
+def key(name):
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]+", " ", s).strip()
+
+
+def rosters(tag, season):
+    r = requests.get(f"{REL}/{tag}_rosters/rosters_{season}.parquet", timeout=120)
+    r.raise_for_status()
+    return pd.read_parquet(io.BytesIO(r.content))
+
+
+def canadian(df):
+    country = df.birth_place_country.fillna("")
+    return df[country.str.contains("Canada", case=False) |
+              (df.birth_place_state.isin(PROVINCES) & ~country.isin(["USA", "Australia"]))]
+
+
+def hometown(r):
+    parts = [x for x in (r.birth_place_city, r.birth_place_state) if isinstance(x, str) and x]
+    return ", ".join(parts)
+
+
+def main():
+    today = dt.date.today()
+    ncaa_season = today.year + 1 if today.month >= 7 else today.year  # ESPN labels a college season by its end year
+    pool, seen_espn, seen_eb, seen_name = [], set(), set(), set()
+
+    def add(p):
+        eid, eb, k = p.get("espn_id"), (p.get("eurobasket_url") or "").rstrip("/").split("/")[-1], key(p["name"])
+        if (eid and eid in seen_espn) or (eb and eb in seen_eb) or k in seen_name:
+            return
+        pool.append(p)
+        seen_name.add(k)
+        if eid:
+            seen_espn.add(eid)
+        if eb:
+            seen_eb.add(eb)
+
+    # SWNT pool first: it carries the extra sources and photos
+    for p in json.loads((ROOT / "players.json").read_text()):
+        add({**p, "level": "SWNT", "swnt": True})
+    extra = ROOT / "data" / "canadians_extra.json"
+    if extra.exists():
+        for p in json.loads(extra.read_text()):
+            add(p)
+    for league, tag, season in (("NCAA", "espn_womens_college_basketball", ncaa_season),
+                                ("WNBA", "espn_wnba", today.year if today.month >= 5 else today.year - 1)):
+        try:
+            df = canadian(rosters(tag, season))
+        except Exception as e:  # keep yesterday's list for this group if the roster file is unavailable
+            print(f"  {league} rosters {season}: {type(e).__name__}: {e}")
+            continue
+        for r in df.itertuples():
+            add({"name": r.display_name, "espn_id": int(r.athlete_id), "level": league,
+                 "team": r.team_display_name if isinstance(r.team_display_name, str) else "",
+                 "pos": r.position_abbreviation or "", "jersey": str(r.jersey or ""), "hometown": hometown(r)})
+        print(f"  {league}: {len(df)} Canadians on {season} rosters")
+    for o in json.loads((ROOT / "data" / "canadians_overseas.json").read_text()):
+        p = {"name": o["name"], "level": "Overseas", "team": o["team"], "note": f"{o['team']} ({o['country']})",
+             "pos": o.get("pos", ""), "country": o["country"]}
+        if o.get("eurobasket_url"):
+            p["eurobasket_url"] = o["eurobasket_url"]
+        add(p)
+    OUT.write_text(json.dumps(pool, indent=1, ensure_ascii=False))
+    from collections import Counter
+    print(f"wrote {OUT}: {len(pool)} players", dict(Counter(p["level"] for p in pool)))
+
+
+if __name__ == "__main__":
+    main()
