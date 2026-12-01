@@ -163,9 +163,52 @@ def stealthify(ctx):
     return ctx
 
 
+def page_url(url):
+    """Eurobasket's sister sites (asia-basket, latinbasket, australiabasket) keep their own login, so open the
+    same player ID on eurobasket.com, where player pages show stats without one."""
+    m = re.match(r"https?://basketball\.[a-z-]+\.com/player/([^/?#]+)/(\d+)", url or "")
+    return f"https://basketball.eurobasket.com/player/{m.group(1)}/{m.group(2)}" if m else url
+
+
+PHOTOS = ROOT / "data" / "eurobasket_photos"  # <player id>.jpg|png|webp, saved once from her player page
+
+
+def save_photo(ctx, page, eid):
+    """Save the player's headshot from her page (the og:image), once. Skips Eurobasket's placeholder and logos."""
+    if any(PHOTOS.glob(f"{eid}.*")):
+        return
+    try:
+        src = page.eval_on_selector("meta[property='og:image']", "m => m.content")
+    except Exception:
+        return
+    if not src or re.search(r"logo|noimage|no_image|nophoto|default|silhouette|placeholder", src, re.I):
+        return
+    try:
+        r = ctx.request.get(src, timeout=30000)
+        ct = (r.headers.get("content-type") or "").lower()
+        if r.ok and ct.startswith("image/") and len(r.body()) > 3000:
+            PHOTOS.mkdir(parents=True, exist_ok=True)
+            ext = "png" if "png" in ct else "webp" if "webp" in ct else "jpg"
+            (PHOTOS / f"{eid}.{ext}").write_bytes(r.body())
+            print(f"    saved photo {eid}.{ext} ({len(r.body()) // 1024} KB)", flush=True)
+    except Exception as ex:
+        print(f"    photo not saved ({type(ex).__name__})", flush=True)
+
+
+FETCHED = FILE.parent / "fetched.json"  # {player id: time last updated}, so a retry skips players already done
+
+
 def fetch(players):
+    """players: [{"name", "eurobasket_url", "login"}]. login=False (Canadians-tracker players): if the page is
+    subscriber-only, skip her instead of signing in, so a login prompt never stops the run."""
     from playwright.sync_api import sync_playwright
     out = load()
+    fetched = json.loads(FETCHED.read_text()) if FETCHED.exists() else {}
+    recent = (dt.datetime.now(TZ) - dt.timedelta(hours=3)).isoformat()
+    todo = [pl for pl in players if fetched.get(pl["eurobasket_url"].rstrip("/").split("/")[-1], "") < recent]
+    if len(todo) < len(players):
+        print(f"  Eurobasket: {len(players) - len(todo)} players already updated in the last 3 hours; skipping them", flush=True)
+    players = todo
     with sync_playwright() as p:
         ctx = stealthify(p.chromium.launch_persistent_context(
             PROFILE, channel="chrome", headless=False, ignore_default_args=["--no-sandbox"],
@@ -176,25 +219,33 @@ def fetch(players):
             # click, so the script signs in (Cohen Macdonald's login steps) only when the session has ended
             signed_in = False
             skipped, done = [], 0
+            gated = []
             for pl in players:
               try:
-                page.goto(pl["eurobasket_url"], timeout=60000, wait_until="domcontentloaded")
+                page.goto(page_url(pl["eurobasket_url"]), timeout=60000, wait_until="domcontentloaded")
                 wait_cloudflare(page)
                 rest()
+                if page.locator("text=ONLY FOR SUBSCRIBERS").count() and not pl.get("login", True):
+                    gated.append(pl["name"])
+                    print(f"  Eurobasket {pl['name']}: subscribers only; skipped (no sign-in for this player)", flush=True)
+                    rest(*PAUSE)
+                    continue
                 if page.locator("text=ONLY FOR SUBSCRIBERS").count():
                     if signed_in:
                         raise Stop("still not signed in after logging in")
                     sign_in(page)
                     signed_in = True
-                    page.goto(pl["eurobasket_url"], timeout=60000, wait_until="domcontentloaded")
+                    page.goto(page_url(pl["eurobasket_url"]), timeout=60000, wait_until="domcontentloaded")
                     wait_cloudflare(page)
                     rest()
                 if STEALTH:
                     human_browse(page)
                 rows = parse(page.content())
                 eid = pl["eurobasket_url"].rstrip("/").split("/")[-1]
+                save_photo(ctx, page, eid)
                 if rows:
                     out[eid] = rows
+                fetched[eid] = dt.datetime.now(TZ).isoformat(timespec="minutes")
                 done += 1
                 print(f"  Eurobasket {pl['name']}: {len(rows)} games this season", flush=True)
                 rest(*PAUSE)
@@ -208,11 +259,15 @@ def fetch(players):
             print(f"  Eurobasket: {e}; keeping previous data for the rest", flush=True)
             ctx.close()
             save(out)
+            FETCHED.write_text(json.dumps(fetched, separators=(",", ":")))
             status(False, f"{e} ({done} of {len(players)} players updated before it stopped)",
                    blocked=isinstance(e, Blocked))
             return "blocked" if isinstance(e, Blocked) else False
         ctx.close()
     save(out)
+    FETCHED.write_text(json.dumps(fetched, separators=(",", ":")))
+    if gated:
+        print(f"  Eurobasket: {len(gated)} subscriber-only pages skipped: {', '.join(gated)}", flush=True)
     if skipped:
         status(False, f"{len(players) - len(skipped)} of {len(players)} updated; page did not load for {', '.join(skipped)}")
         return False
@@ -483,6 +538,12 @@ if __name__ == "__main__":
         else:
             discover(urls[0] if urls else "https://basketball.eurobasket.com/player/Shaina_Pellington/366290")
     else:
-        roster = json.loads((ROOT / "players.json").read_text())
-        r = fetch([p for p in roster if p.get("eurobasket_url")])
+        # SWNT players first (may sign in), then the rest of the Canadians tracker's overseas players (never sign in)
+        roster = [{**p, "login": True} for p in json.loads((ROOT / "players.json").read_text()) if p.get("eurobasket_url")]
+        cfile = ROOT / "data" / "canadians.json"
+        if cfile.exists():
+            ids = {p["eurobasket_url"].rstrip("/").split("/")[-1] for p in roster}
+            roster += [{**p, "login": False} for p in json.loads(cfile.read_text())
+                       if p.get("eurobasket_url") and p["eurobasket_url"].rstrip("/").split("/")[-1] not in ids]
+        r = fetch(roster)
         sys.exit(0 if r is True else 2 if r == "blocked" else 1)  # 2 = Cloudflare: worth retrying later

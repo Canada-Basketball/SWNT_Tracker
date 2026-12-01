@@ -17,7 +17,8 @@
   "height": "6'0\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.australiabasket.com/player/Kennedy-Dickie/523280"
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kennedy-Dickie/523280",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594824.png"
  },
  {
   "name": "Jessica Hanson",
@@ -76,7 +77,9 @@
   "pos": "G",
   "height": "5'6\"",
   "born": "2003",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Shayeann-Day-Wilson/615792",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433531.png"
  },
  {
   "name": "Brynn Masikewich",
@@ -86,7 +89,8 @@
   "height": "6'3\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Brynn-Masikewich/441055"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brynn-Masikewich/441055",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433673.png"
  },
  {
   "name": "Cassandre Prosper",
@@ -105,7 +109,9 @@
   "pos": "G",
   "height": "5'5\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Shaunae-Brown/526991",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595357.png"
  },
  {
   "name": "Arianna Macias",
@@ -145,7 +151,8 @@
   "height": "5'10\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Mackenzie-Smith/615400"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mackenzie-Smith/615400",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898535.png"
  },
  {
   "name": "Julia Tuchscherer",
@@ -165,7 +172,8 @@
   "height": "5'7\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Jadyn-Weltz/610720"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jadyn-Weltz/610720",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898953.png"
  },
  {
   "name": "Jazmyn Kellogg",
@@ -174,7 +182,8 @@
   "pos": "G",
   "height": "5'7\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Jazmyn-Kellogg/696884"
  },
  {
   "name": "Kayla Alexander",
@@ -233,7 +242,8 @@
   "pos": "F",
   "height": "6'1\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969"
  },
  {
   "name": "Lisa Tesson",
@@ -243,7 +253,8 @@
   "height": "5'7\"",
   "born": null,
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Lisa-Tesson/610777"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lisa-Tesson/610777",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900026.png"
  },
  {
   "name": "Quinn Urbaniak-Dornstauder",
@@ -262,7 +273,8 @@
   "pos": "G",
   "height": "5'9\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Amelie-Collin/627329"
  },
  {
   "name": "Tineya Hylton",
@@ -272,7 +284,8 @@
   "height": "5'7\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Tineya-Hylton/639894"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tineya-Hylton/639894",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4913560.png"
  },
  {
   "name": "Shaina Pellington",
@@ -322,7 +335,8 @@
   "height": "6'2\"",
   "born": "2004",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Paris-Kirk/668483"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Paris-Kirk/668483",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109024.png"
  },
  {
   "name": "Kiyara Letlow",
@@ -352,7 +366,8 @@
   "height": "6'2\"",
   "born": "2004",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Cheyenne-Rowe/657277"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cheyenne-Rowe/657277",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108035.png"
  },
  {
   "name": "Tara Wallack",
@@ -372,7 +387,8 @@
   "height": "5'6\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Lashae-Dwyer/611084"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lashae-Dwyer/611084",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4683033.png"
  },
  {
   "name": "Jahnae Gyles",
@@ -391,7 +407,8 @@
   "pos": "G",
   "height": "5'5\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Piper-Ingalls/538006"
  },
  {
   "name": "Zayn Urbaniak-Dornstauder",
@@ -421,7 +438,8 @@
   "height": "5'10\"",
   "born": "1998",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceane-Kounkou/481076"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceane-Kounkou/481076",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399301.png"
  },
  {
   "name": "Nicole Fransson",
@@ -430,7 +448,8 @@
   "pos": "F",
   "height": "6'2\"",
   "born": "2000",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Nicole-Fransson/489805"
  },
  {
   "name": "Latasha Lattimore",
@@ -440,7 +459,8 @@
   "height": "6'4\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231"
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433517.png"
  },
  {
   "name": "Emily Potter",
@@ -470,7 +490,8 @@
   "height": "6'2\"",
   "born": "2004",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Marah-Dykstra/657274"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marah-Dykstra/657274",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107687.png"
  },
  {
   "name": "Sarah Gates",
@@ -489,7 +510,8 @@
   "pos": "G",
   "height": "5'8\"",
   "born": "2002",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Isabella-Gaudet/627468"
  },
  {
   "name": "Cassie Joli-Coeur",
@@ -498,7 +520,8 @@
   "pos": "F",
   "height": "6'3\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cassie-Joli-Coeur/672236"
  },
  {
   "name": "Roxane Makolo",
@@ -508,7 +531,8 @@
   "height": "5'10\"",
   "born": "2000",
   "marked": true,
-  "eurobasket_url": "https://basketball.latinbasket.com/player/Roxane-Makolo/366288"
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Roxane-Makolo/366288",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594944.png"
  },
  {
   "name": "Saicha Grant-Allen",
@@ -527,7 +551,9 @@
   "pos": "G/F",
   "height": "6'0\"",
   "born": null,
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Allie-McCarthy/611850",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899788.png"
  },
  {
   "name": "Nehita Oko-Oboh",
@@ -547,7 +573,8 @@
   "height": "5'11\"",
   "born": "2000",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Summer-Pahl/490419"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Summer-Pahl/490419",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png"
  },
  {
   "name": "Tiffany Reynolds",
@@ -567,7 +594,8 @@
   "height": "5'5\"",
   "born": "2001",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Te-Biasu/441046"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Te-Biasu/441046",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4704160.png"
  },
  {
   "name": "Madalyn Weinert",
@@ -627,7 +655,8 @@
   "height": "5'7\"",
   "born": "2004",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Lydia-Melaschenko/667624"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lydia-Melaschenko/667624",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106082.png"
  },
  {
   "name": "Hannah Riddick",
@@ -637,7 +666,8 @@
   "height": "6'1\"",
   "born": "2003",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Hannah-Riddick/520142"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Hannah-Riddick/520142",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898624.png"
  },
  {
   "name": "Madison Torresin",
@@ -667,7 +697,8 @@
   "height": "5'7\"",
   "born": "2000",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Keishana-Washington/400085"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keishana-Washington/400085",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399843.png"
  },
  {
   "name": "Merissah Russell",
@@ -686,7 +717,8 @@
   "pos": "G",
   "height": "6'0\"",
   "born": "2001",
-  "marked": false
+  "marked": false,
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Mya-Proctor/531381"
  },
  {
   "name": "Kiandra Browne",
@@ -696,7 +728,8 @@
   "height": "6'2\"",
   "born": "2002",
   "marked": false,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492"
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png"
  },
  {
   "name": "Adut Bulgak",

@@ -145,7 +145,7 @@ def build_player(p, box, shots, data_date, logos):
         seasons.append({
             "key": skey, "league": lg.league, "label": season_label(lg.league, int(lg.season)),
             "team": lg.team_location, "team_full": lg.team_display_name,
-            "logo": logos.setdefault(lg.team_logo, lg.team_logo),
+            "logo": logos.setdefault(lg.team_logo, lg.team_logo) if isinstance(lg.team_logo, str) else None,
             "last": str(lg.game_date), **season_summary(sg),
         })
     seasons.sort(key=lambda s: s["last"], reverse=True)
@@ -289,6 +289,28 @@ def merge_overseas(pl, games, shots, sources):
 
 
 PUBLIC = "--public" in sys.argv
+# --site canadians: the Canadian women's tracker (every Canadian in D-I, the WNBA and overseas; canadians.py makes
+# its list). Same code and template; written to docs/canadians/, with smaller photos to keep the page light.
+SITE = sys.argv[sys.argv.index("--site") + 1] if "--site" in sys.argv else "swnt"
+if SITE == "canadians":
+    PHOTO_W = 300
+SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
+    "canadians": [("<title>Canada SWNT Tracker</title>", "<title>Canadian Women's Basketball Tracker</title>"),
+                  ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
+                   '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
+                  # Player Watch and the Detailed Player Profile are SWNT-only
+                  ('<button data-tab="watch">SWNT Player Watch</button>', ""),
+                  ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
+                  ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
+                  ('"Canada · Senior Women"', '"Canada"'),
+                  ("<span>Canada Basketball · SWNT</span>", "<span>Canada Basketball · Canadians Tracker</span>")],
+}
+
+
+def site_text(html):
+    for old, new in SITE_TEXT.get(SITE, []):
+        html = html.replace(old, new)
+    return html
 
 
 def main():
@@ -297,7 +319,7 @@ def main():
     fetch(offline)
     box, shots = load()
     data_date = box.game_date.max()
-    roster = json.loads((ROOT / "players.json").read_text())
+    roster = json.loads((ROOT / ("data/canadians.json" if SITE == "canadians" else "players.json")).read_text())
     logos = {}
     players = []
     for p in roster:
@@ -358,6 +380,11 @@ def main():
             pl["photo"] = local_uri(local, PHOTO_W)
         elif p.get("fiba_photo") and (fp := data_uri(FIBA_HEADSHOT.format(**p["fiba_photo"]), PHOTO_W)):
             pl["photo"] = fp  # Canada national-team headshot from the latest FIBA event
+        elif p.get("photo_url") and (pu := data_uri(p["photo_url"], PHOTO_W)):
+            pl["photo"] = pu  # ESPN headshot from her college / WNBA years (Canadians tracker overseas players)
+        elif p.get("eurobasket_url") and (ebp := next(iter(sorted((ROOT / "data" / "eurobasket_photos").glob(
+                p["eurobasket_url"].rstrip("/").split("/")[-1] + ".*"))), None)):
+            pl["photo"] = local_uri(ebp, PHOTO_W)  # headshot saved from her Eurobasket page by eurobasket.py
         elif p.get("photo_espn_id"):
             pl["photo"] = data_uri("https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/"
                                    f"{p['photo_espn_id']}.png", PHOTO_W)
@@ -371,7 +398,8 @@ def main():
         if pl.get("espn_id"):
             pl["profile"] = prof.get(pl["espn_id"], {})
     logos.update(LOGOS)
-    logo_uris = {u: (local_uri(Path(u[6:]), LOGO_W) if u.startswith("local:") else data_uri(u, LOGO_W)) for u in logos}
+    logo_uris = {u: (local_uri(Path(u[6:]), LOGO_W) if u.startswith("local:") else data_uri(u, LOGO_W))
+                 for u in logos if isinstance(u, str)}
     for pl in players:
         for s in pl.get("seasons", []):
             s["logo"] = logo_uris.get(s["logo"]) if s["logo"] else None
@@ -383,27 +411,28 @@ def main():
     payload = {
         "built": dt.datetime.now(ZoneInfo("America/Toronto")).date().isoformat(),  # Toronto date: "yesterday" = built - 1 on the page and in the email
         "data_through": str(data_date),
-        "current": current, "in_season": in_season, "club_season": overseas.SEASON, "players": players,
+        "site": SITE, "current": current, "in_season": in_season, "club_season": overseas.SEASON, "players": players,
     }
     logo_svg = (ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()
-    html = (ROOT / "template.html").read_text().replace(
+    html = site_text((ROOT / "template.html").read_text()).replace(
         "/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))).replace(
         "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
     # scouting-report demo page: same data, its own template
-    if (ROOT / "profile.html").exists():
+    if (ROOT / "profile.html").exists() and SITE != "canadians":
         tpl = (ROOT / "template.html").read_text()
         chart = tpl[tpl.index("/* ---- shot chart"):tpl.index("/* ---- cards ---- */")]  # one shot-chart source
-        page = (ROOT / "profile.html").read_text().replace("/*__SHOTCHART__*/", chart).replace(
+        page = site_text((ROOT / "profile.html").read_text()).replace("/*__SHOTCHART__*/", chart).replace(
             "/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))).replace(
             "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
-        for dest in ([ROOT / "docs" / "profile.html"] if PUBLIC else [OUT.parent / "profile.html"]):
-            dest.parent.mkdir(exist_ok=True)
+        sub = "canadians/" if SITE == "canadians" else ""
+        for dest in ([ROOT / "docs" / sub / "profile.html"] if PUBLIC else [OUT.parent / sub / "profile.html"]):
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page)
             print(f"wrote {dest}")
-    out = OUT
+    out = OUT.parent / "canadians" / "index.html" if SITE == "canadians" else OUT
     if PUBLIC:  # same content as the private build, written to docs/ for GitHub Pages
-        out = ROOT / "docs" / "index.html"
-    out.parent.mkdir(exist_ok=True)
+        out = ROOT / "docs" / ("canadians/" if SITE == "canadians" else "") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB), data through {data_date}")
 

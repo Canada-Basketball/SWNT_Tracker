@@ -16,11 +16,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).parent
-SITE = "https://canada-basketball.github.io/SWNT_Tracker/"
+# --site canadians: the Canadian women's tracker's email (docs/canadians/), same layout
+CANADIANS = "--site" in sys.argv and sys.argv[sys.argv.index("--site") + 1] == "canadians"
+SITE = "https://canada-basketball.github.io/SWNT_Tracker/" + ("canadians/" if CANADIANS else "")
+NAME = "Canadians Tracker" if CANADIANS else "SWNT Tracker"
 
 
 def data():
-    page = (ROOT / "docs" / "index.html").read_text()
+    page = (ROOT / "docs" / ("canadians/" if CANADIANS else "") / "index.html").read_text()
     start = page.index("const DATA = ") + len("const DATA = ")
     return json.JSONDecoder().raw_decode(page[start:])[0]
 
@@ -84,12 +87,12 @@ def build():
     top = rows[0] if rows else None
     lead = (f"{len(rows)} game{'s' if len(rows) != 1 else ''} yesterday. Top scorer: <b>{html.escape(top[1])}</b>, {top[0]} pts ({html.escape(top[3])})."
             if rows else "None of our players played yesterday.")
-    title = f"SWNT daily · {dt.date.fromisoformat(day):%a %b %-d}" + (" · ⚠ Eurobasket not updated" if alert else "")
+    title = f"{'Canadians' if CANADIANS else 'SWNT'} daily · {dt.date.fromisoformat(day):%a %b %-d}" + (" · ⚠ Eurobasket not updated" if alert else "")
     page = f"""<div style="font:14px Arial;color:#1b1517;max-width:900px">
 <h2 style="font:700 20px Arial;color:#ba0c2f;margin:0 0 6px">{title}</h2>
 {alert}<p style="margin:0 0 12px">{lead}</p>
 {f'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>{head}</tr>{body}</table></div>' if rows else ''}
-<p style="margin:16px 0 4px"><a href="{SITE}#yesterday" style="color:#ba0c2f">See these games on the SWNT Tracker</a>, plus 7-day stats, season averages, game logs and player views.</p>
+<p style="margin:16px 0 4px"><a href="{SITE}#yesterday" style="color:#ba0c2f">See these games on the {NAME}</a>, plus 7-day stats, season averages, game logs and player views.</p>
 <p style="margin:0;color:#6c6064;font-size:12px">{eb} Data through {d["data_through"]} (NCAA/WNBA via ESPN; overseas via Hudl InStat and Eurobasket).</p></div>"""
     return title, page
 
@@ -97,8 +100,8 @@ def build():
 def main():
     title, page = build()
     if "--dry-run" in sys.argv:
-        (ROOT / "email.html").write_text(page)
-        print("wrote email.html:", title)
+        (ROOT / ("email-canadians.html" if CANADIANS else "email.html")).write_text(page)
+        print(f"wrote {'email-canadians.html' if CANADIANS else 'email.html'}:", title)
         return
     sender, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
     to = [x.strip() for x in os.environ.get("EMAIL_TO", sender).split(",") if x.strip()]

@@ -48,6 +48,15 @@ HUDL_PASSWORD=...
 
 A Chrome window is open for about two minutes during the run, because Hudl rejects windowless Chrome. If the sign-in fails, the build uses the last saved InStat data and the log says so.
 
+## Canadians tracker
+
+A second site with the same pages and code for every Canadian woman in D-I, the WNBA and overseas: https://canada-basketball.github.io/SWNT_Tracker/canadians/ (its own daily email, same recipients).
+
+- `canadians.py` makes the list (`data/canadians.json`) at the start of each daily run: D-I and WNBA players whose ESPN hometown is in Canada (SportsDataverse roster files), the overseas players in `data/canadians_overseas.json` (Eurobasket's list of Canadian women abroad, with each player's Eurobasket link), and the whole SWNT pool. Add anyone else to `data/canadians_extra.json` (same fields as `players.json`).
+- Overseas stats come from each player's Eurobasket page, read by the same daily Eurobasket pull (SWNT players first). The script never signs in for a Canadians-only player: a subscriber-only page is skipped. Sister-site links (asia-basket, latinbasket, australiabasket) are opened on eurobasket.com under the same ID.
+- `build.py --public --site canadians` builds `docs/canadians/`; `send_email.py --site canadians` sends its email.
+- The manual **Find Canadians** workflow helps refresh the overseas links (`eurobasket.py --find-links` / `--search-links`).
+
 ## Updating the pool
 
 Edit `players.json`. Fields:
@@ -71,6 +80,7 @@ Overrides: drop an image in `data/photos/<player-slug>.png` (e.g. `sami-hill.png
 | `build.py` | Loads all sources, merges seasons, embeds photos/logos, writes the page |
 | `overseas.py` | FIBA, LiveStats, FEB, ŽBL and TBF collectors |
 | `eurobasket_scraper.py` | Standalone Eurobasket tool (`login` / `fetch urls.txt` / `parse`): caches pages and dumps their tables to CSV in `data/eurobasket_scraper/` (not committed). Needs `pip install playwright-stealth lxml` |
+| `canadians.py` | Canadians tracker player list (D-I, WNBA, overseas, SWNT) |
 | `wait_for_ncaa.py` | First step of the daily run: waits (up to 75 min) until the NCAA file has yesterday's games |
 | `instat.py` | Reads the saved InStat file into games and shot charts |
 | `instat_fetch.py` | Daily InStat pull (Chrome via Playwright) |

@@ -1,0 +1,2291 @@
+[
+ {
+  "name": "Shaina Pellington",
+  "espn_id": null,
+  "instat_id": 32638,
+  "team": "Toulouse Métropole Basket (France, LFB)",
+  "note": "Pro in France",
+  "overseas": [
+   {
+    "source": "lfb",
+    "club": "toulouse",
+    "surname": "pellington"
+   }
+  ],
+  "photo_espn_id": 4601922,
+  "fiba_photo": {
+   "person": 217051,
+   "competition": 209090
+  },
+  "pos": "G",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Shaina_Pellington/366290",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Sami Hill",
+  "espn_id": null,
+  "instat_id": 2025395,
+  "team": "Hozono Global Jairis (Spain, Liga Femenina + EuroCup)",
+  "note": "Pro in Spain",
+  "overseas": [
+   {
+    "source": "feb",
+    "name": "S. HILL"
+   }
+  ],
+  "fiba_photo": {
+   "person": 188714,
+   "competition": 209090
+  },
+  "pos": "G",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Hill/259991",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Jasmine Bascoe",
+  "espn_id": 5240245,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Mila Holloway",
+  "espn_id": 5240184,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Syla Swords",
+  "espn_id": 5240185,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Bridget Carleton",
+  "espn_id": 3906972,
+  "instat_id": 26760,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Agot Makeer",
+  "espn_id": 5311577,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Avery Howell",
+  "espn_id": 5239666,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Delaney Gibb",
+  "espn_id": 5239446,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Cassandre Prosper",
+  "espn_id": 5122345,
+  "instat_id": 819218,
+  "overseas": [
+   {
+    "source": "zbl",
+    "player_id": 144615,
+    "surname": "prosper",
+    "team": "zvvz-usk-praha"
+   }
+  ],
+  "eurobasket_url": "https://basketball.eurobasket.com/player/wd/618607",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Merissah Russell",
+  "espn_id": null,
+  "instat_id": 594183,
+  "team": "Luleå Basket (Sweden, Damligan)",
+  "note": "Last seen 2025-26 season",
+  "overseas": [
+   {
+    "source": "feb",
+    "name": "M. RUSSELL"
+   }
+  ],
+  "photo_espn_id": 4703213,
+  "fiba_photo": {
+   "person": 235589,
+   "competition": 208967
+  },
+  "pos": "G",
+  "jersey": "13",
+  "eurobasket_url": "https://www.eurobasket.com/player/Merissah-Russell/441054",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Shay Colley",
+  "espn_id": null,
+  "instat_id": 299499,
+  "team": "Žabiny Brno (Czechia, ZBL + EuroCup)",
+  "note": "Pro in Czechia",
+  "overseas": [
+   {
+    "source": "zbl",
+    "player_id": 141621,
+    "surname": "colley",
+    "team": "zabiny-brno"
+   }
+  ],
+  "photo_espn_id": 3923577,
+  "fiba_photo": {
+   "person": 196900,
+   "competition": 208967
+  },
+  "pos": "G",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Shaylisha-Colley/260034",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Yvonne Ejim",
+  "espn_id": null,
+  "instat_id": 522738,
+  "team": "Spain (club unconfirmed)",
+  "note": "Sat out the 2026 WNBA season",
+  "overseas": [
+   {
+    "source": "feb",
+    "name": "Y. EJIM"
+   }
+  ],
+  "photo_espn_id": 4703874,
+  "fiba_photo": {
+   "person": 172742,
+   "competition": 209090
+  },
+  "pos": "F",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Yvonne-Ejim/441053",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Kayla Alexander",
+  "espn_id": 2491232,
+  "instat_id": 13369,
+  "fiba_photo": {
+   "person": 161433,
+   "competition": 208967
+  },
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kayla-Alexander/131400",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Aaliyah Edwards",
+  "espn_id": 4433408,
+  "instat_id": 553544,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Serah Williams",
+  "espn_id": 5108550,
+  "instat_id": 843270,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Toby Fournier",
+  "espn_id": 5238277,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Faith Dut",
+  "espn_id": null,
+  "instat_id": 566870,
+  "team": "ASC Sepsi SIC Sfântu Gheorghe (Romania, Liga Națională)",
+  "note": "Pro in Romania",
+  "overseas": [
+   {
+    "source": "genius_hosted",
+    "org": "FRB",
+    "comp_id": 50109,
+    "comp": "Romania LNBF",
+    "club": "sepsi",
+    "surname": "dut"
+   }
+  ],
+  "photo_espn_id": 4433702,
+  "fiba_photo": {
+   "person": 250669,
+   "competition": 209090
+  },
+  "pos": "C",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Faith-Dut/477478",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Niyah Becker",
+  "espn_id": null,
+  "instat_id": 32636,
+  "team": "Kibirkštis Vilnius (Lithuania + EuroLeague)",
+  "note": "Signed for 2026-27",
+  "photo_espn_id": 4398862,
+  "fiba_photo": {
+   "person": 217042,
+   "competition": 208967
+  },
+  "pos": "F",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Niyah-Becker/400080",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Tara Wallack",
+  "espn_id": null,
+  "instat_id": 639832,
+  "team": "ALBA Berlin (Germany DBBL + EuroCup)",
+  "note": "Signed for 2026-27, from Sopron",
+  "photo_espn_id": 4899070,
+  "fiba_photo": {
+   "person": 266912,
+   "competition": 209090
+  },
+  "pos": "F",
+  "eurobasket_url": "https://www.eurobasket.com/player/Tara-Wallack/520144",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Cearah Parchment",
+  "espn_id": 5311539,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Savvy Swords",
+  "espn_id": 5454844,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Skylar Forbes",
+  "espn_id": 5175019,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Laeticia Amihere",
+  "espn_id": 4432834,
+  "instat_id": 562260,
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Megan Hollingsworth",
+  "espn_id": 5312409,
+  "level": "NCAA",
+  "team": "Boston College Eagles",
+  "pos": "G",
+  "jersey": "15",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Eunicia Salgado",
+  "espn_id": 5456782,
+  "level": "NCAA",
+  "team": "Boston College Eagles",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Boucherville, PQ"
+ },
+ {
+  "name": "Taylor Williams",
+  "espn_id": 5242717,
+  "level": "NCAA",
+  "team": "Boston University Terriers",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Ajax, ON"
+ },
+ {
+  "name": "Summer Bostock",
+  "espn_id": 5125935,
+  "level": "NCAA",
+  "team": "Northeastern Huskies",
+  "pos": "G",
+  "jersey": "24",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Kylie Sooley",
+  "espn_id": 5462083,
+  "level": "NCAA",
+  "team": "Massachusetts Minutewomen",
+  "pos": "F",
+  "jersey": "12",
+  "hometown": "Mount Pearl, NF"
+ },
+ {
+  "name": "Nevaeh Ferrara Horne",
+  "espn_id": 5178456,
+  "level": "NCAA",
+  "team": "Mount St. Mary's Mountaineers",
+  "pos": "F",
+  "jersey": "11",
+  "hometown": "Regina, SK"
+ },
+ {
+  "name": "Severyn Ferrara Horne",
+  "espn_id": 5459296,
+  "level": "NCAA",
+  "team": "Mount St. Mary's Mountaineers",
+  "pos": "G",
+  "jersey": "6",
+  "hometown": "Regina, SK"
+ },
+ {
+  "name": "Kiyla Fowler",
+  "espn_id": 5459297,
+  "level": "NCAA",
+  "team": "Mount St. Mary's Mountaineers",
+  "pos": "G",
+  "jersey": "8",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Nyodie Guerard",
+  "espn_id": 5242079,
+  "level": "NCAA",
+  "team": "Mount St. Mary's Mountaineers",
+  "pos": "G",
+  "jersey": "0",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Isaline Alexander",
+  "espn_id": 4899051,
+  "level": "NCAA",
+  "team": "Michigan State Spartans",
+  "pos": "F",
+  "jersey": "12",
+  "hometown": "Keswick, ON"
+ },
+ {
+  "name": "Sumer Lee",
+  "espn_id": 5175040,
+  "level": "NCAA",
+  "team": "Cal Poly Mustangs",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Jahda Denis",
+  "espn_id": 5315280,
+  "level": "NCAA",
+  "team": "Saint Louis Billikens",
+  "pos": "G",
+  "jersey": "0",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Micaela Carter",
+  "espn_id": 5177774,
+  "level": "NCAA",
+  "team": "Kansas City Roos",
+  "pos": "G",
+  "jersey": "25",
+  "hometown": "Brampton, ON"
+ },
+ {
+  "name": "Maya Anderson",
+  "espn_id": 5178152,
+  "level": "NCAA",
+  "team": "Ole Miss Rebels",
+  "pos": "G",
+  "jersey": "5",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Emily Howard",
+  "espn_id": 4898941,
+  "level": "NCAA",
+  "team": "Ole Miss Rebels",
+  "pos": "C",
+  "jersey": "20",
+  "hometown": "Vancouver, BC"
+ },
+ {
+  "name": "Rachael Okokoh",
+  "espn_id": 5311700,
+  "level": "NCAA",
+  "team": "Ole Miss Rebels",
+  "pos": "F",
+  "jersey": "25",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Emma Dongelmans",
+  "espn_id": 5457883,
+  "level": "NCAA",
+  "team": "Montana State Bobcats",
+  "pos": "F",
+  "jersey": "11",
+  "hometown": "Orillia, ON"
+ },
+ {
+  "name": "Emma Koabel",
+  "espn_id": 5106233,
+  "level": "NCAA",
+  "team": "Duke Blue Devils",
+  "pos": "G",
+  "jersey": "15",
+  "hometown": "Port Colborne, ON"
+ },
+ {
+  "name": "Achol Akot",
+  "espn_id": 5175811,
+  "level": "NCAA",
+  "team": "North Carolina Tar Heels",
+  "pos": "F",
+  "jersey": "8",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Sydney Piekny",
+  "espn_id": 5239542,
+  "level": "NCAA",
+  "team": "North Dakota Fighting Hawks",
+  "pos": "G",
+  "jersey": "15",
+  "hometown": "Fenwick, ON"
+ },
+ {
+  "name": "Natalie Picton",
+  "espn_id": 5175998,
+  "level": "NCAA",
+  "team": "Sacramento State Hornets",
+  "pos": "G",
+  "jersey": "2",
+  "hometown": "Welland, ON"
+ },
+ {
+  "name": "Eirny Erinugha",
+  "espn_id": 5313300,
+  "level": "NCAA",
+  "team": "Columbia Lions",
+  "pos": "F",
+  "jersey": "3",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Haven Joseph",
+  "espn_id": 5461731,
+  "level": "NCAA",
+  "team": "Oral Roberts Golden Eagles",
+  "pos": "F",
+  "jersey": "7",
+  "hometown": "Edmonton, AB"
+ },
+ {
+  "name": "Teniesha Clarke",
+  "espn_id": 5178141,
+  "level": "NCAA",
+  "team": "Akron Zips",
+  "pos": "G",
+  "jersey": "22",
+  "hometown": "Burlington, ON"
+ },
+ {
+  "name": "Alisha Murray",
+  "espn_id": 5315809,
+  "level": "NCAA",
+  "team": "Alabama A&M Bulldogs",
+  "pos": "G",
+  "jersey": "15",
+  "hometown": "Windsor, ON"
+ },
+ {
+  "name": "Arene Iyekekpolor",
+  "espn_id": 5109850,
+  "level": "NCAA",
+  "team": "Alcorn State Lady Braves",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Edmonton, AB"
+ },
+ {
+  "name": "Maya Chocano",
+  "espn_id": 5177871,
+  "level": "NCAA",
+  "team": "Arkansas State Red Wolves",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Lauren Rust",
+  "espn_id": 5174429,
+  "level": "NCAA",
+  "team": "Belmont Bruins",
+  "pos": "F",
+  "jersey": "3",
+  "hometown": "Victoria, BC"
+ },
+ {
+  "name": "Carletta Bennett",
+  "espn_id": 5312944,
+  "level": "NCAA",
+  "team": "Binghamton Bearcats",
+  "pos": "G",
+  "jersey": "11",
+  "hometown": "Brampton, ON"
+ },
+ {
+  "name": "Sophie Elzina René",
+  "espn_id": 5459091,
+  "level": "NCAA",
+  "team": "Binghamton Bearcats",
+  "pos": "F",
+  "jersey": "7",
+  "hometown": "Brossard, PQ"
+ },
+ {
+  "name": "Cam Gaudreau",
+  "espn_id": 5459092,
+  "level": "NCAA",
+  "team": "Binghamton Bearcats",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Gatineau, PQ"
+ },
+ {
+  "name": "Kaitlyn McMillan",
+  "espn_id": 5312945,
+  "level": "NCAA",
+  "team": "Binghamton Bearcats",
+  "pos": "F",
+  "jersey": "21",
+  "hometown": "Waterloo, ON"
+ },
+ {
+  "name": "Taya Ellis",
+  "espn_id": 5178179,
+  "level": "NCAA",
+  "team": "Butler Bulldogs",
+  "pos": "F",
+  "jersey": "6",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Yasmine Djibril",
+  "espn_id": 5241767,
+  "level": "NCAA",
+  "team": "Canisius Golden Griffins",
+  "pos": "F",
+  "jersey": "23",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Emmanuelle Kaldjob",
+  "espn_id": 5460415,
+  "level": "NCAA",
+  "team": "Chicago State Cougars",
+  "pos": "C",
+  "jersey": "13",
+  "hometown": "Gatineau, PQ"
+ },
+ {
+  "name": "Mya Bourget",
+  "espn_id": 5254361,
+  "level": "NCAA",
+  "team": "Christian Brothers Buccaneers",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Edmonton, AB"
+ },
+ {
+  "name": "Yar Tong",
+  "espn_id": 5242696,
+  "level": "NCAA",
+  "team": "Cincinnati Bearcats",
+  "pos": "F",
+  "jersey": "1",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Isabella Karabetsos",
+  "espn_id": 5468321,
+  "level": "NCAA",
+  "team": "Daemen Wildcats",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Brampton, ON"
+ },
+ {
+  "name": "Mia Mazzuca",
+  "espn_id": 5468320,
+  "level": "NCAA",
+  "team": "Daemen Wildcats",
+  "pos": "G",
+  "jersey": "5",
+  "hometown": "Hamilton, ON"
+ },
+ {
+  "name": "Georgia Ferguson",
+  "espn_id": 5314927,
+  "level": "NCAA",
+  "team": "Davidson Wildcats",
+  "pos": "F",
+  "jersey": "2",
+  "hometown": "Waterloo, ON"
+ },
+ {
+  "name": "Fatima Ibrahim",
+  "espn_id": 5178458,
+  "level": "NCAA",
+  "team": "Dayton Flyers",
+  "pos": "C",
+  "jersey": "10",
+  "hometown": "Winnipeg, MB"
+ },
+ {
+  "name": "Olivia Leung",
+  "espn_id": 5240298,
+  "level": "NCAA",
+  "team": "Dayton Flyers",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Ajok Madol",
+  "espn_id": 5175698,
+  "level": "NCAA",
+  "team": "Dayton Flyers",
+  "pos": "G",
+  "jersey": "14",
+  "hometown": "Regina, SK"
+ },
+ {
+  "name": "Brooke McLeod",
+  "espn_id": 5458163,
+  "level": "NCAA",
+  "team": "Dayton Flyers",
+  "pos": "F",
+  "jersey": "22",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "M.G. Talle",
+  "espn_id": 5312765,
+  "level": "NCAA",
+  "team": "Dayton Flyers",
+  "pos": "F",
+  "jersey": "15",
+  "hometown": "Terrebonne, PQ"
+ },
+ {
+  "name": "Naïma Diawara",
+  "espn_id": 5313025,
+  "level": "NCAA",
+  "team": "Detroit Mercy Titans",
+  "pos": "F",
+  "jersey": "11",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Cameron McMaster",
+  "espn_id": 5313027,
+  "level": "NCAA",
+  "team": "Detroit Mercy Titans",
+  "pos": "F",
+  "jersey": "22",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Amaya Robinson",
+  "espn_id": 5458187,
+  "level": "NCAA",
+  "team": "Duquesne Dukes",
+  "pos": "G",
+  "jersey": "5",
+  "hometown": "Ajax, ON"
+ },
+ {
+  "name": "Candice Lienafa",
+  "espn_id": 5240306,
+  "level": "NCAA",
+  "team": "Pennsylvania Quakers",
+  "pos": "F",
+  "jersey": "17",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Believe Tshibangu",
+  "espn_id": 5313739,
+  "level": "NCAA",
+  "team": "Eastern Michigan Eagles",
+  "pos": "F",
+  "jersey": "15",
+  "hometown": "Courtice, ON"
+ },
+ {
+  "name": "Santianna Davy",
+  "espn_id": 5466718,
+  "level": "NCAA",
+  "team": "Edward Waters Tigers",
+  "pos": "SG",
+  "jersey": "11",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Cyanne Coe",
+  "espn_id": 5241769,
+  "level": "NCAA",
+  "team": "Fairfield Stags",
+  "pos": "F",
+  "jersey": "13",
+  "hometown": "Bolton, ON"
+ },
+ {
+  "name": "Keyarah Gregory",
+  "espn_id": 5264834,
+  "level": "NCAA",
+  "team": "Fairfield Stags",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Pickering, ON"
+ },
+ {
+  "name": "Lakresha Edwards",
+  "espn_id": 5178498,
+  "level": "NCAA",
+  "team": "Fordham Rams",
+  "pos": "G",
+  "jersey": "4",
+  "hometown": "Chilliwack, BC"
+ },
+ {
+  "name": "Anastasija Veljovic",
+  "espn_id": 5240350,
+  "level": "NCAA",
+  "team": "Fordham Rams",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Keana Foz",
+  "espn_id": 5242539,
+  "level": "NCAA",
+  "team": "Grand Canyon Lopes",
+  "pos": "G",
+  "jersey": "13",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Maya Foz",
+  "espn_id": 5314921,
+  "level": "NCAA",
+  "team": "Grand Canyon Lopes",
+  "pos": "G",
+  "jersey": "11",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "T'yana Todd",
+  "espn_id": 5106223,
+  "level": "NCAA",
+  "team": "Grand Canyon Lopes",
+  "pos": "G",
+  "jersey": "23",
+  "hometown": "Vaughan, ON"
+ },
+ {
+  "name": "Nyadieng Yiech",
+  "espn_id": 5311709,
+  "level": "NCAA",
+  "team": "Grand Canyon Lopes",
+  "pos": "F",
+  "jersey": "2",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Anais Levasseur",
+  "espn_id": 5312989,
+  "level": "NCAA",
+  "team": "Rhode Island Rams",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Alex Newson",
+  "espn_id": 5458390,
+  "level": "NCAA",
+  "team": "Rhode Island Rams",
+  "pos": "G",
+  "jersey": "4",
+  "hometown": "Stratford, ON"
+ },
+ {
+  "name": "Gabby Morash",
+  "espn_id": 5457929,
+  "level": "NCAA",
+  "team": "High Point Panthers",
+  "pos": "G",
+  "jersey": "11",
+  "hometown": "Dartmouth, NS"
+ },
+ {
+  "name": "Tessa Engelman",
+  "espn_id": 5178114,
+  "level": "NCAA",
+  "team": "Houston Christian Huskies",
+  "pos": "F",
+  "jersey": "2",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Abby Jegede",
+  "espn_id": 5106213,
+  "level": "NCAA",
+  "team": "Charleston Cougars",
+  "pos": "G",
+  "jersey": "2",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Zynaye Henry",
+  "espn_id": 5458330,
+  "level": "NCAA",
+  "team": "La Salle Explorers",
+  "pos": "G",
+  "jersey": "22",
+  "hometown": "Pickering, ON"
+ },
+ {
+  "name": "Amiya Moses",
+  "espn_id": 5312784,
+  "level": "NCAA",
+  "team": "La Salle Explorers",
+  "pos": "F",
+  "jersey": "7",
+  "hometown": "Scarborough, ON"
+ },
+ {
+  "name": "Ava Bluhm",
+  "espn_id": 5460426,
+  "level": "NCAA",
+  "team": "Le Moyne Dolphins",
+  "pos": "G",
+  "jersey": "5",
+  "hometown": "Cambridge, ON"
+ },
+ {
+  "name": "Jessica Wangolo",
+  "espn_id": 5178191,
+  "level": "NCAA",
+  "team": "Le Moyne Dolphins",
+  "pos": "G",
+  "jersey": "0",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Ify Nwaobi",
+  "espn_id": 5239907,
+  "level": "NCAA",
+  "team": "Liberty Flames",
+  "pos": "F",
+  "jersey": "6",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Nia Chima",
+  "espn_id": 5240890,
+  "level": "NCAA",
+  "team": "UMass Lowell River Hawks",
+  "pos": "F",
+  "jersey": "21",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Rosalie Mercille",
+  "espn_id": 5177777,
+  "level": "NCAA",
+  "team": "Loyola Chicago Ramblers",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "MD Ntambue",
+  "espn_id": 5312734,
+  "level": "NCAA",
+  "team": "Loyola Chicago Ramblers",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Shanayka Ismar",
+  "espn_id": 5459567,
+  "level": "NCAA",
+  "team": "Loyola Marymount Lions",
+  "pos": "G",
+  "jersey": "8",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Cynthia Okoawo",
+  "espn_id": 5467477,
+  "level": "NCAA",
+  "team": "LSU Shreveport Pilots",
+  "pos": "F",
+  "jersey": "5",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Avani Tella",
+  "espn_id": 5461911,
+  "level": "NCAA",
+  "team": "Mercer Bears",
+  "pos": "G",
+  "jersey": "21",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Laeticia Hardy",
+  "espn_id": 5243324,
+  "level": "NCAA",
+  "team": "Mercy Mavericks",
+  "pos": "G",
+  "jersey": "12",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Jordyn Wheeler",
+  "espn_id": 5457639,
+  "level": "NCAA",
+  "team": "Stanford Cardinal",
+  "pos": "G",
+  "jersey": "23",
+  "hometown": "Thorold, ON"
+ },
+ {
+  "name": "Divine Dibula",
+  "espn_id": 5177778,
+  "level": "NCAA",
+  "team": "Monmouth Hawks",
+  "pos": "F",
+  "jersey": "13",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Kathy Kersaint",
+  "espn_id": 5311963,
+  "level": "NCAA",
+  "team": "Monmouth Hawks",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Repentigny, PQ"
+ },
+ {
+  "name": "Kamora Morgan",
+  "espn_id": 5241130,
+  "level": "NCAA",
+  "team": "Morehead State Eagles",
+  "pos": "G",
+  "jersey": "4",
+  "hometown": "Oshawa, ON"
+ },
+ {
+  "name": "Juliana Rodger",
+  "espn_id": 5462242,
+  "level": "NCAA",
+  "team": "Morehead State Eagles",
+  "pos": "G",
+  "jersey": "8",
+  "hometown": "Markham, ON"
+ },
+ {
+  "name": "Courtney Smith",
+  "espn_id": 5242215,
+  "level": "NCAA",
+  "team": "Morehead State Eagles",
+  "pos": "G",
+  "jersey": "2",
+  "hometown": "London, ON"
+ },
+ {
+  "name": "Heidi Smith",
+  "espn_id": 5242211,
+  "level": "NCAA",
+  "team": "Morehead State Eagles",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "London, ON"
+ },
+ {
+  "name": "Mercy Lasu",
+  "espn_id": 5185817,
+  "level": "NCAA",
+  "team": "Morgan State Lady Bears",
+  "pos": "F",
+  "jersey": "23",
+  "hometown": "Winnipeg, MB"
+ },
+ {
+  "name": "Kaylen Sta. Maria",
+  "espn_id": 5462420,
+  "level": "NCAA",
+  "team": "Rice Owls",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Vaughan, ON"
+ },
+ {
+  "name": "Maia Rosarion",
+  "espn_id": 5242661,
+  "level": "NCAA",
+  "team": "UNLV Lady Rebels",
+  "pos": "G",
+  "jersey": "8",
+  "hometown": "Vancouver, BC"
+ },
+ {
+  "name": "Averie Varhaug",
+  "espn_id": 5457889,
+  "level": "NCAA",
+  "team": "Northern Colorado Bears",
+  "pos": "C",
+  "jersey": "44",
+  "hometown": "Caledon, ON"
+ },
+ {
+  "name": "Fiona Madigan",
+  "espn_id": 5461491,
+  "level": "NCAA",
+  "team": "Northern Illinois Huskies",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "North Bay, ON"
+ },
+ {
+  "name": "Becca Milon",
+  "espn_id": 5243359,
+  "level": "NCAA",
+  "team": "Northwestern State Lady Demons",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Nepean, ON"
+ },
+ {
+  "name": "Taija Sta. Maria",
+  "espn_id": 5177240,
+  "level": "NCAA",
+  "team": "Pepperdine Waves",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Louise Dykstra",
+  "espn_id": 5241009,
+  "level": "NCAA",
+  "team": "Point Loma Nazarene Sea Lions",
+  "pos": "F",
+  "jersey": "15",
+  "hometown": "Vancouver, BC"
+ },
+ {
+  "name": "Jada Bediako",
+  "espn_id": 5174415,
+  "level": "NCAA",
+  "team": "Texas Longhorns",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Maeva Fotsa",
+  "espn_id": 5240315,
+  "level": "NCAA",
+  "team": "Robert Morris Colonials",
+  "pos": "C",
+  "jersey": "22",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Alexia Lauzon",
+  "espn_id": 5459482,
+  "level": "NCAA",
+  "team": "Sacred Heart Pioneers",
+  "pos": "C",
+  "jersey": "14",
+  "hometown": "Drummondville, PQ"
+ },
+ {
+  "name": "Jayda Queeley",
+  "espn_id": 5312407,
+  "level": "NCAA",
+  "team": "San Francisco Dons",
+  "pos": "G",
+  "jersey": "5",
+  "hometown": "Edmonton, AB"
+ },
+ {
+  "name": "Milana Nenadic",
+  "espn_id": 5107602,
+  "level": "NCAA",
+  "team": "Seattle U Redhawks",
+  "pos": "F",
+  "jersey": "21",
+  "hometown": "Kitchener, ON"
+ },
+ {
+  "name": "Brianna McLeod",
+  "espn_id": 5105726,
+  "level": "NCAA",
+  "team": "James Madison Dukes",
+  "pos": "F",
+  "jersey": "25",
+  "hometown": "Brampton, ON"
+ },
+ {
+  "name": "Bree Robinson",
+  "espn_id": 5175694,
+  "level": "NCAA",
+  "team": "James Madison Dukes",
+  "pos": "G",
+  "jersey": "11",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Mary-Anna Asare",
+  "espn_id": 5107544,
+  "level": "NCAA",
+  "team": "Virginia Cavaliers",
+  "pos": "G",
+  "jersey": "10",
+  "hometown": "Pickering, ON"
+ },
+ {
+  "name": "Yohana Fami",
+  "espn_id": 5457743,
+  "level": "NCAA",
+  "team": "St. John's Red Storm",
+  "pos": "F",
+  "jersey": "7",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Evelyn Tounkara",
+  "espn_id": 5462120,
+  "level": "NCAA",
+  "team": "Saint Mary's Gaels",
+  "pos": "F",
+  "jersey": "6",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Malia Lenz",
+  "espn_id": 5174549,
+  "level": "NCAA",
+  "team": "Vermont Catamounts",
+  "pos": "G",
+  "jersey": "0",
+  "hometown": "Chilliwack, BC"
+ },
+ {
+  "name": "Sienna Papanastasiou-Thomas",
+  "espn_id": 5459291,
+  "level": "NCAA",
+  "team": "Vermont Catamounts",
+  "pos": "G",
+  "jersey": "22",
+  "hometown": "Richmond Hill, ON"
+ },
+ {
+  "name": "Raynne Malik",
+  "espn_id": 5257056,
+  "level": "NCAA",
+  "team": "St. Mary's (TX) Rattlers",
+  "pos": "F",
+  "jersey": "13",
+  "hometown": "London, ON"
+ },
+ {
+  "name": "Layla Christopher",
+  "espn_id": 5459496,
+  "level": "NCAA",
+  "team": "Saint Peter's Peacocks",
+  "pos": "F",
+  "jersey": "10",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Sierra Patricio",
+  "espn_id": 5313728,
+  "level": "NCAA",
+  "team": "Saint Peter's Peacocks",
+  "pos": "G",
+  "jersey": "22",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Soreya Yilmaz",
+  "espn_id": 5459494,
+  "level": "NCAA",
+  "team": "Saint Peter's Peacocks",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Caitlin Frost",
+  "espn_id": 5240706,
+  "level": "NCAA",
+  "team": "Stony Brook Seawolves",
+  "pos": "F",
+  "jersey": "21",
+  "hometown": "Les Coteaux, PQ"
+ },
+ {
+  "name": "Daniella McLean",
+  "espn_id": 5311755,
+  "level": "NCAA",
+  "team": "Washington Huskies",
+  "pos": "F",
+  "jersey": "8",
+  "hometown": "Cobourg, ON"
+ },
+ {
+  "name": "Patricia Augustin",
+  "espn_id": 5315306,
+  "level": "NCAA",
+  "team": "VCU Rams",
+  "pos": "G",
+  "jersey": "12",
+  "hometown": "Longueuil, PQ"
+ },
+ {
+  "name": "GiGi Quist",
+  "espn_id": 5462422,
+  "level": "NCAA",
+  "team": "VCU Rams",
+  "pos": "F",
+  "jersey": "11",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Shamique Cummings",
+  "espn_id": 5178270,
+  "level": "NCAA",
+  "team": "Wagner Seahawks",
+  "pos": "F",
+  "jersey": "10",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Jada Johnson",
+  "espn_id": 5315326,
+  "level": "NCAA",
+  "team": "Wagner Seahawks",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "Brampton, ON"
+ },
+ {
+  "name": "Stella Sgro",
+  "espn_id": 5242476,
+  "level": "NCAA",
+  "team": "Wagner Seahawks",
+  "pos": "G",
+  "jersey": "12",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Sidney Skrobot",
+  "espn_id": 5315653,
+  "level": "NCAA",
+  "team": "Western Illinois Leathernecks",
+  "pos": "F",
+  "jersey": "24",
+  "hometown": "Sudbury, ON"
+ },
+ {
+  "name": "Isabella Miljkovic",
+  "espn_id": 5462157,
+  "level": "NCAA",
+  "team": "Western Michigan Broncos",
+  "pos": "F",
+  "jersey": "22",
+  "hometown": "Vancouver, BC"
+ },
+ {
+  "name": "Klea Kaci",
+  "espn_id": 5109013,
+  "level": "NCAA",
+  "team": "Wichita State Shockers",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Clara Koulibaly",
+  "espn_id": 5311715,
+  "level": "NCAA",
+  "team": "Wichita State Shockers",
+  "pos": "F",
+  "jersey": "8",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Rachel Skulsky",
+  "espn_id": 5462396,
+  "level": "NCAA",
+  "team": "Wichita State Shockers",
+  "pos": "G",
+  "jersey": "2",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Emmanuelle Broude",
+  "espn_id": 5461992,
+  "level": "NCAA",
+  "team": "Wofford Terriers",
+  "pos": "F",
+  "jersey": "24",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Chante Murray",
+  "espn_id": 5457396,
+  "level": "NCAA",
+  "team": "West Virginia Mountaineers",
+  "pos": "F",
+  "jersey": "5",
+  "hometown": "Mississauga, AB"
+ },
+ {
+  "name": "Divine Tumba",
+  "espn_id": 5312404,
+  "level": "NCAA",
+  "team": "West Virginia Mountaineers",
+  "pos": "F",
+  "jersey": "24",
+  "hometown": "Longueuil, PQ"
+ },
+ {
+  "name": "Abriel Grant-Caracas",
+  "espn_id": 5459264,
+  "level": "NCAA",
+  "team": "Merrimack Warriors",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Marina Radocaj",
+  "espn_id": 5175871,
+  "level": "NCAA",
+  "team": "Pacific Tigers",
+  "pos": "F",
+  "jersey": "9",
+  "hometown": "Richmond, BC"
+ },
+ {
+  "name": "Alexandria James-Fearon",
+  "espn_id": 5254204,
+  "level": "NCAA",
+  "team": "Chowan Hawks",
+  "pos": "G",
+  "jersey": "22",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Kennedy Sproule",
+  "espn_id": 5314977,
+  "level": "NCAA",
+  "team": "Lipscomb Bisons",
+  "pos": "G",
+  "jersey": "0",
+  "hometown": "Niverville, MB"
+ },
+ {
+  "name": "Silvana Maldonado",
+  "espn_id": 5458122,
+  "level": "NCAA",
+  "team": "Cal State Bakersfield Roadrunners",
+  "pos": "G",
+  "jersey": "12",
+  "hometown": "Mississauga, ON"
+ },
+ {
+  "name": "Sharmela Reid",
+  "espn_id": 5174526,
+  "level": "NCAA",
+  "team": "Jacksonville Dolphins",
+  "pos": "F",
+  "jersey": "21",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Kiera Pemberton",
+  "espn_id": 5178457,
+  "level": "NCAA",
+  "team": "San Diego Toreros",
+  "pos": "F",
+  "jersey": "9",
+  "hometown": "Langley, BC"
+ },
+ {
+  "name": "Eva Ruse",
+  "espn_id": 5240816,
+  "level": "NCAA",
+  "team": "San Diego Toreros",
+  "pos": "F",
+  "jersey": "15",
+  "hometown": "North Vancouver, BC"
+ },
+ {
+  "name": "Sahana Kanagasabay",
+  "espn_id": 5174965,
+  "level": "NCAA",
+  "team": "UC Davis Aggies",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "Surrey, BC"
+ },
+ {
+  "name": "Avery Sussex",
+  "espn_id": 5240755,
+  "level": "NCAA",
+  "team": "UC Davis Aggies",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Coquitlam, BC"
+ },
+ {
+  "name": "Mirella Boshell-Fernandes",
+  "espn_id": 5316961,
+  "level": "NCAA",
+  "team": "Jessup Warriors",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Richmond, BC"
+ },
+ {
+  "name": "Lauren Johnson",
+  "espn_id": 5178168,
+  "level": "NCAA",
+  "team": "Utah Valley Wolverines",
+  "pos": "F",
+  "jersey": "24",
+  "hometown": "Calgary, AB"
+ },
+ {
+  "name": "Eva Woodward",
+  "espn_id": 5457903,
+  "level": "NCAA",
+  "team": "Utah Tech Trailblazers",
+  "pos": "C",
+  "jersey": "7",
+  "hometown": "North Vancouver, BC"
+ },
+ {
+  "name": "Ayla Corrigale",
+  "espn_id": 5459139,
+  "level": "NCAA",
+  "team": "Maine Black Bears",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Orangeville, ON"
+ },
+ {
+  "name": "Jisca Bila",
+  "espn_id": 5313613,
+  "level": "NCAA",
+  "team": "Niagara Purple Eagles",
+  "pos": "G",
+  "jersey": "21",
+  "hometown": "Ottawa, ON"
+ },
+ {
+  "name": "Kenedie Haruna",
+  "espn_id": 5313612,
+  "level": "NCAA",
+  "team": "Niagara Purple Eagles",
+  "pos": "F",
+  "jersey": "15",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Katarina Veljovic",
+  "espn_id": 5313611,
+  "level": "NCAA",
+  "team": "Niagara Purple Eagles",
+  "pos": "G",
+  "jersey": "6",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Ava Jean Williams",
+  "espn_id": 5459342,
+  "level": "NCAA",
+  "team": "Niagara Purple Eagles",
+  "pos": "F",
+  "jersey": "14",
+  "hometown": "Whitby, ON"
+ },
+ {
+  "name": "Sarah Hurley",
+  "espn_id": 5241106,
+  "level": "NCAA",
+  "team": "Cleveland State Vikings",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Pelham, ON"
+ },
+ {
+  "name": "Chloe Oliver",
+  "espn_id": 5174341,
+  "level": "NCAA",
+  "team": "Cleveland State Vikings",
+  "pos": "G",
+  "jersey": "6",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Caitie Gingras",
+  "espn_id": 5240729,
+  "level": "NCAA",
+  "team": "Eastern Washington Eagles",
+  "pos": "G",
+  "jersey": "2",
+  "hometown": "Vernon, BC"
+ },
+ {
+  "name": "Alexia Bujold",
+  "espn_id": 5459207,
+  "level": "NCAA",
+  "team": "UAlbany Great Danes",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "St. Jean-sur-richielie, PQ"
+ },
+ {
+  "name": "Nina Višnjevac",
+  "espn_id": 5462245,
+  "level": "NCAA",
+  "team": "American University Eagles",
+  "pos": "G",
+  "jersey": "9",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Tanah Becker",
+  "espn_id": 5239078,
+  "level": "NCAA",
+  "team": "George Washington Revolutionaries",
+  "pos": "G",
+  "jersey": "3",
+  "hometown": "Winnipeg, MB"
+ },
+ {
+  "name": "Frances Ulysse",
+  "espn_id": 5175879,
+  "level": "NCAA",
+  "team": "Delaware Blue Hens",
+  "pos": "F",
+  "jersey": "13",
+  "hometown": "Montreal, PQ"
+ },
+ {
+  "name": "Ari Turla",
+  "espn_id": 5462270,
+  "level": "NCAA",
+  "team": "Florida Gulf Coast Eagles",
+  "pos": "G",
+  "jersey": "7",
+  "hometown": "Scarborough, ON"
+ },
+ {
+  "name": "Solene Jackson",
+  "espn_id": 5459329,
+  "level": "NCAA",
+  "team": "Jacksonville State Gamecocks",
+  "pos": "G",
+  "jersey": "6",
+  "hometown": "Vancouver, BC"
+ },
+ {
+  "name": "Nyah Vermeulen",
+  "espn_id": 5247483,
+  "level": "NCAA",
+  "team": "Minot State Beavers",
+  "pos": "F",
+  "jersey": "33",
+  "hometown": "Abbotsford, BC"
+ },
+ {
+  "name": "Alex-Anne Bessette",
+  "espn_id": 5312789,
+  "level": "NCAA",
+  "team": "Iowa State Cyclones",
+  "pos": "G",
+  "jersey": "10",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Alice Veilleux",
+  "espn_id": 5459312,
+  "level": "NCAA",
+  "team": "Bradley Braves",
+  "pos": "G",
+  "jersey": "4",
+  "hometown": "Quebec City, PQ"
+ },
+ {
+  "name": "Danyelle London",
+  "espn_id": 5459476,
+  "level": "NCAA",
+  "team": "UIC Flames",
+  "pos": "G",
+  "jersey": "1",
+  "hometown": "Markham, ON"
+ },
+ {
+  "name": "Ashlyn Anderson",
+  "espn_id": 5456273,
+  "level": "NCAA",
+  "team": "Indiana Hoosiers",
+  "pos": "F",
+  "jersey": "8",
+  "hometown": "Latchford, ON"
+ },
+ {
+  "name": "Camille Pangonis",
+  "espn_id": 5456274,
+  "level": "NCAA",
+  "team": "Indiana Hoosiers",
+  "pos": "G",
+  "jersey": "10",
+  "hometown": "Burlington, ON"
+ },
+ {
+  "name": "Deniya Prawl",
+  "espn_id": 5311575,
+  "level": "NCAA",
+  "team": "Louisville Cardinals",
+  "pos": "G",
+  "jersey": "25",
+  "hometown": "Toronto, ON"
+ },
+ {
+  "name": "Kia Nurse",
+  "espn_id": 3142327,
+  "level": "WNBA",
+  "team": "Toronto Tempo",
+  "pos": "G",
+  "jersey": "11",
+  "hometown": "Hamilton, ON"
+ },
+ {
+  "name": "Jose-Ann Johnson",
+  "level": "Overseas",
+  "team": "Partizani",
+  "note": "Partizani (Albania)",
+  "pos": "C",
+  "country": "Albania",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jose-Ann-Johnson/238064"
+ },
+ {
+  "name": "Kennedy Dickie",
+  "level": "Overseas",
+  "team": "Eltham W.",
+  "note": "Eltham W. (Australia)",
+  "pos": "F",
+  "country": "Australia",
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kennedy-Dickie/523280",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594824.png"
+ },
+ {
+  "name": "Jessica Hanson",
+  "level": "Overseas",
+  "team": "Bulleen B.",
+  "note": "Bulleen B. (Australia)",
+  "pos": "PG",
+  "country": "Australia",
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Jessica-Hanson/378353"
+ },
+ {
+  "name": "Claire Mitchell",
+  "level": "Overseas",
+  "team": "Mt Gambier",
+  "note": "Mt Gambier (Australia)",
+  "pos": "PG",
+  "country": "Australia",
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Claire-Mitchell/412233"
+ },
+ {
+  "name": "Kim Pierre-Louis",
+  "level": "Overseas",
+  "team": "Joondalup W.",
+  "note": "Joondalup W. (Australia)",
+  "pos": "F",
+  "country": "Australia",
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Kim-Pierre-Louis/225314"
+ },
+ {
+  "name": "Olivia Weekes",
+  "level": "Overseas",
+  "team": "Bulleen B.",
+  "note": "Bulleen B. (Australia)",
+  "pos": "G",
+  "country": "Australia",
+  "eurobasket_url": "https://basketball.australiabasket.com/player/Olivia-Weekes/625977"
+ },
+ {
+  "name": "Cassandra Brown",
+  "level": "Overseas",
+  "team": "Xinjiang",
+  "note": "Xinjiang (China)",
+  "pos": "F/C",
+  "country": "China",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Cassandra-Brown/201796"
+ },
+ {
+  "name": "Shayeann Day-Wilson",
+  "level": "Overseas",
+  "team": "Hebei",
+  "note": "Hebei (China)",
+  "pos": "G",
+  "country": "China",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Shayeann-Day-Wilson/615792",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433531.png"
+ },
+ {
+  "name": "Brynn Masikewich",
+  "level": "Overseas",
+  "team": "Zadar",
+  "note": "Zadar (Croatia)",
+  "pos": "C",
+  "country": "Croatia",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brynn-Masikewich/441055",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433673.png"
+ },
+ {
+  "name": "Shaunae Brown",
+  "level": "Overseas",
+  "team": "Cuenca",
+  "note": "Cuenca (Ecuador)",
+  "pos": "G",
+  "country": "Ecuador",
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Shaunae-Brown/526991",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595357.png"
+ },
+ {
+  "name": "Arianna Macias",
+  "level": "Overseas",
+  "team": "Iccan",
+  "note": "Iccan (Ecuador)",
+  "pos": "G",
+  "country": "Ecuador",
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792"
+ },
+ {
+  "name": "Maezell Del Mundo",
+  "level": "Overseas",
+  "team": "Milton Keynes",
+  "note": "Milton Keynes (United Kingdom)",
+  "pos": "G",
+  "country": "United Kingdom",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Maezell-Del-Mundo/695624"
+ },
+ {
+  "name": "Cara Misskey",
+  "level": "Overseas",
+  "team": "Leicester R.",
+  "note": "Leicester R. (United Kingdom)",
+  "pos": "G",
+  "country": "United Kingdom",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cara-Misskey/598324"
+ },
+ {
+  "name": "Mackenzie Smith",
+  "level": "Overseas",
+  "team": "Caledonia G.",
+  "note": "Caledonia G. (United Kingdom)",
+  "pos": "F",
+  "country": "United Kingdom",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mackenzie-Smith/615400",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898535.png"
+ },
+ {
+  "name": "Julia Tuchscherer",
+  "level": "Overseas",
+  "team": "London L.",
+  "note": "London L. (United Kingdom)",
+  "pos": "F",
+  "country": "United Kingdom",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Julia-Tuchscherer/625969"
+ },
+ {
+  "name": "Jadyn Weltz",
+  "level": "Overseas",
+  "team": "Caledonia G.",
+  "note": "Caledonia G. (United Kingdom)",
+  "pos": "G",
+  "country": "United Kingdom",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jadyn-Weltz/610720",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898953.png"
+ },
+ {
+  "name": "Jazmyn Kellogg",
+  "level": "Overseas",
+  "team": "Metapan",
+  "note": "Metapan (El Salvador)",
+  "pos": "G",
+  "country": "El Salvador",
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Jazmyn-Kellogg/696884"
+ },
+ {
+  "name": "Tatyanna Burke",
+  "level": "Overseas",
+  "team": "Lanzarote",
+  "note": "Lanzarote (Spain)",
+  "pos": "G",
+  "country": "Spain",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tatyanna-Burke/531429"
+ },
+ {
+  "name": "Keylyn Filewich",
+  "level": "Overseas",
+  "team": "ISB",
+  "note": "ISB (Spain)",
+  "pos": "C",
+  "country": "Spain",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keylyn-Filewich/412157"
+ },
+ {
+  "name": "Brigitte Lefebvre-Okankwu",
+  "level": "Overseas",
+  "team": "Coruna",
+  "note": "Coruna (Spain)",
+  "pos": "F",
+  "country": "Spain",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Brigitte-Lefebvre-Okankwu/457969"
+ },
+ {
+  "name": "Lisa Tesson",
+  "level": "Overseas",
+  "team": "Cortegada",
+  "note": "Cortegada (Spain)",
+  "pos": "G",
+  "country": "Spain",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lisa-Tesson/610777",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900026.png"
+ },
+ {
+  "name": "Quinn Urbaniak-Dornstauder",
+  "level": "Overseas",
+  "team": "Estepona",
+  "note": "Estepona (Spain)",
+  "pos": "C",
+  "country": "Spain",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Quinn-Urbaniak-Dornstauder/260032"
+ },
+ {
+  "name": "Amelie Collin",
+  "level": "Overseas",
+  "team": "Dijonnais",
+  "note": "Dijonnais (France)",
+  "pos": "G",
+  "country": "France",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Amelie-Collin/627329"
+ },
+ {
+  "name": "Tineya Hylton",
+  "level": "Overseas",
+  "team": "Franconville",
+  "note": "Franconville (France)",
+  "pos": "G",
+  "country": "France",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tineya-Hylton/639894",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4913560.png"
+ },
+ {
+  "name": "Natsuki Szczokin",
+  "level": "Overseas",
+  "team": "Nice",
+  "note": "Nice (France)",
+  "pos": "PG",
+  "country": "France",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Natsuki-Szczokin/531466"
+ },
+ {
+  "name": "Abigail Becker",
+  "level": "Overseas",
+  "team": "Muenster",
+  "note": "Muenster (Germany)",
+  "pos": "C",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Abigail-Becker/598400"
+ },
+ {
+  "name": "Andrea Dodig",
+  "level": "Overseas",
+  "team": "Bad Homburg",
+  "note": "Bad Homburg (Germany)",
+  "pos": "G",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Andrea-Dodig/531433"
+ },
+ {
+  "name": "Paris Kirk",
+  "level": "Overseas",
+  "team": "Mainz",
+  "note": "Mainz (Germany)",
+  "pos": "F/C",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Paris-Kirk/668483",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109024.png"
+ },
+ {
+  "name": "Kiyara Letlow",
+  "level": "Overseas",
+  "team": "Heidelberg",
+  "note": "Heidelberg (Germany)",
+  "pos": "F",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiyara-Letlow/597923"
+ },
+ {
+  "name": "Mikayla McFarlane",
+  "level": "Overseas",
+  "team": "Wasserburg",
+  "note": "Wasserburg (Germany)",
+  "pos": "F",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Mikayla-McFarlane/627469"
+ },
+ {
+  "name": "Cheyenne Rowe",
+  "level": "Overseas",
+  "team": "Bochum",
+  "note": "Bochum (Germany)",
+  "pos": "F",
+  "country": "Germany",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cheyenne-Rowe/657277",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108035.png"
+ },
+ {
+  "name": "Lashae Dwyer",
+  "level": "Overseas",
+  "team": "Aris",
+  "note": "Aris (Greece)",
+  "pos": "G",
+  "country": "Greece",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lashae-Dwyer/611084",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4683033.png"
+ },
+ {
+  "name": "Jahnae Gyles",
+  "level": "Overseas",
+  "team": "Swords Thunder",
+  "note": "Swords Thunder (Ireland)",
+  "pos": "G",
+  "country": "Ireland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Jahnae-Gyles/378313"
+ },
+ {
+  "name": "Piper Ingalls",
+  "level": "Overseas",
+  "team": "Dublin Lions",
+  "note": "Dublin Lions (Ireland)",
+  "pos": "G",
+  "country": "Ireland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Piper-Ingalls/538006"
+ },
+ {
+  "name": "Zayn Urbaniak-Dornstauder",
+  "level": "Overseas",
+  "team": "Trinity Meteors",
+  "note": "Trinity Meteors (Ireland)",
+  "pos": "C",
+  "country": "Ireland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987"
+ },
+ {
+  "name": "Marlee Ball",
+  "level": "Overseas",
+  "team": "Valur",
+  "note": "Valur (Iceland)",
+  "pos": "G",
+  "country": "Iceland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285"
+ },
+ {
+  "name": "Oceane Kounkou",
+  "level": "Overseas",
+  "team": "Salerno",
+  "note": "Salerno (Italy)",
+  "pos": "G",
+  "country": "Italy",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceane-Kounkou/481076",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399301.png"
+ },
+ {
+  "name": "Nicole Fransson",
+  "level": "Overseas",
+  "team": "Himeji E.",
+  "note": "Himeji E. (Japan)",
+  "pos": "F",
+  "country": "Japan",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Nicole-Fransson/489805"
+ },
+ {
+  "name": "Latasha Lattimore",
+  "level": "Overseas",
+  "team": "Sunshine R.",
+  "note": "Sunshine R. (Japan)",
+  "pos": "F",
+  "country": "Japan",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433517.png"
+ },
+ {
+  "name": "Emily Potter",
+  "level": "Overseas",
+  "team": "Aishin AW",
+  "note": "Aishin AW (Japan)",
+  "pos": "C",
+  "country": "Japan",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263"
+ },
+ {
+  "name": "Marah Dykstra",
+  "level": "Overseas",
+  "team": "Contern",
+  "note": "Contern (Luxembourg)",
+  "pos": "F",
+  "country": "Luxembourg",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marah-Dykstra/657274",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107687.png"
+ },
+ {
+  "name": "Sarah Gates",
+  "level": "Overseas",
+  "team": "Contern",
+  "note": "Contern (Luxembourg)",
+  "pos": "G",
+  "country": "Luxembourg",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Gates/457947"
+ },
+ {
+  "name": "Isabella Gaudet",
+  "level": "Overseas",
+  "team": "Jolly J.",
+  "note": "Jolly J. (Holland)",
+  "pos": "G",
+  "country": "Holland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Isabella-Gaudet/627468"
+ },
+ {
+  "name": "Cassie Joli-Coeur",
+  "level": "Overseas",
+  "team": "QSTA Utd",
+  "note": "QSTA Utd (Holland)",
+  "pos": "F",
+  "country": "Holland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Cassie-Joli-Coeur/672236"
+ },
+ {
+  "name": "Roxane Makolo",
+  "level": "Overseas",
+  "team": "Leonas",
+  "note": "Leonas (Nicaragua)",
+  "pos": "G",
+  "country": "Nicaragua",
+  "eurobasket_url": "https://basketball.latinbasket.com/player/Roxane-Makolo/366288",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594944.png"
+ },
+ {
+  "name": "Saicha Grant-Allen",
+  "level": "Overseas",
+  "team": "Akari Sparks",
+  "note": "Akari Sparks (Philippines)",
+  "pos": "C",
+  "country": "Philippines",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Saicha-Grant-Allen/225257"
+ },
+ {
+  "name": "Allie McCarthy",
+  "level": "Overseas",
+  "team": "Academica",
+  "note": "Academica (Portugal)",
+  "pos": "G/F",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Allie-McCarthy/611850",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899788.png"
+ },
+ {
+  "name": "Nehita Oko-Oboh",
+  "level": "Overseas",
+  "team": "CAB Madeira",
+  "note": "CAB Madeira (Portugal)",
+  "pos": "F",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Nehita-Oko-Oboh/672288"
+ },
+ {
+  "name": "Summer Pahl",
+  "level": "Overseas",
+  "team": "Ferragudo",
+  "note": "Ferragudo (Portugal)",
+  "pos": "G/F",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Summer-Pahl/490419",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png"
+ },
+ {
+  "name": "Tiffany Reynolds",
+  "level": "Overseas",
+  "team": "Coimbroes",
+  "note": "Coimbroes (Portugal)",
+  "pos": "G",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909"
+ },
+ {
+  "name": "Sarah Te-Biasu",
+  "level": "Overseas",
+  "team": "Benfica",
+  "note": "Benfica (Portugal)",
+  "pos": "G",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Te-Biasu/441046",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4704160.png"
+ },
+ {
+  "name": "Madalyn Weinert",
+  "level": "Overseas",
+  "team": "CAB Madeira",
+  "note": "CAB Madeira (Portugal)",
+  "pos": "G/F",
+  "country": "Portugal",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madalyn-Weinert/627563"
+ },
+ {
+  "name": "Oceana Hamilton",
+  "level": "Overseas",
+  "team": "Rapid",
+  "note": "Rapid (Romania)",
+  "pos": "C",
+  "country": "Romania",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Oceana-Hamilton/303816"
+ },
+ {
+  "name": "Samantha Russell",
+  "level": "Overseas",
+  "team": "Ras",
+  "note": "Ras (Serbia)",
+  "pos": "F",
+  "country": "Serbia",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Samantha-Russell/625934"
+ },
+ {
+  "name": "Marie Forsyth",
+  "level": "Overseas",
+  "team": "Helios",
+  "note": "Helios (Switzerland)",
+  "pos": "SG",
+  "country": "Switzerland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Marie-Forsyth/366285"
+ },
+ {
+  "name": "Lydia Melaschenko",
+  "level": "Overseas",
+  "team": "Troistorrents",
+  "note": "Troistorrents (Switzerland)",
+  "pos": "G",
+  "country": "Switzerland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Lydia-Melaschenko/667624",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106082.png"
+ },
+ {
+  "name": "Hannah Riddick",
+  "level": "Overseas",
+  "team": "Fribourg",
+  "note": "Fribourg (Switzerland)",
+  "pos": "F",
+  "country": "Switzerland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Hannah-Riddick/520142",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898624.png"
+ },
+ {
+  "name": "Madison Torresin",
+  "level": "Overseas",
+  "team": "GC Zurich",
+  "note": "GC Zurich (Switzerland)",
+  "pos": "G/F",
+  "country": "Switzerland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Madison-Torresin/395132"
+ },
+ {
+  "name": "Ella Wiebe",
+  "level": "Overseas",
+  "team": "Aarau",
+  "note": "Aarau (Switzerland)",
+  "pos": "F",
+  "country": "Switzerland",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Ella-Wiebe/626003"
+ },
+ {
+  "name": "Keishana Washington",
+  "level": "Overseas",
+  "team": "Piestanske C.",
+  "note": "Piestanske C. (Slovakia)",
+  "pos": "G",
+  "country": "Slovakia",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Keishana-Washington/400085",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399843.png"
+ },
+ {
+  "name": "Mya Proctor",
+  "level": "Overseas",
+  "team": "Cathay Life",
+  "note": "Cathay Life (Taiwan)",
+  "pos": "G",
+  "country": "Taiwan",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Mya-Proctor/531381"
+ },
+ {
+  "name": "Kiandra Browne",
+  "level": "Overseas",
+  "team": "Utku",
+  "note": "Utku (Turkey)",
+  "pos": "F",
+  "country": "Turkey",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492",
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png"
+ },
+ {
+  "name": "Adut Bulgak",
+  "level": "Overseas",
+  "team": "Emlak",
+  "note": "Emlak (Turkey)",
+  "pos": "C/F",
+  "country": "Turkey",
+  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779"
+ }
+]
