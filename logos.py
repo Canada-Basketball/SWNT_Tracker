@@ -9,6 +9,7 @@ Usage: python logos.py
 import io
 import json
 import re
+import time
 from pathlib import Path
 
 import requests
@@ -24,16 +25,26 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def lead_image(query, lang):
+def words(s):
+    return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if len(w) > 3}
+
+
+def lead_image(query, lang, keys):
     api = f"https://{lang}.wikipedia.org/w/api.php"
-    r = requests.get(api, headers=UA, timeout=30, params={
+    for wait in (0, 30, 90):  # Wikipedia answers 429 when asked too fast: back off and retry
+        time.sleep(wait or 3)
+        r = requests.get(api, headers=UA, timeout=30, params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": query, "gsrlimit": 3,
         "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": 300, "pilicense": "any"})
+        if r.status_code != 429:
+            break
     r.raise_for_status()
     pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     for p in pages:
         name, thumb = p.get("pageimage", ""), (p.get("thumbnail") or {}).get("source")
-        if thumb and LOGOISH.search(name):
+        # a crest, on an article about this club (not the league's or the town's page)
+        if thumb and LOGOISH.search(name) and not re.search(r"flag|coat_of_arms", name, re.I) \
+                and words(p["title"]) & keys:
             return p["title"], name, thumb
     return None
 
@@ -47,7 +58,7 @@ def main():
         hit = None
         for lang in langs:
             try:
-                hit = lead_image(query, lang)
+                hit = lead_image(query, lang, words(query + " " + team) - {"basketball", "women", "club", "damen"})
             except Exception as e:
                 print(f"  {team}: {lang} wiki -> {type(e).__name__}: {e}")
             if hit:
