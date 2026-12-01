@@ -231,9 +231,12 @@ def show_list(page, href):
           f"{'subscribers-only notice' if page.locator('text=ONLY FOR SUBSCRIBERS').count() else 'no paywall notice'}", flush=True)
     for t, h in pl[:400]:
         print(f"    {t} | {h}", flush=True)
-    if not pl:  # show what the page does link to, to find the right list
-        for h, t in al[60:140]:
+    if not pl:  # show the end of the page (past the menus) and its text, to see how the list is drawn
+        for h, t in al[-120:]:
             print(f"    link: {t!r} -> {h}", flush=True)
+        body = page.inner_text("body")
+        k = max(body.find("Abroad"), 0)
+        print("  TEXT:", body[k:k + 4000].replace("\n", " | "), flush=True)
 
 
 def discover(start_url, max_lists=4):
