@@ -145,7 +145,8 @@ def build_player(p, box, shots, data_date, logos):
         seasons.append({
             "key": skey, "league": lg.league, "label": season_label(lg.league, int(lg.season)),
             "team": lg.team_location, "team_full": lg.team_display_name,
-            "logo": logos.setdefault(lg.team_logo, lg.team_logo) if isinstance(lg.team_logo, str) else None,
+            "logo": (lambda u: logos.setdefault(u, u) if u else None)(
+                lg.team_logo if isinstance(lg.team_logo, str) else club_logo_override(lg.team_location)),
             "last": str(lg.game_date), **season_summary(sg),
         })
     seasons.sort(key=lambda s: s["last"], reverse=True)

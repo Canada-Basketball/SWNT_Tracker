@@ -1,6 +1,6 @@
 # Manual only: download overseas Canadians' headshots from the bio pages in data/canadians_overseas.json
 # ("photo_pages") into data/photos/ and commit them. Started by hand from the Actions tab.
-name: Fetch photos
+name: Fetch photos and logos
 
 on:
   workflow_dispatch:
@@ -26,11 +26,12 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 lxml
       - run: python photos.py ${{ inputs.force && '--force' || '' }}
+      - run: pip install pillow && python logos.py
       - name: Commit photos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add data/photos
+          git add data/photos data/logos
           if git diff --cached --quiet; then echo "No new photos"; exit 0; fi
-          git commit -m "Overseas Canadians: headshots from bio pages"
+          git commit -m "Overseas Canadians: headshots and club logos"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
