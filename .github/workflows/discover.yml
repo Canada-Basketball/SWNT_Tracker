@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "links = find Eurobasket links for data/canadians_overseas.json; lists = read the urls below"
+        description: "links = find links via country/team pages; search = via Eurobasket's search box; lists = read the urls below"
         default: "links"
       urls:
         description: "For mode lists: a Canadian player's Eurobasket page, or one or more list pages (space-separated)"
@@ -39,4 +39,5 @@ jobs:
           EUROBASKET_STEALTH: "1"
         run: |
           if [ "${{ inputs.mode }}" = "links" ]; then xvfb-run -a python eurobasket.py --find-links data/canadians_overseas.json
+          elif [ "${{ inputs.mode }}" = "search" ]; then xvfb-run -a python eurobasket.py --search-links data/canadians_overseas.json
           else xvfb-run -a python eurobasket.py --discover ${{ inputs.urls }}; fi
