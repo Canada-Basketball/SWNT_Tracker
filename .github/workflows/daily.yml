@@ -8,7 +8,7 @@ on:
   schedule:
     # Backup only. The daily run is normally started at 8:28 Toronto by a Claude scheduled task (a manual
     # "Run workflow", which starts at once); GitHub starts scheduled runs hours late (often around noon Toronto).
-    # The scheduled run still refreshes the site but skips the email if one already went out today.
+    # The scheduled run still refreshes the site; it emails only from 10am Toronto and only if no email went out today.
     - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
@@ -146,8 +146,14 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          # one email a day: the (late) scheduled backup run skips it if another run already sent it today (Toronto date)
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          # one email a day
+          # GitHub sometimes starts the backup schedule in the middle of the night (it fired at 1am Toronto on Dec 2),
+          # so it only emails from 10am Toronto, after the 8:28 run has had its chance.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
+            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
+          fi
+          # every run: skip if another run already sent today's email (Toronto date). Re-sends: the "Send email now" workflow.
+          if true; then
             today=$(TZ=America/Toronto date +%F)
             for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
                 --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
@@ -181,8 +187,14 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          # one Canadians email a day: the (late) scheduled backup run skips it if another run already sent it today (Toronto date)
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          # one Canadians email a day
+          # GitHub sometimes starts the backup schedule in the middle of the night (it fired at 1am Toronto on Dec 2),
+          # so it only emails from 10am Toronto, after the 8:28 run has had its chance.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
+            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
+          fi
+          # every run: skip if another run already sent today's email (Toronto date). Re-sends: the "Send email now" workflow.
+          if true; then
             today=$(TZ=America/Toronto date +%F)
             for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
                 --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
