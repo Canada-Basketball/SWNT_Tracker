@@ -46,8 +46,8 @@ jobs:
 
       # NCAA stats (SportsDataverse/ESPN) update once each morning, around 7 a.m. Toronto. Wait until the file
       # has yesterday's games (checks every 5 min, up to 75 min), so the email includes last night's college games.
+      # Runs on every run, the scheduled backup too (it once emailed at 1am without it and missed a game).
       - name: Wait for yesterday's NCAA games
-        if: github.event_name != 'schedule'   # the noon backup run is long past the update
         timeout-minutes: 80
         run: python wait_for_ncaa.py
 
