@@ -41,7 +41,8 @@ def eurobasket_status(today):
     f = ROOT / "data" / "eurobasket_stats" / "status.json"
     st = json.loads(f.read_text()) if f.exists() else None
     if st and st["ok"] and st["at"][:10] == today.isoformat():
-        return f'Eurobasket updated today at {st["at"][11:16]}.', ""
+        note = f' ({html.escape(st["note"])}.)' if st.get("note") else ""
+        return f'Eurobasket updated today at {st["at"][11:16]}.{note}', ""
     last = (st or {}).get("last_ok")
     since = f"The site shows Eurobasket data from {dt.datetime.fromisoformat(last):%a %b %-d}." if last else \
         "The site shows the last Eurobasket data it had."

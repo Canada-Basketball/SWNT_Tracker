@@ -195,7 +195,9 @@ def fetch(players):
             signed_in = False
             skipped, done = [], 0
             gated = []
-            for pl in players:
+            queue, retried = list(players), set()
+            while queue:
+              pl = queue.pop(0)
               try:
                 page.goto(page_url(pl["eurobasket_url"]), timeout=60000, wait_until="domcontentloaded")
                 wait_cloudflare(page)
@@ -225,7 +227,13 @@ def fetch(players):
                 rest(*PAUSE)
               except Stop:
                 raise
-              except Exception as e:  # a slow or broken page: skip this player, keep her previous data
+              except Exception as e:  # a slow or broken page: try her once more at the end, then keep her previous data
+                if pl["name"] not in retried:
+                    retried.add(pl["name"])
+                    queue.append(pl)
+                    print(f"  Eurobasket {pl['name']}: page did not load ({type(e).__name__}); trying again at the end", flush=True)
+                    rest(*PAUSE)
+                    continue
                 skipped.append(pl["name"])
                 print(f"  Eurobasket {pl['name']}: skipped ({type(e).__name__}; page: {page.title()!r} {page.url})", flush=True)
                 rest(*PAUSE)
@@ -242,6 +250,11 @@ def fetch(players):
     FETCHED.write_text(json.dumps(fetched, separators=(",", ":")))
     if gated:
         print(f"  Eurobasket: {len(gated)} subscriber-only pages skipped: {', '.join(gated)}", flush=True)
+    if skipped and len(skipped) <= 3 and len(skipped) < len(players):
+        # a page or two that won't load isn't the login or Cloudflare: count the run as done, note who kept old stats
+        status(True, f"{len(players) - len(skipped)} of {len(players)} players updated",
+               note=f"{', '.join(skipped)}: page did not load, so the previous stats are shown")
+        return True
     if skipped:
         status(False, f"{len(players) - len(skipped)} of {len(players)} updated; page did not load for {', '.join(skipped)}")
         return False
@@ -437,14 +450,14 @@ def save(out):
     FILE.write_text(json.dumps(out, separators=(",", ":")))
 
 
-def status(ok, msg, blocked=False):
+def status(ok, msg, blocked=False, note=""):
     """data/eurobasket_stats/status.json: read by the daily email to say whether Eurobasket updated.
     Times are Toronto time; last_ok is when every player last updated."""
     f = FILE.parent / "status.json"
     now = dt.datetime.now(TZ).isoformat(timespec="minutes")[:16]
     prev = json.loads(f.read_text()) if f.exists() else {}
     last_ok = now if ok else prev.get("last_ok") or (prev.get("at") if prev.get("ok") else None)
-    f.write_text(json.dumps({"ok": ok, "at": now, "msg": msg, "blocked": blocked, "last_ok": last_ok}))
+    f.write_text(json.dumps({"ok": ok, "at": now, "msg": msg, "blocked": blocked, "last_ok": last_ok, "note": note}))
 
 
 def login():
