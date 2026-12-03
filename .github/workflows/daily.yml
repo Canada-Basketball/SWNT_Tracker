@@ -34,7 +34,7 @@ concurrency: daily-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 260   # up to 75 min waiting for NCAA data + ~45 min of Eurobasket pages (+ one retry)
+    timeout-minutes: 200   # up to 15 min waiting for NCAA data + ~45 min of Eurobasket pages (+ one retry)
     steps:
       - uses: actions/checkout@v4
 
@@ -44,12 +44,12 @@ jobs:
 
       - run: pip install pandas pyarrow requests pillow playwright beautifulsoup4 lxml playwright-stealth
 
-      # NCAA stats (SportsDataverse/ESPN) update once each morning, around 7 a.m. Toronto. Wait until the file
-      # has yesterday's games (checks every 5 min, up to 75 min), so the email includes last night's college games.
-      # Runs on every run, the scheduled backup too (it once emailed at 1am without it and missed a game).
+      # NCAA stats (SportsDataverse/ESPN) update once each morning, around 7 a.m. Toronto. Wait a little for the file
+      # to have yesterday's games (checks every 5 min, up to 15 min). If it still doesn't, the build takes the
+      # missing games straight from ESPN (espn_backfill.py), so the email has last night's college games either way.
       - name: Wait for yesterday's NCAA games
-        timeout-minutes: 80
-        run: python wait_for_ncaa.py
+        timeout-minutes: 20
+        run: python wait_for_ncaa.py --max-minutes 15
 
       # Canadians tracker (docs/canadians/): refresh its player list (D-I and WNBA Canadians from the ESPN roster
       # files, the overseas list, the SWNT pool). If the roster files are unavailable, yesterday's list is used.

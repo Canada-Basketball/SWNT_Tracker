@@ -17,6 +17,7 @@ from PIL import Image
 
 import instat
 import eurobasket
+import espn_backfill
 import overseas
 import scout
 
@@ -52,6 +53,9 @@ def fetch(offline):
             r = requests.get(f"{REL}/{tag}_{kind}/{name}_{season}.parquet", timeout=120)
             r.raise_for_status()
             dest.write_bytes(r.content)
+    # games SportsDataverse hasn't added yet (some mornings it's late): take them straight from ESPN
+    ncaa = max(season for league, season, _ in SOURCES if league == "NCAA")
+    espn_backfill.backfill(RAW / f"ncaa_player_box_{ncaa}.parquet", RAW / f"ncaa_shots_{ncaa}.parquet", ncaa)
 
 
 def load():

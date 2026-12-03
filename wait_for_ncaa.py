@@ -5,6 +5,7 @@ Toronto). The daily run checks the newest game date in this season's file:
   - it has yesterday (Toronto date)     -> go now
   - newest game is 4+ days old          -> NCAA off (offseason, holiday break): go now, nothing to wait for
   - otherwise                           -> check again every 5 minutes, for up to 75 minutes, then go anyway
+    (build.py then fills in the missing games from ESPN: espn_backfill.py)
 Always exits 0: a late or unreachable file never stops the daily run, it just means older NCAA data.
 Usage: python wait_for_ncaa.py [--max-minutes 75] [--every 5]
 """
@@ -54,7 +55,7 @@ def main():
             print(f"Could not read the NCAA file ({type(e).__name__}: {e})", flush=True)
         if time.time() + every * 60 > deadline:
             print(f"::warning::Yesterday's NCAA games were not in the file after {max_min} minutes; "
-                  "building with the data available (they will appear in tomorrow's email).")
+                  "the build will take them from ESPN instead.")
             return
         print(f"Not there yet; checking again in {every} minutes.", flush=True)
         time.sleep(every * 60)
