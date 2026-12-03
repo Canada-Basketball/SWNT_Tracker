@@ -231,11 +231,12 @@ def fetch(players):
                 if pl["name"] not in retried:
                     retried.add(pl["name"])
                     queue.append(pl)
-                    print(f"  Eurobasket {pl['name']}: page did not load ({type(e).__name__}); trying again at the end", flush=True)
+                    print(f"  Eurobasket {pl['name']}: page did not load ({type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ''}); "
+                          "trying again at the end", flush=True)
                     rest(*PAUSE)
                     continue
                 skipped.append(pl["name"])
-                print(f"  Eurobasket {pl['name']}: skipped ({type(e).__name__}; page: {page.title()!r} {page.url})", flush=True)
+                print(f"  Eurobasket {pl['name']}: skipped ({type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ''}; page: {page.title()!r} {page.url})", flush=True)
                 rest(*PAUSE)
         except Stop as e:
             print(f"  Eurobasket: {e}; keeping previous data for the rest", flush=True)
