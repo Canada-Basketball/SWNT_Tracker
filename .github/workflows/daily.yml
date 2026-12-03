@@ -138,34 +138,32 @@ jobs:
           name: email-preview
           path: email.html
 
-      - name: Send daily email
+      - name: Check daily email
+        id: gate
         if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_email) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # one email a day. GitHub sometimes starts the backup schedule in the middle of the night (1am Toronto on
+          # Dec 2), so a scheduled run emails only from 10am Toronto, after the 8:28 run has had its chance.
+          # If this says no, "Send daily email" is skipped (not marked success), so later runs don't take it as sent.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
+            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
+          fi
+          # every run: skip if another run already sent it today (Toronto date). Re-sends: the "Send email now" workflow.
+          sent=$(./email_sent_today.sh "Send daily email" ${{ github.run_id }})
+          if [ -n "$sent" ]; then echo "Today's daily email already went out (run $sent); skipping."; exit 0; fi
+          echo "send=true" >> "$GITHUB_OUTPUT"
+
+      - name: Send daily email
+        if: ${{ !cancelled() && steps.gate.outputs.send == 'true' }}
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # one email a day
-          # GitHub sometimes starts the backup schedule in the middle of the night (it fired at 1am Toronto on Dec 2),
-          # so it only emails from 10am Toronto, after the 8:28 run has had its chance.
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
-            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
-          fi
-          # every run: skip if another run already sent today's email (Toronto date). Re-sends: the "Send email now" workflow.
-          if true; then
-            today=$(TZ=America/Toronto date +%F)
-            for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
-                --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
-              id=${row%%,*}; [ "$(TZ=America/Toronto date -d "${row#*,}" +%F)" = "$today" ] || continue
-              if gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
-                  --jq '.jobs[].steps[] | select(.name == "Send daily email" and .conclusion == "success") | .name' | grep -q .; then
-                echo "Today's email already went out (run $id); skipping."; exit 0
-              fi
-            done
-          fi
           if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
-            echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
+            echo "::error::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 1
           fi
           python send_email.py
 
@@ -179,33 +177,31 @@ jobs:
           name: email-preview-canadians
           path: email-canadians.html
 
-      - name: Send Canadians email
+      - name: Check Canadians email
+        id: gate_canadians
         if: ${{ !cancelled() && steps.build_canadians.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_email) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # one email a day. GitHub sometimes starts the backup schedule in the middle of the night (1am Toronto on
+          # Dec 2), so a scheduled run emails only from 10am Toronto, after the 8:28 run has had its chance.
+          # If this says no, "Send Canadians email" is skipped (not marked success), so later runs don't take it as sent.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
+            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
+          fi
+          # every run: skip if another run already sent it today (Toronto date). Re-sends: the "Send email now" workflow.
+          sent=$(./email_sent_today.sh "Send Canadians email" ${{ github.run_id }})
+          if [ -n "$sent" ]; then echo "Today's Canadians email already went out (run $sent); skipping."; exit 0; fi
+          echo "send=true" >> "$GITHUB_OUTPUT"
+
+      - name: Send Canadians email
+        if: ${{ !cancelled() && steps.gate_canadians.outputs.send == 'true' }}
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # one Canadians email a day
-          # GitHub sometimes starts the backup schedule in the middle of the night (it fired at 1am Toronto on Dec 2),
-          # so it only emails from 10am Toronto, after the 8:28 run has had its chance.
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -lt 10 ]; then
-            echo "Scheduled run before 10am Toronto; leaving the email to the 8:28 run."; exit 0
-          fi
-          # every run: skip if another run already sent today's email (Toronto date). Re-sends: the "Send email now" workflow.
-          if true; then
-            today=$(TZ=America/Toronto date +%F)
-            for row in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=30" \
-                --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | "\(.id),\(.created_at)"'); do
-              id=${row%%,*}; [ "$(TZ=America/Toronto date -d "${row#*,}" +%F)" = "$today" ] || continue
-              if gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
-                  --jq '.jobs[].steps[] | select(.name == "Send Canadians email" and .conclusion == "success") | .name' | grep -q .; then
-                echo "Today's Canadians email already went out (run $id); skipping."; exit 0
-              fi
-            done
-          fi
           if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
-            echo "::warning::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 0
+            echo "::error::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 1
           fi
           python send_email.py --site canadians
