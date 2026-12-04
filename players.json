@@ -237,5 +237,13 @@
     "name": "Laeticia Amihere",
     "espn_id": 4432834,
     "instat_id": 562260
+  },
+  {
+    "name": "Emily Potter",
+    "espn_id": null,
+    "team": "Aishin AW (Japan, W League)",
+    "note": "Pro in Japan",
+    "pos": "C",
+    "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263"
   }
 ]

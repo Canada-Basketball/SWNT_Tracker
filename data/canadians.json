@@ -287,6 +287,28 @@
   "swnt": true
  },
  {
+  "name": "Emily Potter",
+  "espn_id": null,
+  "team": "Aishin AW (Japan, W League)",
+  "note": "Pro in Japan",
+  "pos": "C",
+  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263",
+  "level": "SWNT",
+  "swnt": true
+ },
+ {
+  "name": "Taliyah Henderson",
+  "espn_id": 5312400,
+  "level": "NCAA",
+  "team": "Clemson Tigers"
+ },
+ {
+  "name": "Jordan Lee",
+  "espn_id": 5239104,
+  "level": "NCAA",
+  "team": "South Carolina Gamecocks"
+ },
+ {
   "name": "Megan Hollingsworth",
   "espn_id": 5312409,
   "level": "NCAA",
@@ -2062,15 +2084,6 @@
   "country": "Japan",
   "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231",
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433517.png"
- },
- {
-  "name": "Emily Potter",
-  "level": "Overseas",
-  "team": "Aishin AW",
-  "note": "Aishin AW (Japan)",
-  "pos": "C",
-  "country": "Japan",
-  "eurobasket_url": "https://basketball.asia-basket.com/player/Emily-Potter/225263"
  },
  {
   "name": "Marah Dykstra",
