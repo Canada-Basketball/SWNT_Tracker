@@ -244,7 +244,11 @@ footer a { color: #ba0c2f; }
   .profile-cta { margin-left: 0; width: 100%; justify-content: center; padding: 11px 16px; font-size: 15px; } }
 .sitetabs button { font: 700 15px var(--display); letter-spacing: .04em; text-transform: uppercase; background: none; border: 0; border-bottom: 3px solid transparent;
   padding: 14px 14px 11px; color: #6c6064; cursor: pointer; white-space: nowrap; }
+.sitetabs .tab-link { font: 700 15px var(--display); letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+  border-bottom: 3px solid transparent; padding: 14px 14px 11px; color: #6c6064; white-space: nowrap; }
+.sitetabs .tab-link:hover { color: #ba0c2f; }
 .sitetabs button[aria-selected="true"] { color: #ba0c2f; border-bottom-color: #ba0c2f; }
+.lg-head .lg-conf { color: #6c6064; font-size: .7em; }
 .lg-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 18px; }
 .lg-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
 .lg-h h2 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0; }
@@ -846,7 +850,7 @@ const ratios = a => { a.fgp = a.fga ? a.fgm / a.fga : -1; a.fg2p = a.fg2a ? a.fg
 const ROWS = P.flatMap(p => p.games.filter(g => isCurrent(g.s)).map(g => {
   const se = p.seasons.find(x => x.key === g.s || (x.parts || []).includes(g.s)) || {};
   const lg = leagueOf(g.s), comp = lg === "international" ? g.s.split("|")[0] : TABS[lg];
-  return ratios({ ...g, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg, comp,
+  return ratios({ ...g, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg, comp, conf: se.conf || "",
     photo: p.photo, logo: g.logo || se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey, oppn: g.oppab || g.opp,
     fg2m: g.fgm - g.tpm, fg2a: g.fga - g.tpa, dreb: g.reb - g.oreb, gs: gmsc(g) });
 }));
@@ -865,6 +869,11 @@ function badges(r) {
 }
 const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"]];
 let lgTab = "international", lgSub = "daily", lgPlayer = "";
+// NCAA tab: Power conferences (Big Ten, SEC, Big 12, ACC, Big East) or all the others
+const POWER = ["Big Ten", "SEC", "Big 12", "ACC", "Big East"];
+const CONFS = [["all", "All D-I"], ["power", "Power conferences"], ["other", "Other conferences"]];
+let lgConf = "all";
+const confOk = r => r.league !== "ncaa" || lgConf === "all" || (lgConf === "power") === POWER.includes(r.conf);
 let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 }, ySort = { k: "pts", dir: -1 };  // averages / game tables / yesterday
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
 const tsS = x => x.fga || x.fta ? fmt(50 * x.pts / (x.fga + 0.44 * x.fta)) : "–";
@@ -997,10 +1006,10 @@ function renderYesterday() {
 
 function renderLeague() {
   if (lgTab === "yesterday") return renderYesterday();
-  const el = $("#league"), rows = ROWS.filter(r => r.league === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
+  const el = $("#league"), rows = ROWS.filter(r => r.league === lgTab && confOk(r)).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
   const last = DATA.built, from = new Date(new Date(last) - 6 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter(r => r.d >= from);
-  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
+  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div>${lgTab === "ncaa" ? `<div class="lg-sub" role="group" aria-label="Conference">${CONFS.map(([k, t]) => `<button class="chip" data-conf="${k}" aria-pressed="${k === lgConf}"${k === "power" ? ` title="${POWER.join(", ")}"` : ""}>${t}</button>`).join("")}</div>` : ""}</div>`;
   const nP = new Set(recent.map(r => r.slug)).size;
   const strip = `<div class="lg-strip"><div><b>${recent.length}</b><span>games · last 7 days</span></div><div><b>${nP}</b><span>players in action</span></div>
     <div><b>${recent.filter(r => r.wl === "W").length}-${recent.filter(r => r.wl === "L").length}</b><span>team record</span></div>
@@ -1028,11 +1037,12 @@ function renderLeague() {
       + section(lgSub === "avg7" ? "Averages · last 7 days" : "Season averages", `Per game. ${sortNote}`, avgTable(av, false))
       : `<p class="lg-empty">No ${TABS[lgTab]} games in the last 7 days.</p>`;
   }
-  el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}</h2>${strip}</div>${nav}${body}
+  el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}${lgTab === "ncaa" && lgConf !== "all" ? ` <span class="lg-conf">· ${CONFS.find(c => c[0] === lgConf)[1]}</span>` : ""}</h2>${strip}</div>${nav}${body}
     <p class="note lg-foot">Click any player for her full player view. Top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent). True shooting leaders need 5+ shots a game.</p>`;
 }
 $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
+  const cf = e.target.closest("[data-conf]"); if (cf) { lgConf = cf.dataset.conf; lgPlayer = ""; return renderLeague(); }
   const sortBy = (cur, k) => ({ k, dir: cur.k === k ? -cur.dir : (["name", "team", "comp", "oppn"].includes(k) ? 1 : -1) });
   const gh = e.target.closest("th[data-gk]"); if (gh) { gSort = sortBy(gSort, gh.dataset.gk); return renderLeague(); }
   const yh = e.target.closest("th[data-yk]"); if (yh) { ySort = sortBy(ySort, yh.dataset.yk); return renderLeague(); }

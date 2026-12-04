@@ -135,6 +135,39 @@ def season_summary(g):
     }
 
 
+CONF_FILE = ROOT / "data" / "ncaa_conferences.json"  # {ESPN team id: conference}, refreshed each build
+CONF_SHORT = {"Atlantic Coast Conference": "ACC", "Southeastern Conference": "SEC", "Big Ten Conference": "Big Ten",
+              "Big 12 Conference": "Big 12", "Big East Conference": "Big East", "Pac-12 Conference": "Pac-12",
+              "Atlantic 10 Conference": "Atlantic 10", "Mountain West Conference": "Mountain West",
+              "Mid-American Conference": "MAC", "Missouri Valley Conference": "Missouri Valley",
+              "Mid-Eastern Athletic Conference": "MEAC", "Coastal Athletic Association": "CAA"}
+
+
+def conferences():
+    """D-I team id -> conference, from ESPN's conference list. ESPN lists only 25 conferences (all of the
+    Power conferences in full); other teams have no conference here and count as "other conferences".
+    If ESPN is unavailable, the last saved list is used."""
+    try:
+        r = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/groups",
+                         timeout=30)
+        r.raise_for_status()
+        out = {}
+        for g in r.json()["groups"]:
+            for c in g.get("children", []):
+                name = CONF_SHORT.get(c["name"], c["name"].removesuffix(" Conference"))
+                for t in c.get("teams", []):
+                    out[str(t["id"])] = name
+        if len(out) > 100:
+            CONF_FILE.write_text(json.dumps(out, indent=0, sort_keys=True))
+            return out
+    except Exception as e:  # noqa: BLE001
+        print("  conferences: ESPN unavailable, using the saved list:", e)
+    return json.loads(CONF_FILE.read_text()) if CONF_FILE.exists() else {}
+
+
+CONFS = None
+
+
 def build_player(p, box, shots, data_date, logos):
     base = {"name": p["name"], "note": p.get("note", ""), "manual_team": p.get("team", "")}
     if not p.get("espn_id"):
@@ -153,6 +186,11 @@ def build_player(p, box, shots, data_date, logos):
                 lg.team_logo if isinstance(lg.team_logo, str) else club_logo_override(lg.team_location)),
             "last": str(lg.game_date), **season_summary(sg),
         })
+        if lg.league == "NCAA":
+            global CONFS
+            if CONFS is None:
+                CONFS = conferences()
+            seasons[-1]["conf"] = CONFS.get(str(int(lg.team_id)), "")
     seasons.sort(key=lambda s: s["last"], reverse=True)
     games = []
     for _, r in g.iloc[::-1].iterrows():
@@ -304,7 +342,8 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
                   ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
                    '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
                   # Player Watch and the Detailed Player Profile are SWNT-only
-                  ('<button data-tab="watch">SWNT Player Watch</button>', ""),
+                  ('<button data-tab="watch">SWNT Player Watch</button>',
+                   '<a class="tab-link" href="../">Senior Pool<span aria-hidden="true"> ↗</span></a>'),
                   ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
                   ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
                   ('"Canada · Senior Women"', '"Canada"'),
