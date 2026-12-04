@@ -347,6 +347,7 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
                    '<a class="tab-link" href="../">Senior Pool<span aria-hidden="true"> ↗</span></a>'),
                   ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
                   ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
+                  ('<button data-tab="ncaa">NCAA</button>', '<button data-tab="ncaap4">NCAA P4</button><button data-tab="ncaa">NCAA</button>'),
                   ('"Canada · Senior Women"', '"Canada"'),
                   ("<span>Canada Basketball · SWNT</span>", "<span>Canada Basketball · Canadians Tracker</span>")],
 }

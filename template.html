@@ -248,7 +248,7 @@ footer a { color: #ba0c2f; }
   border-bottom: 3px solid transparent; padding: 14px 14px 11px; color: #6c6064; white-space: nowrap; }
 .sitetabs .tab-link:hover { color: #ba0c2f; }
 .sitetabs button[aria-selected="true"] { color: #ba0c2f; border-bottom-color: #ba0c2f; }
-.lg-head .lg-conf { color: #6c6064; font-size: .7em; }
+.lgt tr.day .gnote { font-weight: 400; color: #6c6064; }
 .lg-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 18px; }
 .lg-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
 .lg-h h2 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0; }
@@ -838,7 +838,11 @@ $("#grid").addEventListener("click", e => { const c = e.target.closest(".card");
 /* ---- league tabs (International / NCAA / WNBA): every game our players played this season ---- */
 /* Top: "performance of the week" hero + leader boards. Below: sortable box-score tables (Cohen-style columns).
    Player Watch is separate and untouched. */
-const TABS = { international: "International", ncaa: "NCAA", wnba: "WNBA" };
+const TABS = { international: "International", ncaap4: "NCAA P4", ncaa: "NCAA", wnba: "WNBA" };
+// Canadians site: NCAA is split into two tabs, NCAA P4 (Big Ten, SEC, Big 12, ACC, Big East) and NCAA (all other conferences)
+const POWER = ["Big Ten", "SEC", "Big 12", "ACC", "Big East"], SPLIT = DATA.site === "canadians";
+const TAB_NOTE = SPLIT ? { ncaap4: POWER.join(" · "), ncaa: "Other conferences" } : {};
+const LG_ORDER = SPLIT ? ["international", "ncaap4", "ncaa", "wnba"] : ["international", "ncaa", "wnba"];
 const leagueOf = s => s.startsWith("NCAA-") ? "ncaa" : s.startsWith("WNBA-") ? "wnba" : "international";
 const isCurrent = s => s === DATA.current.NCAA || s === DATA.current.WNBA || s.endsWith("|" + DATA.club_season);
 // Hollinger game score: one number for "how good was that game"
@@ -851,6 +855,7 @@ const ROWS = P.flatMap(p => p.games.filter(g => isCurrent(g.s)).map(g => {
   const se = p.seasons.find(x => x.key === g.s || (x.parts || []).includes(g.s)) || {};
   const lg = leagueOf(g.s), comp = lg === "international" ? g.s.split("|")[0] : TABS[lg];
   return ratios({ ...g, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg, comp, conf: se.conf || "",
+    tab: SPLIT && lg === "ncaa" && POWER.includes(se.conf) ? "ncaap4" : lg,
     photo: p.photo, logo: g.logo || se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey, oppn: g.oppab || g.opp,
     fg2m: g.fgm - g.tpm, fg2a: g.fga - g.tpa, dreb: g.reb - g.oreb, gs: gmsc(g) });
 }));
@@ -869,11 +874,6 @@ function badges(r) {
 }
 const SUBS = [["daily", "Last 7 days"], ["avg7", "7-day averages"], ["avg", "Season averages"], ["log", "Game logs"]];
 let lgTab = "international", lgSub = "daily", lgPlayer = "";
-// NCAA tab: Power conferences (Big Ten, SEC, Big 12, ACC, Big East) or all the others
-const POWER = ["Big Ten", "SEC", "Big 12", "ACC", "Big East"];
-const CONFS = [["all", "All D-I"], ["power", "Power conferences"], ["other", "Other conferences"]];
-let lgConf = "all";
-const confOk = r => r.league !== "ncaa" || lgConf === "all" || (lgConf === "power") === POWER.includes(r.conf);
 let lgSort = { k: "pts", dir: -1 }, gSort = { k: "d", dir: -1 }, ySort = { k: "pts", dir: -1 };  // averages / game tables / yesterday
 const pctS = (m, a) => a ? fmt(100 * m / a) : "–";
 const tsS = x => x.fga || x.fta ? fmt(50 * x.pts / (x.fga + 0.44 * x.fta)) : "–";
@@ -918,11 +918,12 @@ const avatar = (r, size = "", badge = false) => `<span class="lg-av ${size}">${r
 const nameTd = r => `<td class="l nm stick" data-p="${r.slug}"><span class="lg-nm">${avatar(r, "xs", true)}<span>${esc(r.name)}</span></span></td>`;
 const teamTd = r => `<td class="l tm"><span class="lg-tm"><span>${esc(r.team)}</span></span></td>`;
 const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
-function gameTable(list, sort = gSort, attr = "data-gk") {
+function gameTable(list, sort = gSort, attr = "data-gk", grouped = false) {
   const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
-  const rows = [...list].sort(cmp(sort)), byDate = sort.k === "d";
-  let day = "", trs = "";
+  const rows = [...list].sort((a, b) => (grouped ? LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab) : 0) || cmp(sort)(a, b)), byDate = sort.k === "d" && !grouped;
+  let day = "", grp = "", trs = "";
   rows.forEach(r => {
+    if (grouped && r.tab !== grp) { grp = r.tab; trs += `<tr class="day"><td class="stick" colspan="1">${TABS[grp]}${TAB_NOTE[grp] ? ` <span class="gnote">· ${TAB_NOTE[grp]}</span>` : ""}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
     if (byDate && r.d !== day) { day = r.d; trs += `<tr class="day"><td class="stick" colspan="1">${dfmtY(r.d)}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
     trs += `<tr>${nameTd(r)}<td class="l dt">${dfmt(r.d)}</td>${teamTd(r)}<td class="l op">${r.ha === "@" ? "@ " : ""}${esc(r.oppn)}</td><td class="l">${esc(r.comp)}</td>${resTd(r)}${statTds(r, 0)}</tr>`;
   });
@@ -991,14 +992,14 @@ const section = (title, note, html) => `<div class="lg-sec"><h3>${title}</h3>${n
 function renderYesterday() {
   const yd = new Date(new Date(DATA.built) - 864e5).toISOString().slice(0, 10), list = ROWS.filter(r => r.d === yd);
   const top = [...list].sort((a, b) => b.pts - a.pts)[0], n = new Set(list.map(r => r.slug)).size;
-  const by = lg => list.filter(r => r.league === lg).length;
+  const by = t => list.filter(r => r.tab === t).length;
   const strip = `<div class="lg-strip"><div><b>${list.length}</b><span>games</span></div><div><b>${n}</b><span>players</span></div>
     <div><b>${list.filter(r => r.wl === "W").length}-${list.filter(r => r.wl === "L").length}</b><span>team record</span></div>
-    <div><b>${by("international")} · ${by("ncaa")} · ${by("wnba")}</b><span>Intl · NCAA · WNBA</span></div></div>`;
+    <div><b>${LG_ORDER.map(by).join(" · ")}</b><span>${LG_ORDER.map(t => t === "international" ? "Intl" : TABS[t]).join(" · ")}</span></div></div>`;
   const best = [...list].sort((a, b) => b.gs - a.gs)[0];  // best Hollinger game score, as for the weekly card
   const body = list.length
     ? `<div class="lg-solo">${hero(best, "Daily top performer")}</div><p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>`
-      + section(`Box scores · ${dfmtY(yd)}`, "Same games as the daily email · Click a column to sort", gameTable(list, ySort, "data-yk"))
+      + section(`Box scores · ${dfmtY(yd)}`, "Same games as the daily email · Grouped by league · Click a column to sort", gameTable(list, ySort, "data-yk", true))
     : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. The International, NCAA and WNBA tabs have the last 7 days and full game logs.</span></div>`;
   $("#league").innerHTML = `<div class="lg-head"><h2>Yesterday<small>${dfmtY(yd)}</small></h2>${strip}</div>${body}
     <p class="note lg-foot">Click any player for her full player view. Daily top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent).</p>`;
@@ -1006,10 +1007,10 @@ function renderYesterday() {
 
 function renderLeague() {
   if (lgTab === "yesterday") return renderYesterday();
-  const el = $("#league"), rows = ROWS.filter(r => r.league === lgTab && confOk(r)).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
+  const el = $("#league"), rows = ROWS.filter(r => r.tab === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
   const last = DATA.built, from = new Date(new Date(last) - 6 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter(r => r.d >= from);
-  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div>${lgTab === "ncaa" ? `<div class="lg-sub" role="group" aria-label="Conference">${CONFS.map(([k, t]) => `<button class="chip" data-conf="${k}" aria-pressed="${k === lgConf}"${k === "power" ? ` title="${POWER.join(", ")}"` : ""}>${t}</button>`).join("")}</div>` : ""}</div>`;
+  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
   const nP = new Set(recent.map(r => r.slug)).size;
   const strip = `<div class="lg-strip"><div><b>${recent.length}</b><span>games · last 7 days</span></div><div><b>${nP}</b><span>players in action</span></div>
     <div><b>${recent.filter(r => r.wl === "W").length}-${recent.filter(r => r.wl === "L").length}</b><span>team record</span></div>
@@ -1037,12 +1038,11 @@ function renderLeague() {
       + section(lgSub === "avg7" ? "Averages · last 7 days" : "Season averages", `Per game. ${sortNote}`, avgTable(av, false))
       : `<p class="lg-empty">No ${TABS[lgTab]} games in the last 7 days.</p>`;
   }
-  el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}${lgTab === "ncaa" && lgConf !== "all" ? ` <span class="lg-conf">· ${CONFS.find(c => c[0] === lgConf)[1]}</span>` : ""}</h2>${strip}</div>${nav}${body}
+  el.innerHTML = `<div class="lg-head"><h2>${TABS[lgTab]}${TAB_NOTE[lgTab] ? `<small>${TAB_NOTE[lgTab]}</small>` : ""}</h2>${strip}</div>${nav}${body}
     <p class="note lg-foot">Click any player for her full player view. Top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent). True shooting leaders need 5+ shots a game.</p>`;
 }
 $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
-  const cf = e.target.closest("[data-conf]"); if (cf) { lgConf = cf.dataset.conf; lgPlayer = ""; return renderLeague(); }
   const sortBy = (cur, k) => ({ k, dir: cur.k === k ? -cur.dir : (["name", "team", "comp", "oppn"].includes(k) ? 1 : -1) });
   const gh = e.target.closest("th[data-gk]"); if (gh) { gSort = sortBy(gSort, gh.dataset.gk); return renderLeague(); }
   const yh = e.target.closest("th[data-yk]"); if (yh) { ySort = sortBy(ySort, yh.dataset.yk); return renderLeague(); }
