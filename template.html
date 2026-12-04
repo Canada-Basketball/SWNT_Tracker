@@ -839,8 +839,8 @@ $("#grid").addEventListener("click", e => { const c = e.target.closest(".card");
 /* Top: "performance of the week" hero + leader boards. Below: sortable box-score tables (Cohen-style columns).
    Player Watch is separate and untouched. */
 const TABS = { international: "International", ncaap4: "NCAA P4", ncaa: "NCAA", wnba: "WNBA" };
-// Canadians site: NCAA is split into two tabs, NCAA P4 (Big Ten, SEC, Big 12, ACC, Big East) and NCAA (all other conferences)
-const POWER = ["Big Ten", "SEC", "Big 12", "ACC", "Big East"], SPLIT = DATA.site === "canadians";
+// Canadians site: NCAA is split into two tabs, NCAA P4 (Big Ten, SEC, Big 12, ACC) and NCAA (all other conferences)
+const POWER = ["Big Ten", "SEC", "Big 12", "ACC"], SPLIT = DATA.site === "canadians";
 const TAB_NOTE = SPLIT ? { ncaap4: POWER.join(" · "), ncaa: "Other conferences" } : {};
 const LG_ORDER = SPLIT ? ["international", "ncaap4", "ncaa", "wnba"] : ["international", "ncaa", "wnba"];
 const leagueOf = s => s.startsWith("NCAA-") ? "ncaa" : s.startsWith("WNBA-") ? "wnba" : "international";
