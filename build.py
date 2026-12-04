@@ -342,7 +342,8 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
                   ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
                    '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
                   # Player Watch and the Detailed Player Profile are SWNT-only
-                  ('<button data-tab="watch">SWNT Player Watch</button>',
+                  ('<button data-tab="watch">SWNT Player Watch</button>'
+                   '<a class="tab-link" href="canadians/">All Canadians<span aria-hidden="true"> ↗</span></a>',
                    '<a class="tab-link" href="../">Senior Pool<span aria-hidden="true"> ↗</span></a>'),
                   ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
                   ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
