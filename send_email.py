@@ -2,7 +2,7 @@
 
 Sends through Gmail SMTP with an app password. Settings come from the environment (GitHub secrets):
 GMAIL_ADDRESS (sender), GMAIL_APP_PASSWORD, EMAIL_TO (comma-separated recipients of both emails),
-EMAIL_TO_SWNT / EMAIL_TO_CANADIANS (optional: extra recipients of only that email). Recipients are Bcc'd.
+EMAIL_TO_SWNT / EMAIL_TO_CANADIANS (optional: extra recipients of only that email).
 Usage: python send_email.py [--dry-run]   (--dry-run writes email.html instead of sending)
 """
 import datetime as dt
@@ -118,8 +118,7 @@ def main():
     extra = os.environ.get("EMAIL_TO_CANADIANS" if CANADIANS else "EMAIL_TO_SWNT", "")
     to = list(dict.fromkeys(x.strip() for x in (os.environ.get("EMAIL_TO", sender) + "," + extra).split(",") if x.strip()))
     msg = MIMEMultipart("alternative")
-    # everyone is Bcc'd, so recipients don't see each other's addresses
-    msg["Subject"], msg["From"], msg["To"] = title, sender, sender
+    msg["Subject"], msg["From"], msg["To"] = title, sender, ", ".join(to)
     msg.attach(MIMEText(page, "html"))
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(sender, pw)
