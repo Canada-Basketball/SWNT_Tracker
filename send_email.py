@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import smtplib
 import sys
 from email.mime.multipart import MIMEMultipart
@@ -116,7 +117,8 @@ def main():
     sender, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
     # EMAIL_TO gets both emails; EMAIL_TO_SWNT / EMAIL_TO_CANADIANS add people who get only that site's email
     extra = os.environ.get("EMAIL_TO_CANADIANS" if CANADIANS else "EMAIL_TO_SWNT", "")
-    to = list(dict.fromkeys(x.strip() for x in (os.environ.get("EMAIL_TO", sender) + "," + extra).split(",") if x.strip()))
+    # addresses may be separated by commas, semicolons, spaces or new lines
+    to = [x for x in dict.fromkeys(re.split(r"[,;\s]+", os.environ.get("EMAIL_TO", sender) + "," + extra)) if "@" in x]
     msg = MIMEMultipart("alternative")
     msg["Subject"], msg["From"], msg["To"] = title, sender, ", ".join(to)
     msg.attach(MIMEText(page, "html"))
