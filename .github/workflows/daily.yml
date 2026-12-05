@@ -1,6 +1,6 @@
 # Daily refresh on GitHub's servers (no laptop needed): InStat + Eurobasket pull, build, publish to GitHub Pages, email.
 # Needs repository secrets HUDL_EMAIL, HUDL_PASSWORD, EUROBASKET_EMAIL, EUROBASKET_PASSWORD, and for the email
-# GMAIL_ADDRESS, GMAIL_APP_PASSWORD (a Gmail app password) and EMAIL_TO (comma-separated recipients). InStat data is fetched fresh each run and is
+# GMAIL_ADDRESS, GMAIL_APP_PASSWORD (a Gmail app password) EMAIL_TO (comma-separated recipients of both emails), and optional EMAIL_TO_SWNT / EMAIL_TO_CANADIANS (extra recipients of only that email). InStat data is fetched fresh each run and is
 # never committed or cached; only docs/index.html is pushed. If InStat fails, yesterday's page stays up.
 name: Daily refresh
 
@@ -161,6 +161,8 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_TO_SWNT: ${{ secrets.EMAIL_TO_SWNT }}
+          EMAIL_TO_CANADIANS: ${{ secrets.EMAIL_TO_CANADIANS }}
         run: |
           if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             echo "::error::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 1
@@ -200,6 +202,8 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_TO_SWNT: ${{ secrets.EMAIL_TO_SWNT }}
+          EMAIL_TO_CANADIANS: ${{ secrets.EMAIL_TO_CANADIANS }}
         run: |
           if [ -z "$GMAIL_ADDRESS" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             echo "::error::No GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets, so no email was sent"; exit 1

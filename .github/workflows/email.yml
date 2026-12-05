@@ -28,5 +28,7 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_TO_SWNT: ${{ secrets.EMAIL_TO_SWNT }}
+          EMAIL_TO_CANADIANS: ${{ secrets.EMAIL_TO_CANADIANS }}
         run: |
           if [ "${{ inputs.site }}" = "canadians" ]; then python send_email.py --site canadians; else python send_email.py; fi
