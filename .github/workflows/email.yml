@@ -30,7 +30,5 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_TO_SWNT: ${{ secrets.EMAIL_TO_SWNT }}
           EMAIL_TO_CANADIANS: ${{ secrets.EMAIL_TO_CANADIANS }}
-          EMAIL_TO_SWNT_2: ${{ secrets.EMAIL_TO_SWNT_2 }}
-          EMAIL_TO_CANADIANS_2: ${{ secrets.EMAIL_TO_CANADIANS_2 }}
         run: |
           if [ "${{ inputs.site }}" = "canadians" ]; then python send_email.py --site canadians; else python send_email.py; fi
