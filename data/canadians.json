@@ -303,12 +303,6 @@
   "team": "Clemson Tigers"
  },
  {
-  "name": "Jordan Lee",
-  "espn_id": 5239104,
-  "level": "NCAA",
-  "team": "South Carolina Gamecocks"
- },
- {
   "name": "Megan Hollingsworth",
   "espn_id": 5312409,
   "level": "NCAA",
@@ -2048,15 +2042,6 @@
   "eurobasket_url": "https://basketball.eurobasket.com/player/Zayn-Urbaniak-Dornstauder/372987"
  },
  {
-  "name": "Marlee Ball",
-  "level": "Overseas",
-  "team": "Valur",
-  "note": "Valur (Iceland)",
-  "pos": "G",
-  "country": "Iceland",
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285"
- },
- {
   "name": "Oceane Kounkou",
   "level": "Overseas",
   "team": "Salerno",
@@ -2171,15 +2156,6 @@
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png"
  },
  {
-  "name": "Tiffany Reynolds",
-  "level": "Overseas",
-  "team": "Coimbroes",
-  "note": "Coimbroes (Portugal)",
-  "pos": "G",
-  "country": "Portugal",
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909"
- },
- {
   "name": "Sarah Te-Biasu",
   "level": "Overseas",
   "team": "Benfica",
@@ -2291,14 +2267,5 @@
   "country": "Turkey",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492",
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png"
- },
- {
-  "name": "Adut Bulgak",
-  "level": "Overseas",
-  "team": "Emlak",
-  "note": "Emlak (Turkey)",
-  "pos": "C/F",
-  "country": "Turkey",
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779"
  }
 ]

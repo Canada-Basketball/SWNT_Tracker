@@ -494,20 +494,6 @@
   ]
  },
  {
-  "name": "Marlee Ball",
-  "country": "Iceland",
-  "team": "Valur",
-  "pos": "G",
-  "height": "5'11\"",
-  "born": "1996",
-  "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Marlee-Ball/378285",
-  "photo_pages": [
-   "https://teamengland.org/team-england-athletes/marlee-ball",
-   "https://algomathunderbirds.ca/sports/womens-basketball/roster/marlee-ball/595"
-  ]
- },
- {
   "name": "Oceane Kounkou",
   "country": "Italy",
   "team": "Salerno",
@@ -675,19 +661,6 @@
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png"
  },
  {
-  "name": "Tiffany Reynolds",
-  "country": "Portugal",
-  "team": "Coimbroes",
-  "pos": "G",
-  "height": "5'9\"",
-  "born": "1998",
-  "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Tiffany-Reynolds/457909",
-  "photo_pages": [
-   "https://www.vmcdn.ca/f/files/tbnewswatch/images/local/thunderwolves-basketball/2022-23/women/lakehead-toronto-jan-13/tiffany-reynolds.jpg;w=960;h=640;bgcolor=000000"
-  ]
- },
- {
   "name": "Sarah Te-Biasu",
   "country": "Portugal",
   "team": "Benfica",
@@ -853,20 +826,6 @@
   "marked": false,
   "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492",
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png"
- },
- {
-  "name": "Adut Bulgak",
-  "country": "Turkey",
-  "team": "Emlak",
-  "pos": "C/F",
-  "height": "6'4\"",
-  "born": "1992",
-  "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Adut-Bulgak/277779",
-  "photo_pages": [
-   "https://auprosports.com/basketball/athletes/adut-bulgak/",
-   "https://basquetgirona.com/en/noticia/adut-bulgak-new-player-for-spar-girona/"
-  ]
  },
  {
   "name": "Shay Colley",
