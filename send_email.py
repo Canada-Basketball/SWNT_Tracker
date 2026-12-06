@@ -116,7 +116,9 @@ def main():
         return
     sender, pw = os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"]
     # EMAIL_TO gets both emails; EMAIL_TO_SWNT / EMAIL_TO_CANADIANS add people who get only that site's email
-    extra = os.environ.get("EMAIL_TO_CANADIANS" if CANADIANS else "EMAIL_TO_SWNT", "")
+    # (..._2 is a spare slot, so a new address can be added without retyping the whole list)
+    key = "EMAIL_TO_CANADIANS" if CANADIANS else "EMAIL_TO_SWNT"
+    extra = os.environ.get(key, "") + "," + os.environ.get(key + "_2", "")
     # addresses may be separated by commas, semicolons, spaces or new lines
     to = [x for x in dict.fromkeys(re.split(r"[,;\s]+", os.environ.get("EMAIL_TO", sender) + "," + extra)) if "@" in x]
     msg = MIMEMultipart("alternative")
