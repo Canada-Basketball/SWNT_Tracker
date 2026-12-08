@@ -248,6 +248,7 @@ footer a { color: #ba0c2f; }
   border-bottom: 3px solid transparent; padding: 14px 14px 11px; color: #6c6064; white-space: nowrap; }
 .sitetabs .tab-link:hover { color: #ba0c2f; }
 .sitetabs button[aria-selected="true"] { color: #ba0c2f; border-bottom-color: #ba0c2f; }
+#allq { flex: 1 1 260px; max-width: 360px; padding: 9px 12px; border: 1px solid var(--glass-line, #ddd); border-radius: 999px; font: inherit; }
 .dnpc { text-align: left !important; color: #6c6064; font-style: italic; letter-spacing: .02em; }
 tr.dnp td { color: #8a7f82; }
 .lgt tr.day .gnote { font-weight: 400; color: #6c6064; }
@@ -1022,8 +1023,55 @@ function renderYesterday() {
     <p class="note lg-foot">Click any player for her full player view. Daily top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent).</p>`;
 }
 
+// All players (Canadians site): every player on the list, games or not, grouped like the tabs, searchable and sortable
+let allSort = { k: "name", dir: 1 }, allGrp = "", allQ = "";
+const LEVEL_TAB = { NCAA: "ncaa", WNBA: "wnba", Overseas: "international", SWNT: "international" };
+function allRows() {
+  return P.map(p => {
+    const s = p.covered ? p.seasons[0] : null, cur = s && isCurrent(s.key);
+    const lg = s ? leagueOf(s.key) : LEVEL_TAB[p.level] || "international", conf = (s && s.conf) || p.conf || "";
+    const tab = SPLIT && lg === "ncaa" && POWER.includes(conf) ? "ncaap4" : lg;
+    const team = s ? (s.short || s.team) : (p.manual_team || "").replace(/ \(.*$/, "");
+    const comp = lg === "ncaa" ? (conf || "NCAA") : lg === "wnba" ? "WNBA" : (s ? s.league : (p.note || "").replace(/^.*\((.*)\)$/, "$1"));
+    const st = cur ? s : {};
+    return { name: p.name, slug: p.slug, photo: p.photo, logo: s && s.logo, tab, team, comp, pos: p.pos || "",
+      gp: st.gp ?? 0, mpg: st.mpg ?? null, ppg: st.ppg ?? null, rpg: st.rpg ?? null, apg: st.apg ?? null,
+      fg: st.fg ?? null, tp: st.tp ?? null, d: cur ? p.last_game || "" : "", home: p.hometown || "" };
+  });
+}
+function renderAll() {
+  const all = allRows(), q = allQ.toLowerCase();
+  const list = all.filter(r => (!allGrp || (allGrp === "none" ? !r.gp : r.tab === allGrp))
+    && (!q || [r.name, r.team, r.comp, r.home].some(v => v.toLowerCase().includes(q))));
+  const by = t => all.filter(r => r.tab === t).length;
+  const strip = `<div class="lg-strip"><div><b>${all.length}</b><span>players</span></div><div><b>${all.filter(r => r.gp).length}</b><span>with games this season</span></div>
+    <div><b>${LG_ORDER.map(by).join(" · ")}</b><span>${LG_ORDER.map(t => t === "international" ? "Intl" : TABS[t]).join(" · ")}</span></div></div>`;
+  const chips = [["", "All"], ...LG_ORDER.map(t => [t, TABS[t]]), ["none", "No games yet"]];
+  const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="Group">${chips.map(([k, t]) => `<button class="chip" data-agrp="${k}" aria-pressed="${k === allGrp}">${t}<span class="ct num">${k === "none" ? all.filter(r => !r.gp).length : k ? by(k) : all.length}</span></button>`).join("")}</div>
+    <input id="allq" type="search" placeholder="Search player, team, league or hometown" value="${esc(allQ)}" aria-label="Search players"></div>`;
+  const cols = [["Player", "name", "l stick"], ["Team", "team", "l"], ["League / conf.", "comp", "l"], ["Pos", "pos", "l"], ["Hometown", "home", "l"],
+    ["GP", "gp"], ["MIN", "mpg"], ["PTS", "ppg"], ["REB", "rpg"], ["AST", "apg"], ["FG%", "fg"], ["3P%", "tp"], ["Last game", "d"]];
+  const th = cols.map(([t, k, c = ""]) => `<th class="${c}" data-ak="${k}"${allSort.k === k ? ` aria-sort="${allSort.dir < 0 ? "descending" : "ascending"}"` : ""}>${t}<i></i></th>`).join("");
+  const val = (r, k) => r[k] == null ? -1 : r[k];
+  const rows = [...list].sort((a, b) => LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab)
+    || (typeof a[allSort.k] === "string" ? a[allSort.k].localeCompare(b[allSort.k]) || (!!b.d - !!a.d) : val(a, allSort.k) - val(b, allSort.k)) * allSort.dir
+    || a.name.localeCompare(b.name));
+  let grp = "", trs = "";
+  rows.forEach(r => {
+    if (r.tab !== grp) { grp = r.tab; trs += `<tr class="day"><td class="stick">${TABS[grp]}${TAB_NOTE[grp] ? ` <span class="gnote">· ${TAB_NOTE[grp]}</span>` : ""}</td><td colspan="${cols.length - 1}"></td></tr>`; }
+    const n = (v, d = 1) => v == null ? "–" : fmt(v, d);
+    trs += `<tr${r.gp ? "" : ' class="dnp"'}>${nameTd(r)}${teamTd(r)}<td class="l">${esc(r.comp)}</td><td class="l">${esc(r.pos)}</td><td class="l">${esc(r.home)}</td>
+      <td>${r.gp || "–"}</td><td>${n(r.mpg)}</td><td>${n(r.ppg)}</td><td>${n(r.rpg)}</td><td>${n(r.apg)}</td><td>${n(r.fg)}</td><td>${n(r.tp)}</td>
+      <td>${r.d ? dfmt(r.d) : r.gp ? "–" : "No games yet"}</td></tr>`;
+  });
+  $("#league").innerHTML = `<div class="lg-head"><h2>All players<small>Every player on the list, games or not</small></h2>${strip}</div>${nav}
+    ${section(`${list.length} player${list.length === 1 ? "" : "s"}`, "Season averages, this season · Click a column to sort", `<div class="lg-scroll"><table class="lgt lg-all"><thead><tr class="grp"><th class="l stick"></th><th class="l" colspan="4"></th><th colspan="7" class="gs">Per game · this season</th><th class="gs"></th></tr><tr>${th}</tr></thead><tbody>${trs}</tbody></table></div>`)}
+    <p class="note lg-foot">Click any player for her full player view. Overseas stats come from InStat or Eurobasket; players with no games this season are listed in grey.</p>`;
+}
+
 function renderLeague() {
   if (lgTab === "yesterday") return renderYesterday();
+  if (lgTab === "all") return renderAll();
   const el = $("#league"), rows = ROWS.filter(r => r.tab === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
   const last = DATA.built, from = new Date(new Date(last) - 6 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter(r => r.d >= from);
@@ -1061,6 +1109,8 @@ function renderLeague() {
 }
 $("#league").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
+  const ag = e.target.closest("[data-agrp]"); if (ag) { allGrp = ag.dataset.agrp; return renderAll(); }
+  const ah = e.target.closest("th[data-ak]"); if (ah) { const k = ah.dataset.ak; allSort = { k, dir: allSort.k === k ? -allSort.dir : (["name", "team", "comp", "pos", "home"].includes(k) ? 1 : -1) }; return renderAll(); }
   const sortBy = (cur, k) => ({ k, dir: cur.k === k ? -cur.dir : (["name", "team", "comp", "oppn"].includes(k) ? 1 : -1) });
   const gh = e.target.closest("th[data-gk]"); if (gh) { gSort = sortBy(gSort, gh.dataset.gk); return renderLeague(); }
   const yh = e.target.closest("th[data-yk]"); if (yh) { ySort = sortBy(ySort, yh.dataset.yk); return renderLeague(); }
@@ -1069,6 +1119,8 @@ $("#league").addEventListener("click", e => {
 });
 $("#league").addEventListener("keydown", e => { const n = e.target.closest("[data-p]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "#" + n.dataset.p; } });
 $("#league").addEventListener("change", e => { if (e.target.id === "lgp") { lgPlayer = e.target.value; renderLeague(); } });
+$("#league").addEventListener("input", e => { if (e.target.id !== "allq") return;
+  allQ = e.target.value; const pos = e.target.selectionStart; renderAll(); const i = $("#allq"); i.focus(); i.setSelectionRange(pos, pos); });
 $("#sitetabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) location.hash = "#" + b.dataset.tab; });
 function showTab(t) {
   $$("#sitetabs [data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
@@ -1080,7 +1132,7 @@ function fromHash() {
   const watch = DATA.site !== "canadians";  // the Canadians tracker has no Player Watch tab: pop-ups open over the tables
   if (p) { if (watch) showTab("watch"); else if (!lgTab || $("#league").hidden) showTab("international"); openPlayer(p); return; }
   closePlayer();
-  showTab(TABS[h] || (h === "watch" && watch) || h === "yesterday" ? h : "international");  // the daily email links to #yesterday
+  showTab(TABS[h] || (h === "watch" && watch) || h === "yesterday" || (h === "all" && !watch) ? h : "international");  // the daily email links to #yesterday
 }
 addEventListener("hashchange", fromHash);
 fromHash();

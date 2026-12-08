@@ -171,7 +171,8 @@ CONFS = None
 
 
 def build_player(p, box, shots, data_date, logos):
-    base = {"name": p["name"], "note": p.get("note", ""), "manual_team": p.get("team", "")}
+    base = {"name": p["name"], "note": p.get("note", ""), "manual_team": p.get("team", ""),
+            **{k: p[k] for k in ("level", "hometown") if p.get(k)}}  # Canadians site: for the All players list
     if not p.get("espn_id"):
         return {**base, "covered": False}
     g = box[box.athlete_id == p["espn_id"]].sort_values("game_date_time")
@@ -355,6 +356,7 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
                   ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
                   ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
                   ('<button data-tab="ncaa">NCAA</button>', '<button data-tab="ncaap4">NCAA P4</button><button data-tab="ncaa">NCAA</button>'),
+                  ('<button data-tab="wnba">WNBA</button>', '<button data-tab="wnba">WNBA</button><button data-tab="all">All players</button>'),
                   ('"Canada · Senior Women"', '"Canada"'),
                   ("<span>Canada Basketball · SWNT</span>", "<span>Canada Basketball · Canadians Tracker</span>")],
 }
@@ -380,6 +382,12 @@ def main():
         pl = build_player(p, box, shots, data_date, logos)
         if pl["covered"]:
             pl["sources"] = ["ESPN via SportsDataverse"]
+        elif p.get("level") == "NCAA" and p.get("team"):  # no games yet: conference from her roster team
+            global CONFS
+            if CONFS is None:
+                CONFS = conferences()
+            tid = box.loc[box.team_display_name == p["team"], "team_id"]
+            pl["conf"] = CONFS.get(str(int(tid.iloc[0])), "") if len(tid) else ""
         players.append(pl)
     print("overseas club games...")
     og, osh, osrc = overseas.collect([p["name"] for p in roster],

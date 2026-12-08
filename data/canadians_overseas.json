@@ -1,18 +1,5 @@
 [
  {
-  "name": "Jose-Ann Johnson",
-  "country": "Albania",
-  "team": "Partizani",
-  "pos": "C",
-  "height": "6'4\"",
-  "born": "1993",
-  "marked": true,
-  "eurobasket_url": "https://basketball.eurobasket.com/player/Jose-Ann-Johnson/238064",
-  "photo_pages": [
-   "https://goduquesne.com/sports/womens-basketball/roster/jose-ann-johnson/2124"
-  ]
- },
- {
   "name": "Kennedy Dickie",
   "country": "Australia",
   "team": "Eltham W.",
@@ -127,19 +114,6 @@
   "marked": false,
   "eurobasket_url": "https://basketball.latinbasket.com/player/Shaunae-Brown/526991",
   "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595357.png"
- },
- {
-  "name": "Arianna Macias",
-  "country": "Ecuador",
-  "team": "Iccan",
-  "pos": "G",
-  "height": "5'9\"",
-  "born": "1997",
-  "marked": false,
-  "eurobasket_url": "https://basketball.latinbasket.com/player/Arianna-Macias/489792",
-  "photo_pages": [
-   "https://www.smuhuskies.ca/sports/wbkb/2021-22/bios/macias_arianna_9h4e"
-  ]
  },
  {
   "name": "Maezell Del Mundo",

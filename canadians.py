@@ -9,6 +9,7 @@
                 sources (InStat, FIBA photos, league feeds). Catches players whose ESPN hometown is not
                 in Canada (e.g. Avery Howell).
   By hand       data/canadians_extra.json: anyone else, same fields as players.json (optional).
+  Never         data/canadians_exclude.json: names left off the list whatever the source (optional).
 
 Writes data/canadians.json (players.json format, plus "level": NCAA / WNBA / Overseas).
 Usage: python canadians.py
@@ -55,6 +56,9 @@ def main():
     today = dt.date.today()
     ncaa_season = today.year + 1 if today.month >= 7 else today.year  # ESPN labels a college season by its end year
     pool, seen_espn, seen_eb, seen_name = [], set(), set(), set()
+    # data/canadians_exclude.json: names never listed (e.g. players who represent another country)
+    ex_file = ROOT / "data" / "canadians_exclude.json"
+    seen_name |= {key(n) for n in (json.loads(ex_file.read_text()) if ex_file.exists() else [])}
 
     def add(p):
         eid, eb, k = p.get("espn_id"), (p.get("eurobasket_url") or "").rstrip("/").split("/")[-1], key(p["name"])
