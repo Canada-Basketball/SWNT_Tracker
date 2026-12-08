@@ -935,7 +935,7 @@ const teamTd = r => `<td class="l tm"><span class="lg-tm"><span>${esc(r.team)}</
 const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
 function gameTable(list, sort = gSort, attr = "data-gk", grouped = false) {
   const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
-  const rows = [...list].sort((a, b) => (grouped ? LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab) : 0) || (!!a.dnp - !!b.dnp) || cmp(sort)(a, b)), byDate = sort.k === "d" && !grouped;
+  const rows = [...list].sort((a, b) => (grouped ? LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab) : 0) || (sort.k === "d" ? 0 : !!a.dnp - !!b.dnp) || cmp(sort)(a, b) || (!!a.dnp - !!b.dnp)), byDate = sort.k === "d" && !grouped;
   let day = "", grp = "", trs = "";
   rows.forEach(r => {
     if (grouped && r.tab !== grp) { grp = r.tab; trs += `<tr class="day"><td class="stick" colspan="1">${TABS[grp]}${TAB_NOTE[grp] ? ` <span class="gnote">· ${TAB_NOTE[grp]}</span>` : ""}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
@@ -1027,6 +1027,7 @@ function renderLeague() {
   const el = $("#league"), rows = ROWS.filter(r => r.tab === lgTab).sort((a, b) => b.d.localeCompare(a.d) || b.gs - a.gs);
   const last = DATA.built, from = new Date(new Date(last) - 6 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter(r => r.d >= from);
+  const dnps = DNP_ROWS.filter(r => r.tab === lgTab), dnpRecent = dnps.filter(r => r.d >= from);  // games sat out: listed, not counted
   const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="View">${SUBS.map(([k, t]) => `<button class="chip" data-sub="${k}" aria-pressed="${k === lgSub}">${t}</button>`).join("")}</div></div>`;
   const nP = new Set(recent.map(r => r.slug)).size;
   const strip = `<div class="lg-strip"><div><b>${recent.length}</b><span>games · last 7 days</span></div><div><b>${nP}</b><span>players in action</span></div>
@@ -1042,12 +1043,12 @@ function renderLeague() {
     } else {
       const best = [...recent].sort((a, b) => b.gs - a.gs)[0];
       body = `<div class="lg-top">${hero(best)}${boards(recent, "· 7 days", 1, "wk")}</div>`
-        + section("Box scores · last 7 days", sortNote, gameTable(recent));
+        + section("Box scores · last 7 days", `${dnpRecent.length ? `${dnpRecent.length} DNP · ` : ""}${sortNote}`, gameTable(recent.concat(dnpRecent)));
     }
   } else if (lgSub === "log") {
-    const list = rows.filter(r => !lgPlayer || r.slug === lgPlayer);
+    const list = rows.filter(r => !lgPlayer || r.slug === lgPlayer), dl = dnps.filter(r => !lgPlayer || r.slug === lgPlayer);
     const pick = `<select id="lgp" aria-label="Player"><option value="">All players</option>${[...new Map(rows.map(r => [r.slug, r.name]))].sort((a, b) => a[1].localeCompare(b[1])).map(([s, n]) => `<option value="${s}"${s === lgPlayer ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
-    body = section(`Game logs · ${list.length} game${list.length === 1 ? "" : "s"}`, `${pick} ${sortNote}`, gameTable(list));
+    body = section(`Game logs · ${list.length} game${list.length === 1 ? "" : "s"}${dl.length ? ` · ${dl.length} DNP` : ""}`, `${pick} ${sortNote}`, gameTable(list.concat(dl)));
   } else {
     const src = lgSub === "avg7" ? recent : rows, av = averages(src);
     const label = lgSub === "avg7" ? "· 7 days" : "· season";
