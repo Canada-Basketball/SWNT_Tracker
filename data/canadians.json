@@ -20,7 +20,8 @@
   "pos": "G",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Shaina_Pellington/366290",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "5' 8\""
  },
  {
   "name": "Sami Hill",
@@ -47,44 +48,58 @@
   "name": "Jasmine Bascoe",
   "espn_id": 5240245,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "5' 7\"",
+  "hometown": "Milton, ON"
  },
  {
   "name": "Mila Holloway",
   "espn_id": 5240184,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "5' 10\"",
+  "hometown": "Charlotte, NC"
  },
  {
   "name": "Syla Swords",
   "espn_id": 5240185,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 0\"",
+  "hometown": "Sudbury, ON"
  },
  {
   "name": "Bridget Carleton",
   "espn_id": 3906972,
   "instat_id": 26760,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 2\"",
+  "hometown": "Chatham, ON"
  },
  {
   "name": "Agot Makeer",
   "espn_id": 5311577,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 1\"",
+  "hometown": "Thunder Bay, ON"
  },
  {
   "name": "Avery Howell",
   "espn_id": 5239666,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 0\"",
+  "hometown": "Boise, ID"
  },
  {
   "name": "Delaney Gibb",
   "espn_id": 5239446,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "5' 11\"",
+  "hometown": "Raymond, AB"
  },
  {
   "name": "Cassandre Prosper",
@@ -100,7 +115,9 @@
   ],
   "eurobasket_url": "https://basketball.eurobasket.com/player/wd/618607",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 3\"",
+  "hometown": "Montreal, PQ"
  },
  {
   "name": "Merissah Russell",
@@ -123,7 +140,8 @@
   "jersey": "13",
   "eurobasket_url": "https://www.eurobasket.com/player/Merissah-Russell/441054",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 0\""
  },
  {
   "name": "Shay Colley",
@@ -147,7 +165,8 @@
   "pos": "G",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Shaylisha-Colley/260034",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "5' 9\""
  },
  {
   "name": "Yvonne Ejim",
@@ -169,7 +188,8 @@
   "pos": "F",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Yvonne-Ejim/441053",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 1\""
  },
  {
   "name": "Kayla Alexander",
@@ -181,27 +201,34 @@
   },
   "eurobasket_url": "https://basketball.eurobasket.com/player/Kayla-Alexander/131400",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 4\""
  },
  {
   "name": "Aaliyah Edwards",
   "espn_id": 4433408,
   "instat_id": 553544,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 3\"",
+  "hometown": "Kingston, ON"
  },
  {
   "name": "Serah Williams",
   "espn_id": 5108550,
   "instat_id": 843270,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 4\"",
+  "hometown": "Brooklyn, NY"
  },
  {
   "name": "Toby Fournier",
   "espn_id": 5238277,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 2\"",
+  "hometown": "Toronto, ON"
  },
  {
   "name": "Faith Dut",
@@ -227,7 +254,8 @@
   "pos": "C",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Faith-Dut/477478",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 4\""
  },
  {
   "name": "Niyah Becker",
@@ -243,7 +271,8 @@
   "pos": "F",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Niyah-Becker/400080",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 2\""
  },
  {
   "name": "Tara Wallack",
@@ -259,32 +288,41 @@
   "pos": "F",
   "eurobasket_url": "https://www.eurobasket.com/player/Tara-Wallack/520144",
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 2\""
  },
  {
   "name": "Cearah Parchment",
   "espn_id": 5311539,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 3\"",
+  "hometown": "Whitby, ON"
  },
  {
   "name": "Savvy Swords",
   "espn_id": 5454844,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 2\"",
+  "hometown": "Sudbury, ON"
  },
  {
   "name": "Skylar Forbes",
   "espn_id": 5175019,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 3\"",
+  "hometown": "Markham, ON"
  },
  {
   "name": "Laeticia Amihere",
   "espn_id": 4432834,
   "instat_id": 562260,
   "level": "SWNT",
-  "swnt": true
+  "swnt": true,
+  "height": "6' 3\"",
+  "hometown": "Mississauga, AB"
  },
  {
   "name": "Emily Potter",
@@ -300,7 +338,9 @@
   "name": "Taliyah Henderson",
   "espn_id": 5312400,
   "level": "NCAA",
-  "team": "Clemson Tigers"
+  "team": "Clemson Tigers",
+  "height": "6' 1\"",
+  "hometown": "Vail, AZ"
  },
  {
   "name": "Megan Hollingsworth",
@@ -309,7 +349,8 @@
   "team": "Boston College Eagles",
   "pos": "G",
   "jersey": "15",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Eunicia Salgado",
@@ -318,7 +359,8 @@
   "team": "Boston College Eagles",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Boucherville, PQ"
+  "hometown": "Boucherville, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Taylor Williams",
@@ -327,7 +369,8 @@
   "team": "Boston University Terriers",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Ajax, ON"
+  "hometown": "Ajax, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Summer Bostock",
@@ -336,7 +379,8 @@
   "team": "Northeastern Huskies",
   "pos": "G",
   "jersey": "24",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Kylie Sooley",
@@ -345,7 +389,8 @@
   "team": "Massachusetts Minutewomen",
   "pos": "F",
   "jersey": "12",
-  "hometown": "Mount Pearl, NF"
+  "hometown": "Mount Pearl, NF",
+  "height": "6' 3\""
  },
  {
   "name": "Nevaeh Ferrara Horne",
@@ -354,7 +399,8 @@
   "team": "Mount St. Mary's Mountaineers",
   "pos": "F",
   "jersey": "11",
-  "hometown": "Regina, SK"
+  "hometown": "Regina, SK",
+  "height": "6' 2\""
  },
  {
   "name": "Severyn Ferrara Horne",
@@ -363,7 +409,8 @@
   "team": "Mount St. Mary's Mountaineers",
   "pos": "G",
   "jersey": "6",
-  "hometown": "Regina, SK"
+  "hometown": "Regina, SK",
+  "height": "5' 10\""
  },
  {
   "name": "Kiyla Fowler",
@@ -372,7 +419,8 @@
   "team": "Mount St. Mary's Mountaineers",
   "pos": "G",
   "jersey": "8",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 6\""
  },
  {
   "name": "Nyodie Guerard",
@@ -381,7 +429,8 @@
   "team": "Mount St. Mary's Mountaineers",
   "pos": "G",
   "jersey": "0",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "5' 8\""
  },
  {
   "name": "Isaline Alexander",
@@ -390,7 +439,8 @@
   "team": "Michigan State Spartans",
   "pos": "F",
   "jersey": "12",
-  "hometown": "Keswick, ON"
+  "hometown": "Keswick, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Sumer Lee",
@@ -399,7 +449,8 @@
   "team": "Cal Poly Mustangs",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Jahda Denis",
@@ -408,7 +459,8 @@
   "team": "Saint Louis Billikens",
   "pos": "G",
   "jersey": "0",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 7\""
  },
  {
   "name": "Micaela Carter",
@@ -417,7 +469,8 @@
   "team": "Kansas City Roos",
   "pos": "G",
   "jersey": "25",
-  "hometown": "Brampton, ON"
+  "hometown": "Brampton, ON",
+  "height": "5' 6\""
  },
  {
   "name": "Maya Anderson",
@@ -426,7 +479,8 @@
   "team": "Ole Miss Rebels",
   "pos": "G",
   "jersey": "5",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Emily Howard",
@@ -435,7 +489,8 @@
   "team": "Ole Miss Rebels",
   "pos": "C",
   "jersey": "20",
-  "hometown": "Vancouver, BC"
+  "hometown": "Vancouver, BC",
+  "height": "6' 5\""
  },
  {
   "name": "Rachael Okokoh",
@@ -444,7 +499,8 @@
   "team": "Ole Miss Rebels",
   "pos": "F",
   "jersey": "25",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 4\""
  },
  {
   "name": "Emma Dongelmans",
@@ -453,7 +509,8 @@
   "team": "Montana State Bobcats",
   "pos": "F",
   "jersey": "11",
-  "hometown": "Orillia, ON"
+  "hometown": "Orillia, ON",
+  "height": "6' 5\""
  },
  {
   "name": "Emma Koabel",
@@ -462,7 +519,8 @@
   "team": "Duke Blue Devils",
   "pos": "G",
   "jersey": "15",
-  "hometown": "Port Colborne, ON"
+  "hometown": "Port Colborne, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Achol Akot",
@@ -471,7 +529,8 @@
   "team": "North Carolina Tar Heels",
   "pos": "F",
   "jersey": "8",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Sydney Piekny",
@@ -480,7 +539,8 @@
   "team": "North Dakota Fighting Hawks",
   "pos": "G",
   "jersey": "15",
-  "hometown": "Fenwick, ON"
+  "hometown": "Fenwick, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Natalie Picton",
@@ -489,7 +549,8 @@
   "team": "Sacramento State Hornets",
   "pos": "G",
   "jersey": "2",
-  "hometown": "Welland, ON"
+  "hometown": "Welland, ON",
+  "height": "5' 5\""
  },
  {
   "name": "Eirny Erinugha",
@@ -498,7 +559,8 @@
   "team": "Columbia Lions",
   "pos": "F",
   "jersey": "3",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 0\""
  },
  {
   "name": "Haven Joseph",
@@ -507,7 +569,8 @@
   "team": "Oral Roberts Golden Eagles",
   "pos": "F",
   "jersey": "7",
-  "hometown": "Edmonton, AB"
+  "hometown": "Edmonton, AB",
+  "height": "6' 1\""
  },
  {
   "name": "Teniesha Clarke",
@@ -516,7 +579,8 @@
   "team": "Akron Zips",
   "pos": "G",
   "jersey": "22",
-  "hometown": "Burlington, ON"
+  "hometown": "Burlington, ON",
+  "height": "5' 9\""
  },
  {
   "name": "Alisha Murray",
@@ -525,7 +589,8 @@
   "team": "Alabama A&M Bulldogs",
   "pos": "G",
   "jersey": "15",
-  "hometown": "Windsor, ON"
+  "hometown": "Windsor, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Arene Iyekekpolor",
@@ -534,7 +599,8 @@
   "team": "Alcorn State Lady Braves",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Edmonton, AB"
+  "hometown": "Edmonton, AB",
+  "height": "6' 0\""
  },
  {
   "name": "Maya Chocano",
@@ -543,7 +609,8 @@
   "team": "Arkansas State Red Wolves",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Lauren Rust",
@@ -552,7 +619,8 @@
   "team": "Belmont Bruins",
   "pos": "F",
   "jersey": "3",
-  "hometown": "Victoria, BC"
+  "hometown": "Victoria, BC",
+  "height": "6' 0\""
  },
  {
   "name": "Carletta Bennett",
@@ -561,7 +629,8 @@
   "team": "Binghamton Bearcats",
   "pos": "G",
   "jersey": "11",
-  "hometown": "Brampton, ON"
+  "hometown": "Brampton, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Sophie Elzina René",
@@ -570,7 +639,8 @@
   "team": "Binghamton Bearcats",
   "pos": "F",
   "jersey": "7",
-  "hometown": "Brossard, PQ"
+  "hometown": "Brossard, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Cam Gaudreau",
@@ -579,7 +649,8 @@
   "team": "Binghamton Bearcats",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Gatineau, PQ"
+  "hometown": "Gatineau, PQ",
+  "height": "5' 7\""
  },
  {
   "name": "Kaitlyn McMillan",
@@ -588,7 +659,8 @@
   "team": "Binghamton Bearcats",
   "pos": "F",
   "jersey": "21",
-  "hometown": "Waterloo, ON"
+  "hometown": "Waterloo, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Taya Ellis",
@@ -597,7 +669,8 @@
   "team": "Butler Bulldogs",
   "pos": "F",
   "jersey": "6",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Yasmine Djibril",
@@ -606,7 +679,8 @@
   "team": "Canisius Golden Griffins",
   "pos": "F",
   "jersey": "23",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Emmanuelle Kaldjob",
@@ -615,7 +689,8 @@
   "team": "Chicago State Cougars",
   "pos": "C",
   "jersey": "13",
-  "hometown": "Gatineau, PQ"
+  "hometown": "Gatineau, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Mya Bourget",
@@ -624,7 +699,8 @@
   "team": "Christian Brothers Buccaneers",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Edmonton, AB"
+  "hometown": "Edmonton, AB",
+  "height": "5' 8\""
  },
  {
   "name": "Yar Tong",
@@ -633,7 +709,8 @@
   "team": "Cincinnati Bearcats",
   "pos": "F",
   "jersey": "1",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 3\""
  },
  {
   "name": "Isabella Karabetsos",
@@ -642,7 +719,8 @@
   "team": "Daemen Wildcats",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Brampton, ON"
+  "hometown": "Brampton, ON",
+  "height": "5' 1\""
  },
  {
   "name": "Mia Mazzuca",
@@ -651,7 +729,8 @@
   "team": "Daemen Wildcats",
   "pos": "G",
   "jersey": "5",
-  "hometown": "Hamilton, ON"
+  "hometown": "Hamilton, ON",
+  "height": "5' 10\""
  },
  {
   "name": "Georgia Ferguson",
@@ -660,7 +739,8 @@
   "team": "Davidson Wildcats",
   "pos": "F",
   "jersey": "2",
-  "hometown": "Waterloo, ON"
+  "hometown": "Waterloo, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Fatima Ibrahim",
@@ -669,7 +749,8 @@
   "team": "Dayton Flyers",
   "pos": "C",
   "jersey": "10",
-  "hometown": "Winnipeg, MB"
+  "hometown": "Winnipeg, MB",
+  "height": "6' 3\""
  },
  {
   "name": "Olivia Leung",
@@ -678,7 +759,8 @@
   "team": "Dayton Flyers",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "5' 10\""
  },
  {
   "name": "Ajok Madol",
@@ -687,7 +769,8 @@
   "team": "Dayton Flyers",
   "pos": "G",
   "jersey": "14",
-  "hometown": "Regina, SK"
+  "hometown": "Regina, SK",
+  "height": "6' 3\""
  },
  {
   "name": "Brooke McLeod",
@@ -696,7 +779,8 @@
   "team": "Dayton Flyers",
   "pos": "F",
   "jersey": "22",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 2\""
  },
  {
   "name": "M.G. Talle",
@@ -705,7 +789,8 @@
   "team": "Dayton Flyers",
   "pos": "F",
   "jersey": "15",
-  "hometown": "Terrebonne, PQ"
+  "hometown": "Terrebonne, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Naïma Diawara",
@@ -714,7 +799,8 @@
   "team": "Detroit Mercy Titans",
   "pos": "F",
   "jersey": "11",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Cameron McMaster",
@@ -723,7 +809,8 @@
   "team": "Detroit Mercy Titans",
   "pos": "F",
   "jersey": "22",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 2\""
  },
  {
   "name": "Amaya Robinson",
@@ -732,7 +819,8 @@
   "team": "Duquesne Dukes",
   "pos": "G",
   "jersey": "5",
-  "hometown": "Ajax, ON"
+  "hometown": "Ajax, ON",
+  "height": "5' 6\""
  },
  {
   "name": "Candice Lienafa",
@@ -741,7 +829,8 @@
   "team": "Pennsylvania Quakers",
   "pos": "F",
   "jersey": "17",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 11\""
  },
  {
   "name": "Believe Tshibangu",
@@ -750,7 +839,8 @@
   "team": "Eastern Michigan Eagles",
   "pos": "F",
   "jersey": "15",
-  "hometown": "Courtice, ON"
+  "hometown": "Courtice, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Santianna Davy",
@@ -759,7 +849,8 @@
   "team": "Edward Waters Tigers",
   "pos": "SG",
   "jersey": "11",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Cyanne Coe",
@@ -768,7 +859,8 @@
   "team": "Fairfield Stags",
   "pos": "F",
   "jersey": "13",
-  "hometown": "Bolton, ON"
+  "hometown": "Bolton, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Keyarah Gregory",
@@ -777,7 +869,8 @@
   "team": "Fairfield Stags",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Pickering, ON"
+  "hometown": "Pickering, ON",
+  "height": "5' 3\""
  },
  {
   "name": "Lakresha Edwards",
@@ -786,7 +879,8 @@
   "team": "Fordham Rams",
   "pos": "G",
   "jersey": "4",
-  "hometown": "Chilliwack, BC"
+  "hometown": "Chilliwack, BC",
+  "height": "6' 0\""
  },
  {
   "name": "Anastasija Veljovic",
@@ -795,7 +889,8 @@
   "team": "Fordham Rams",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 11\""
  },
  {
   "name": "Keana Foz",
@@ -804,7 +899,8 @@
   "team": "Grand Canyon Lopes",
   "pos": "G",
   "jersey": "13",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 8\""
  },
  {
   "name": "Maya Foz",
@@ -813,7 +909,8 @@
   "team": "Grand Canyon Lopes",
   "pos": "G",
   "jersey": "11",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 9\""
  },
  {
   "name": "T'yana Todd",
@@ -822,7 +919,8 @@
   "team": "Grand Canyon Lopes",
   "pos": "G",
   "jersey": "23",
-  "hometown": "Vaughan, ON"
+  "hometown": "Vaughan, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Nyadieng Yiech",
@@ -831,7 +929,8 @@
   "team": "Grand Canyon Lopes",
   "pos": "F",
   "jersey": "2",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 2\""
  },
  {
   "name": "Anais Levasseur",
@@ -840,7 +939,8 @@
   "team": "Rhode Island Rams",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "5' 8\""
  },
  {
   "name": "Alex Newson",
@@ -849,7 +949,8 @@
   "team": "Rhode Island Rams",
   "pos": "G",
   "jersey": "4",
-  "hometown": "Stratford, ON"
+  "hometown": "Stratford, ON",
+  "height": "5' 10\""
  },
  {
   "name": "Gabby Morash",
@@ -858,7 +959,8 @@
   "team": "High Point Panthers",
   "pos": "G",
   "jersey": "11",
-  "hometown": "Dartmouth, NS"
+  "hometown": "Dartmouth, NS",
+  "height": "5' 6\""
  },
  {
   "name": "Tessa Engelman",
@@ -867,7 +969,8 @@
   "team": "Houston Christian Huskies",
   "pos": "F",
   "jersey": "2",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 3\""
  },
  {
   "name": "Abby Jegede",
@@ -876,7 +979,8 @@
   "team": "Charleston Cougars",
   "pos": "G",
   "jersey": "2",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 10\""
  },
  {
   "name": "Zynaye Henry",
@@ -885,7 +989,8 @@
   "team": "La Salle Explorers",
   "pos": "G",
   "jersey": "22",
-  "hometown": "Pickering, ON"
+  "hometown": "Pickering, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Amiya Moses",
@@ -894,7 +999,8 @@
   "team": "La Salle Explorers",
   "pos": "F",
   "jersey": "7",
-  "hometown": "Scarborough, ON"
+  "hometown": "Scarborough, ON",
+  "height": "6' 2\""
  },
  {
   "name": "Ava Bluhm",
@@ -903,7 +1009,8 @@
   "team": "Le Moyne Dolphins",
   "pos": "G",
   "jersey": "5",
-  "hometown": "Cambridge, ON"
+  "hometown": "Cambridge, ON",
+  "height": "5' 10\""
  },
  {
   "name": "Jessica Wangolo",
@@ -912,7 +1019,8 @@
   "team": "Le Moyne Dolphins",
   "pos": "G",
   "jersey": "0",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "5' 7\""
  },
  {
   "name": "Ify Nwaobi",
@@ -921,7 +1029,8 @@
   "team": "Liberty Flames",
   "pos": "F",
   "jersey": "6",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 2\""
  },
  {
   "name": "Nia Chima",
@@ -930,7 +1039,8 @@
   "team": "UMass Lowell River Hawks",
   "pos": "F",
   "jersey": "21",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Rosalie Mercille",
@@ -939,7 +1049,8 @@
   "team": "Loyola Chicago Ramblers",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 9\""
  },
  {
   "name": "MD Ntambue",
@@ -948,7 +1059,8 @@
   "team": "Loyola Chicago Ramblers",
   "pos": "G",
   "jersey": "3",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 9\""
  },
  {
   "name": "Shanayka Ismar",
@@ -957,7 +1069,8 @@
   "team": "Loyola Marymount Lions",
   "pos": "G",
   "jersey": "8",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 7\""
  },
  {
   "name": "Cynthia Okoawo",
@@ -966,7 +1079,8 @@
   "team": "LSU Shreveport Pilots",
   "pos": "F",
   "jersey": "5",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Avani Tella",
@@ -975,7 +1089,8 @@
   "team": "Mercer Bears",
   "pos": "G",
   "jersey": "21",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Laeticia Hardy",
@@ -984,7 +1099,8 @@
   "team": "Mercy Mavericks",
   "pos": "G",
   "jersey": "12",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 0\""
  },
  {
   "name": "Jordyn Wheeler",
@@ -993,7 +1109,8 @@
   "team": "Stanford Cardinal",
   "pos": "G",
   "jersey": "23",
-  "hometown": "Thorold, ON"
+  "hometown": "Thorold, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Divine Dibula",
@@ -1002,7 +1119,8 @@
   "team": "Monmouth Hawks",
   "pos": "F",
   "jersey": "13",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Kathy Kersaint",
@@ -1011,7 +1129,8 @@
   "team": "Monmouth Hawks",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Repentigny, PQ"
+  "hometown": "Repentigny, PQ",
+  "height": "5' 10\""
  },
  {
   "name": "Kamora Morgan",
@@ -1020,7 +1139,8 @@
   "team": "Morehead State Eagles",
   "pos": "G",
   "jersey": "4",
-  "hometown": "Oshawa, ON"
+  "hometown": "Oshawa, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Juliana Rodger",
@@ -1029,7 +1149,8 @@
   "team": "Morehead State Eagles",
   "pos": "G",
   "jersey": "8",
-  "hometown": "Markham, ON"
+  "hometown": "Markham, ON",
+  "height": "5' 10\""
  },
  {
   "name": "Courtney Smith",
@@ -1038,7 +1159,8 @@
   "team": "Morehead State Eagles",
   "pos": "G",
   "jersey": "2",
-  "hometown": "London, ON"
+  "hometown": "London, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Heidi Smith",
@@ -1047,7 +1169,8 @@
   "team": "Morehead State Eagles",
   "pos": "G",
   "jersey": "9",
-  "hometown": "London, ON"
+  "hometown": "London, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Mercy Lasu",
@@ -1056,7 +1179,8 @@
   "team": "Morgan State Lady Bears",
   "pos": "F",
   "jersey": "23",
-  "hometown": "Winnipeg, MB"
+  "hometown": "Winnipeg, MB",
+  "height": "6' 1\""
  },
  {
   "name": "Kaylen Sta. Maria",
@@ -1065,7 +1189,8 @@
   "team": "Rice Owls",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Vaughan, ON"
+  "hometown": "Vaughan, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Maia Rosarion",
@@ -1074,7 +1199,8 @@
   "team": "UNLV Lady Rebels",
   "pos": "G",
   "jersey": "8",
-  "hometown": "Vancouver, BC"
+  "hometown": "Vancouver, BC",
+  "height": "5' 10\""
  },
  {
   "name": "Averie Varhaug",
@@ -1083,7 +1209,8 @@
   "team": "Northern Colorado Bears",
   "pos": "C",
   "jersey": "44",
-  "hometown": "Caledon, ON"
+  "hometown": "Caledon, ON",
+  "height": "6' 4\""
  },
  {
   "name": "Fiona Madigan",
@@ -1092,7 +1219,8 @@
   "team": "Northern Illinois Huskies",
   "pos": "G",
   "jersey": "3",
-  "hometown": "North Bay, ON"
+  "hometown": "North Bay, ON",
+  "height": "5' 9\""
  },
  {
   "name": "Becca Milon",
@@ -1101,7 +1229,8 @@
   "team": "Northwestern State Lady Demons",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Nepean, ON"
+  "hometown": "Nepean, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Taija Sta. Maria",
@@ -1110,7 +1239,8 @@
   "team": "Pepperdine Waves",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 6\""
  },
  {
   "name": "Louise Dykstra",
@@ -1119,7 +1249,8 @@
   "team": "Point Loma Nazarene Sea Lions",
   "pos": "F",
   "jersey": "15",
-  "hometown": "Vancouver, BC"
+  "hometown": "Vancouver, BC",
+  "height": "6' 2\""
  },
  {
   "name": "Jada Bediako",
@@ -1128,7 +1259,8 @@
   "team": "Texas Longhorns",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Maeva Fotsa",
@@ -1137,7 +1269,8 @@
   "team": "Robert Morris Colonials",
   "pos": "C",
   "jersey": "22",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Alexia Lauzon",
@@ -1146,7 +1279,8 @@
   "team": "Sacred Heart Pioneers",
   "pos": "C",
   "jersey": "14",
-  "hometown": "Drummondville, PQ"
+  "hometown": "Drummondville, PQ",
+  "height": "6' 3\""
  },
  {
   "name": "Jayda Queeley",
@@ -1155,7 +1289,8 @@
   "team": "San Francisco Dons",
   "pos": "G",
   "jersey": "5",
-  "hometown": "Edmonton, AB"
+  "hometown": "Edmonton, AB",
+  "height": "5' 10\""
  },
  {
   "name": "Milana Nenadic",
@@ -1164,7 +1299,8 @@
   "team": "Seattle U Redhawks",
   "pos": "F",
   "jersey": "21",
-  "hometown": "Kitchener, ON"
+  "hometown": "Kitchener, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Brianna McLeod",
@@ -1173,7 +1309,8 @@
   "team": "James Madison Dukes",
   "pos": "F",
   "jersey": "25",
-  "hometown": "Brampton, ON"
+  "hometown": "Brampton, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Bree Robinson",
@@ -1182,7 +1319,8 @@
   "team": "James Madison Dukes",
   "pos": "G",
   "jersey": "11",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 8\""
  },
  {
   "name": "Mary-Anna Asare",
@@ -1191,7 +1329,8 @@
   "team": "Virginia Cavaliers",
   "pos": "G",
   "jersey": "10",
-  "hometown": "Pickering, ON"
+  "hometown": "Pickering, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Yohana Fami",
@@ -1200,7 +1339,8 @@
   "team": "St. John's Red Storm",
   "pos": "F",
   "jersey": "7",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Evelyn Tounkara",
@@ -1209,7 +1349,8 @@
   "team": "Saint Mary's Gaels",
   "pos": "F",
   "jersey": "6",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "6' 2\""
  },
  {
   "name": "Malia Lenz",
@@ -1218,7 +1359,8 @@
   "team": "Vermont Catamounts",
   "pos": "G",
   "jersey": "0",
-  "hometown": "Chilliwack, BC"
+  "hometown": "Chilliwack, BC",
+  "height": "5' 10\""
  },
  {
   "name": "Sienna Papanastasiou-Thomas",
@@ -1227,7 +1369,8 @@
   "team": "Vermont Catamounts",
   "pos": "G",
   "jersey": "22",
-  "hometown": "Richmond Hill, ON"
+  "hometown": "Richmond Hill, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Raynne Malik",
@@ -1236,7 +1379,8 @@
   "team": "St. Mary's (TX) Rattlers",
   "pos": "F",
   "jersey": "13",
-  "hometown": "London, ON"
+  "hometown": "London, ON",
+  "height": "6' 2\""
  },
  {
   "name": "Layla Christopher",
@@ -1245,7 +1389,8 @@
   "team": "Saint Peter's Peacocks",
   "pos": "F",
   "jersey": "10",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 2\""
  },
  {
   "name": "Sierra Patricio",
@@ -1254,7 +1399,8 @@
   "team": "Saint Peter's Peacocks",
   "pos": "G",
   "jersey": "22",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 9\""
  },
  {
   "name": "Soreya Yilmaz",
@@ -1263,7 +1409,8 @@
   "team": "Saint Peter's Peacocks",
   "pos": "G",
   "jersey": "3",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Caitlin Frost",
@@ -1272,7 +1419,8 @@
   "team": "Stony Brook Seawolves",
   "pos": "F",
   "jersey": "21",
-  "hometown": "Les Coteaux, PQ"
+  "hometown": "Les Coteaux, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Daniella McLean",
@@ -1281,7 +1429,8 @@
   "team": "Washington Huskies",
   "pos": "F",
   "jersey": "8",
-  "hometown": "Cobourg, ON"
+  "hometown": "Cobourg, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Patricia Augustin",
@@ -1290,7 +1439,8 @@
   "team": "VCU Rams",
   "pos": "G",
   "jersey": "12",
-  "hometown": "Longueuil, PQ"
+  "hometown": "Longueuil, PQ",
+  "height": "5' 10\""
  },
  {
   "name": "GiGi Quist",
@@ -1299,7 +1449,8 @@
   "team": "VCU Rams",
   "pos": "F",
   "jersey": "11",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Shamique Cummings",
@@ -1308,7 +1459,8 @@
   "team": "Wagner Seahawks",
   "pos": "F",
   "jersey": "10",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 0\""
  },
  {
   "name": "Jada Johnson",
@@ -1317,7 +1469,8 @@
   "team": "Wagner Seahawks",
   "pos": "G",
   "jersey": "3",
-  "hometown": "Brampton, ON"
+  "hometown": "Brampton, ON",
+  "height": "5' 5\""
  },
  {
   "name": "Stella Sgro",
@@ -1326,7 +1479,8 @@
   "team": "Wagner Seahawks",
   "pos": "G",
   "jersey": "12",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Sidney Skrobot",
@@ -1335,7 +1489,8 @@
   "team": "Western Illinois Leathernecks",
   "pos": "F",
   "jersey": "24",
-  "hometown": "Sudbury, ON"
+  "hometown": "Sudbury, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Isabella Miljkovic",
@@ -1344,7 +1499,8 @@
   "team": "Western Michigan Broncos",
   "pos": "F",
   "jersey": "22",
-  "hometown": "Vancouver, BC"
+  "hometown": "Vancouver, BC",
+  "height": "6' 0\""
  },
  {
   "name": "Klea Kaci",
@@ -1353,7 +1509,8 @@
   "team": "Wichita State Shockers",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "5' 11\""
  },
  {
   "name": "Clara Koulibaly",
@@ -1362,7 +1519,8 @@
   "team": "Wichita State Shockers",
   "pos": "F",
   "jersey": "8",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 3\""
  },
  {
   "name": "Rachel Skulsky",
@@ -1371,7 +1529,8 @@
   "team": "Wichita State Shockers",
   "pos": "G",
   "jersey": "2",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "5' 9\""
  },
  {
   "name": "Emmanuelle Broude",
@@ -1380,7 +1539,8 @@
   "team": "Wofford Terriers",
   "pos": "F",
   "jersey": "24",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Chante Murray",
@@ -1389,7 +1549,8 @@
   "team": "West Virginia Mountaineers",
   "pos": "F",
   "jersey": "5",
-  "hometown": "Mississauga, AB"
+  "hometown": "Mississauga, AB",
+  "height": "6' 1\""
  },
  {
   "name": "Divine Tumba",
@@ -1398,7 +1559,8 @@
   "team": "West Virginia Mountaineers",
   "pos": "F",
   "jersey": "24",
-  "hometown": "Longueuil, PQ"
+  "hometown": "Longueuil, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Abriel Grant-Caracas",
@@ -1407,7 +1569,8 @@
   "team": "Merrimack Warriors",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 5\""
  },
  {
   "name": "Marina Radocaj",
@@ -1416,7 +1579,8 @@
   "team": "Pacific Tigers",
   "pos": "F",
   "jersey": "9",
-  "hometown": "Richmond, BC"
+  "hometown": "Richmond, BC",
+  "height": "6' 3\""
  },
  {
   "name": "Alexandria James-Fearon",
@@ -1425,7 +1589,8 @@
   "team": "Chowan Hawks",
   "pos": "G",
   "jersey": "22",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Kennedy Sproule",
@@ -1434,7 +1599,8 @@
   "team": "Lipscomb Bisons",
   "pos": "G",
   "jersey": "0",
-  "hometown": "Niverville, MB"
+  "hometown": "Niverville, MB",
+  "height": "6' 1\""
  },
  {
   "name": "Silvana Maldonado",
@@ -1443,7 +1609,8 @@
   "team": "Cal State Bakersfield Roadrunners",
   "pos": "G",
   "jersey": "12",
-  "hometown": "Mississauga, ON"
+  "hometown": "Mississauga, ON",
+  "height": "5' 8\""
  },
  {
   "name": "Sharmela Reid",
@@ -1452,7 +1619,8 @@
   "team": "Jacksonville Dolphins",
   "pos": "F",
   "jersey": "21",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Kiera Pemberton",
@@ -1461,7 +1629,8 @@
   "team": "San Diego Toreros",
   "pos": "F",
   "jersey": "9",
-  "hometown": "Langley, BC"
+  "hometown": "Langley, BC",
+  "height": "6' 1\""
  },
  {
   "name": "Eva Ruse",
@@ -1470,7 +1639,8 @@
   "team": "San Diego Toreros",
   "pos": "F",
   "jersey": "15",
-  "hometown": "North Vancouver, BC"
+  "hometown": "North Vancouver, BC",
+  "height": "6' 2\""
  },
  {
   "name": "Sahana Kanagasabay",
@@ -1479,7 +1649,8 @@
   "team": "UC Davis Aggies",
   "pos": "G",
   "jersey": "3",
-  "hometown": "Surrey, BC"
+  "hometown": "Surrey, BC",
+  "height": "5' 11\""
  },
  {
   "name": "Avery Sussex",
@@ -1488,7 +1659,8 @@
   "team": "UC Davis Aggies",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Coquitlam, BC"
+  "hometown": "Coquitlam, BC",
+  "height": "5' 8\""
  },
  {
   "name": "Mirella Boshell-Fernandes",
@@ -1497,7 +1669,8 @@
   "team": "Jessup Warriors",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Richmond, BC"
+  "hometown": "Richmond, BC",
+  "height": "6' 3\""
  },
  {
   "name": "Lauren Johnson",
@@ -1506,7 +1679,8 @@
   "team": "Utah Valley Wolverines",
   "pos": "F",
   "jersey": "24",
-  "hometown": "Calgary, AB"
+  "hometown": "Calgary, AB",
+  "height": "6' 4\""
  },
  {
   "name": "Eva Woodward",
@@ -1515,7 +1689,8 @@
   "team": "Utah Tech Trailblazers",
   "pos": "C",
   "jersey": "7",
-  "hometown": "North Vancouver, BC"
+  "hometown": "North Vancouver, BC",
+  "height": "6' 6\""
  },
  {
   "name": "Ayla Corrigale",
@@ -1524,7 +1699,8 @@
   "team": "Maine Black Bears",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Orangeville, ON"
+  "hometown": "Orangeville, ON",
+  "height": "5' 7\""
  },
  {
   "name": "Jisca Bila",
@@ -1533,7 +1709,8 @@
   "team": "Niagara Purple Eagles",
   "pos": "G",
   "jersey": "21",
-  "hometown": "Ottawa, ON"
+  "hometown": "Ottawa, ON",
+  "height": "5' 7\""
  },
  {
   "name": "Kenedie Haruna",
@@ -1542,7 +1719,8 @@
   "team": "Niagara Purple Eagles",
   "pos": "F",
   "jersey": "15",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 0\""
  },
  {
   "name": "Katarina Veljovic",
@@ -1551,7 +1729,8 @@
   "team": "Niagara Purple Eagles",
   "pos": "G",
   "jersey": "6",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Ava Jean Williams",
@@ -1560,7 +1739,8 @@
   "team": "Niagara Purple Eagles",
   "pos": "F",
   "jersey": "14",
-  "hometown": "Whitby, ON"
+  "hometown": "Whitby, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Sarah Hurley",
@@ -1569,7 +1749,8 @@
   "team": "Cleveland State Vikings",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Pelham, ON"
+  "hometown": "Pelham, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Chloe Oliver",
@@ -1578,7 +1759,8 @@
   "team": "Cleveland State Vikings",
   "pos": "G",
   "jersey": "6",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "5' 8\""
  },
  {
   "name": "Caitie Gingras",
@@ -1587,7 +1769,8 @@
   "team": "Eastern Washington Eagles",
   "pos": "G",
   "jersey": "2",
-  "hometown": "Vernon, BC"
+  "hometown": "Vernon, BC",
+  "height": "5' 9\""
  },
  {
   "name": "Alexia Bujold",
@@ -1596,7 +1779,8 @@
   "team": "UAlbany Great Danes",
   "pos": "G",
   "jersey": "9",
-  "hometown": "St. Jean-sur-richielie, PQ"
+  "hometown": "St. Jean-sur-richielie, PQ",
+  "height": "5' 9\""
  },
  {
   "name": "Nina Višnjevac",
@@ -1605,7 +1789,8 @@
   "team": "American University Eagles",
   "pos": "G",
   "jersey": "9",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "5' 7\""
  },
  {
   "name": "Tanah Becker",
@@ -1614,7 +1799,8 @@
   "team": "George Washington Revolutionaries",
   "pos": "G",
   "jersey": "3",
-  "hometown": "Winnipeg, MB"
+  "hometown": "Winnipeg, MB",
+  "height": "6' 1\""
  },
  {
   "name": "Frances Ulysse",
@@ -1623,7 +1809,8 @@
   "team": "Delaware Blue Hens",
   "pos": "F",
   "jersey": "13",
-  "hometown": "Montreal, PQ"
+  "hometown": "Montreal, PQ",
+  "height": "6' 1\""
  },
  {
   "name": "Ari Turla",
@@ -1632,7 +1819,8 @@
   "team": "Florida Gulf Coast Eagles",
   "pos": "G",
   "jersey": "7",
-  "hometown": "Scarborough, ON"
+  "hometown": "Scarborough, ON",
+  "height": "6' 0\""
  },
  {
   "name": "Solene Jackson",
@@ -1641,7 +1829,8 @@
   "team": "Jacksonville State Gamecocks",
   "pos": "G",
   "jersey": "6",
-  "hometown": "Vancouver, BC"
+  "hometown": "Vancouver, BC",
+  "height": "6' 0\""
  },
  {
   "name": "Nyah Vermeulen",
@@ -1650,7 +1839,8 @@
   "team": "Minot State Beavers",
   "pos": "F",
   "jersey": "33",
-  "hometown": "Abbotsford, BC"
+  "hometown": "Abbotsford, BC",
+  "height": "6' 2\""
  },
  {
   "name": "Alex-Anne Bessette",
@@ -1659,7 +1849,8 @@
   "team": "Iowa State Cyclones",
   "pos": "G",
   "jersey": "10",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "6' 2\""
  },
  {
   "name": "Alice Veilleux",
@@ -1668,7 +1859,8 @@
   "team": "Bradley Braves",
   "pos": "G",
   "jersey": "4",
-  "hometown": "Quebec City, PQ"
+  "hometown": "Quebec City, PQ",
+  "height": "5' 8\""
  },
  {
   "name": "Danyelle London",
@@ -1677,7 +1869,8 @@
   "team": "UIC Flames",
   "pos": "G",
   "jersey": "1",
-  "hometown": "Markham, ON"
+  "hometown": "Markham, ON",
+  "height": "5' 7\""
  },
  {
   "name": "Ashlyn Anderson",
@@ -1686,7 +1879,8 @@
   "team": "Indiana Hoosiers",
   "pos": "F",
   "jersey": "8",
-  "hometown": "Latchford, ON"
+  "hometown": "Latchford, ON",
+  "height": "6' 3\""
  },
  {
   "name": "Camille Pangonis",
@@ -1695,7 +1889,8 @@
   "team": "Indiana Hoosiers",
   "pos": "G",
   "jersey": "10",
-  "hometown": "Burlington, ON"
+  "hometown": "Burlington, ON",
+  "height": "5' 11\""
  },
  {
   "name": "Deniya Prawl",
@@ -1704,7 +1899,8 @@
   "team": "Louisville Cardinals",
   "pos": "G",
   "jersey": "25",
-  "hometown": "Toronto, ON"
+  "hometown": "Toronto, ON",
+  "height": "6' 2\""
  },
  {
   "name": "Kia Nurse",
@@ -1713,7 +1909,8 @@
   "team": "Toronto Tempo",
   "pos": "G",
   "jersey": "11",
-  "hometown": "Hamilton, ON"
+  "hometown": "Hamilton, ON",
+  "height": "6' 1\""
  },
  {
   "name": "Kennedy Dickie",
@@ -1723,7 +1920,8 @@
   "pos": "F",
   "country": "Australia",
   "eurobasket_url": "https://basketball.australiabasket.com/player/Kennedy-Dickie/523280",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594824.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594824.png",
+  "height": "6' 0\""
  },
  {
   "name": "Jessica Hanson",
@@ -1778,7 +1976,8 @@
   "pos": "G",
   "country": "China",
   "eurobasket_url": "https://basketball.asia-basket.com/player/Shayeann-Day-Wilson/615792",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433531.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433531.png",
+  "height": "5' 6\""
  },
  {
   "name": "Brynn Masikewich",
@@ -1788,7 +1987,8 @@
   "pos": "C",
   "country": "Croatia",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Brynn-Masikewich/441055",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433673.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433673.png",
+  "height": "6' 3\""
  },
  {
   "name": "Shaunae Brown",
@@ -1798,7 +1998,8 @@
   "pos": "G",
   "country": "Ecuador",
   "eurobasket_url": "https://basketball.latinbasket.com/player/Shaunae-Brown/526991",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595357.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595357.png",
+  "height": "5' 5\""
  },
  {
   "name": "Maezell Del Mundo",
@@ -1826,7 +2027,8 @@
   "pos": "F",
   "country": "United Kingdom",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Mackenzie-Smith/615400",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898535.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898535.png",
+  "height": "5' 10\""
  },
  {
   "name": "Julia Tuchscherer",
@@ -1845,7 +2047,9 @@
   "pos": "G",
   "country": "United Kingdom",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Jadyn-Weltz/610720",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898953.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898953.png",
+  "height": "5' 7\"",
+  "hometown": "Timmins, ON"
  },
  {
   "name": "Jazmyn Kellogg",
@@ -1891,7 +2095,8 @@
   "pos": "G",
   "country": "Spain",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Lisa-Tesson/610777",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900026.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900026.png",
+  "height": "5' 7\""
  },
  {
   "name": "Quinn Urbaniak-Dornstauder",
@@ -1919,7 +2124,8 @@
   "pos": "G",
   "country": "France",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Tineya-Hylton/639894",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4913560.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4913560.png",
+  "height": "5' 7\""
  },
  {
   "name": "Natsuki Szczokin",
@@ -1956,7 +2162,9 @@
   "pos": "F/C",
   "country": "Germany",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Paris-Kirk/668483",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109024.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109024.png",
+  "height": "6' 2\"",
+  "hometown": "Kelowna, BC"
  },
  {
   "name": "Kiyara Letlow",
@@ -1984,7 +2192,9 @@
   "pos": "F",
   "country": "Germany",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Cheyenne-Rowe/657277",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108035.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108035.png",
+  "height": "6' 2\"",
+  "hometown": "Ajax, ON"
  },
  {
   "name": "Lashae Dwyer",
@@ -1994,7 +2204,8 @@
   "pos": "G",
   "country": "Greece",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Lashae-Dwyer/611084",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4683033.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4683033.png",
+  "height": "5' 6\""
  },
  {
   "name": "Jahnae Gyles",
@@ -2031,7 +2242,8 @@
   "pos": "G",
   "country": "Italy",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Oceane-Kounkou/481076",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399301.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399301.png",
+  "height": "6' 0\""
  },
  {
   "name": "Nicole Fransson",
@@ -2050,7 +2262,8 @@
   "pos": "F",
   "country": "Japan",
   "eurobasket_url": "https://basketball.asia-basket.com/player/Latasha-Lattimore/629231",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433517.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433517.png",
+  "height": "6' 4\""
  },
  {
   "name": "Marah Dykstra",
@@ -2060,7 +2273,9 @@
   "pos": "F",
   "country": "Luxembourg",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Marah-Dykstra/657274",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107687.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107687.png",
+  "height": "6' 2\"",
+  "hometown": "Vancouver, BC"
  },
  {
   "name": "Sarah Gates",
@@ -2097,7 +2312,8 @@
   "pos": "G",
   "country": "Nicaragua",
   "eurobasket_url": "https://basketball.latinbasket.com/player/Roxane-Makolo/366288",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594944.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4594944.png",
+  "height": "5' 10\""
  },
  {
   "name": "Saicha Grant-Allen",
@@ -2116,7 +2332,8 @@
   "pos": "G/F",
   "country": "Portugal",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Allie-McCarthy/611850",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899788.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899788.png",
+  "height": "6' 0\""
  },
  {
   "name": "Nehita Oko-Oboh",
@@ -2135,7 +2352,8 @@
   "pos": "G/F",
   "country": "Portugal",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Summer-Pahl/490419",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4400627.png",
+  "height": "5' 10\""
  },
  {
   "name": "Sarah Te-Biasu",
@@ -2145,7 +2363,8 @@
   "pos": "G",
   "country": "Portugal",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Sarah-Te-Biasu/441046",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4704160.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4704160.png",
+  "height": "5' 5\""
  },
  {
   "name": "Madalyn Weinert",
@@ -2191,7 +2410,9 @@
   "pos": "G",
   "country": "Switzerland",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Lydia-Melaschenko/667624",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106082.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106082.png",
+  "height": "5' 7\"",
+  "hometown": "Ottawa, ON"
  },
  {
   "name": "Hannah Riddick",
@@ -2201,7 +2422,9 @@
   "pos": "F",
   "country": "Switzerland",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Hannah-Riddick/520142",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898624.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898624.png",
+  "height": "6' 1\"",
+  "hometown": "Calgary, AB"
  },
  {
   "name": "Madison Torresin",
@@ -2229,7 +2452,8 @@
   "pos": "G",
   "country": "Slovakia",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Keishana-Washington/400085",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399843.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4399843.png",
+  "height": "5' 7\""
  },
  {
   "name": "Mya Proctor",
@@ -2248,6 +2472,7 @@
   "pos": "F",
   "country": "Turkey",
   "eurobasket_url": "https://basketball.eurobasket.com/player/Kiandra-Browne/478492",
-  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png"
+  "photo_url": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4703715.png",
+  "height": "6' 2\""
  }
 ]

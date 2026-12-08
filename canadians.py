@@ -52,6 +52,57 @@ def hometown(r):
     return ", ".join(parts)
 
 
+ROSTERS = {}  # (release tag, season) -> roster frame, downloaded once
+HEIGHTS = ROOT / "data" / "heights.json"  # {ESPN athlete id: height}, kept so old seasons are read only once
+
+
+def espn_ids(p):
+    """ESPN athlete ids for a player: her own, or the one in her old ESPN headshot (overseas players who played D-I)."""
+    ids = [p.get("espn_id"), p.get("photo_espn_id")]
+    m = re.search(r"/players/full/(\d+)\.png", p.get("photo_url") or "")
+    return [int(i) for i in ids + [m and m.group(1)] if i]
+
+
+def add_heights(pool, ncaa_season):
+    """Height (and, where missing, hometown) from ESPN: this season's and last season's roster files first, then ESPN's
+    player profile for anyone not on them (overseas players from their college or WNBA years). Kept in
+    data/heights.json so each profile is looked up once. Players with no ESPN record have no height."""
+    cache = json.loads(HEIGHTS.read_text()) if HEIGHTS.exists() else {}
+    want = {i for p in pool for i in espn_ids(p)}
+    homes = {}
+    for tag, season in [("espn_womens_college_basketball", ncaa_season), ("espn_womens_college_basketball", ncaa_season - 1),
+                        ("espn_wnba", ncaa_season - 1), ("espn_wnba", ncaa_season - 2)]:
+        try:
+            df = ROSTERS.get((tag, season))
+            df = rosters(tag, season) if df is None else df
+        except Exception as e:  # noqa: BLE001
+            print(f"  heights: {tag} {season} unavailable ({type(e).__name__})")
+            continue
+        for r in df[df.athlete_id.astype(float).astype(int).isin(want)].itertuples():
+            k = str(int(float(r.athlete_id)))
+            if isinstance(r.height, str) and r.height.strip():
+                cache.setdefault(k, r.height.strip())
+            homes.setdefault(k, hometown(r))
+    for i in sorted(want - {int(k) for k in cache}):  # not on a recent roster: ESPN's player profile
+        for lg in ("womens-college-basketball", "wnba"):
+            try:
+                a = requests.get(f"https://site.api.espn.com/apis/common/v3/sports/basketball/{lg}/athletes/{i}",
+                                 timeout=20).json().get("athlete", {})
+            except Exception:  # noqa: BLE001
+                continue
+            if a.get("displayHeight"):
+                cache[str(i)] = a["displayHeight"]
+                break
+    HEIGHTS.write_text(json.dumps(dict(sorted(cache.items())), indent=0))
+    for p in pool:
+        for i in espn_ids(p):
+            if str(i) in cache and "height" not in p:
+                p["height"] = cache[str(i)]
+            if not p.get("hometown") and homes.get(str(i)):
+                p["hometown"] = homes[str(i)]
+    print(f"  heights: {sum('height' in p for p in pool)} of {len(pool)} players")
+
+
 def main():
     today = dt.date.today()
     ncaa_season = today.year + 1 if today.month >= 7 else today.year  # ESPN labels a college season by its end year
@@ -81,7 +132,9 @@ def main():
     for league, tag, season in (("NCAA", "espn_womens_college_basketball", ncaa_season),
                                 ("WNBA", "espn_wnba", today.year if today.month >= 5 else today.year - 1)):
         try:
-            df = canadian(rosters(tag, season))
+            full = rosters(tag, season)
+            ROSTERS[(tag, season)] = full
+            df = canadian(full)
         except Exception as e:  # keep yesterday's list for this group if the roster file is unavailable
             print(f"  {league} rosters {season}: {type(e).__name__}: {e}")
             continue
@@ -98,6 +151,7 @@ def main():
         if o.get("photo_url"):
             p["photo_url"] = o["photo_url"]  # ESPN headshot from her college / WNBA years
         add(p)
+    add_heights(pool, ncaa_season)
     OUT.write_text(json.dumps(pool, indent=1, ensure_ascii=False))
     from collections import Counter
     print(f"wrote {OUT}: {len(pool)} players", dict(Counter(p["level"] for p in pool)))

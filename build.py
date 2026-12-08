@@ -172,7 +172,7 @@ CONFS = None
 
 def build_player(p, box, shots, data_date, logos):
     base = {"name": p["name"], "note": p.get("note", ""), "manual_team": p.get("team", ""),
-            **{k: p[k] for k in ("level", "hometown") if p.get(k)}}  # Canadians site: for the All players list
+            **{k: p[k] for k in ("level", "hometown", "height") if p.get(k)}}  # Canadians site: for the All players list
     if not p.get("espn_id"):
         return {**base, "covered": False}
     g = box[box.athlete_id == p["espn_id"]].sort_values("game_date_time")
