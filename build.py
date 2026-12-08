@@ -69,6 +69,8 @@ def load():
         s["skey"] = f"{league}-{season}"
         shots.append(s)
     box = pd.concat(box, ignore_index=True)
+    global DNP  # games a player sat out (on the roster, no minutes): shown as "DNP", never counted in stats
+    DNP = box[box.did_not_play.fillna(False).astype(bool)]
     box = box[~box.did_not_play.fillna(False).astype(bool) & box.minutes.fillna(0).gt(0)]
     shots = pd.concat(shots, ignore_index=True)
     shots = shots[~shots.type_text.str.contains("Free", na=False)
@@ -206,6 +208,11 @@ def build_player(p, box, shots, data_date, logos):
             "tpm": int(r.three_point_field_goals_made), "tpa": int(r.three_point_field_goals_attempted),
             "ftm": int(r.free_throws_made), "fta": int(r.free_throws_attempted),
         })
+    dnp = [{"d": str(r.game_date), "s": r.skey, "opp": r.opponent_team_location, "oppab": r.opponent_team_abbreviation,
+            "ha": "vs" if r.home_away == "home" else "@", "wl": "W" if r.team_winner else "L",
+            "sc": f"{int(r.team_score)}-{int(r.opponent_team_score)}", "team": r.team_location}
+           for r in DNP[(DNP.athlete_id == p["espn_id"]) & DNP.skey.isin(g.skey.unique())]
+           .sort_values("game_date", ascending=False).itertuples()]
     sh = shots[shots.athlete_id_1 == p["espn_id"]]
     shot_map = {k: [[round(float(x), 1), round(float(y) - HOOP_Y, 1), int(m)]
                     for x, y, m in zip(v.coordinate_x_raw, v.coordinate_y_raw, v.scoring_play)]
@@ -218,7 +225,7 @@ def build_player(p, box, shots, data_date, logos):
         "team": last.team_location, "team_full": last.team_display_name,
         "team_color": "#" + (last.team_color or "666666"), "league": last.league,
         "last_game": str(last.game_date), "last_espn": str(last.game_date), "days_since": days_since,
-        "seasons": seasons, "games": games, "shots": shot_map,
+        "seasons": seasons, "games": games, "shots": shot_map, "dnp": dnp,
     }
 
 

@@ -248,6 +248,8 @@ footer a { color: #ba0c2f; }
   border-bottom: 3px solid transparent; padding: 14px 14px 11px; color: #6c6064; white-space: nowrap; }
 .sitetabs .tab-link:hover { color: #ba0c2f; }
 .sitetabs button[aria-selected="true"] { color: #ba0c2f; border-bottom-color: #ba0c2f; }
+.dnpc { text-align: left !important; color: #6c6064; font-style: italic; letter-spacing: .02em; }
+tr.dnp td { color: #8a7f82; }
 .lgt tr.day .gnote { font-weight: 400; color: #6c6064; }
 .lg-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 18px; }
 .lg-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
@@ -742,7 +744,8 @@ function barsSVG(games, avg) {
 }
 const SHORT = { "EuroLeague Women": "EuroLeague", "EuroCup Women": "EuroCup", "SuperCup Women": "SuperCup", "Spain Liga Femenina": "LF", "Spain LF-2": "LF-2", "Spain LF Challenge": "LF Challenge", "Czech ZBL": "ZBL", "France LFB": "LFB", "Romania LNBF": "LNBF", "Turkey KBSL": "KBSL", "Sweden Damligan": "Damligan", "Germany DBBL": "DBBL", "Baltic WBBL": "WBBL", "France Cup": "Coupe", "Spain Supercopa": "Supercopa" };
 function gameRows(games, showComp = false) {
-  return games.map(g => `<tr><td class="l">${dfmt(g.d)}</td><td class="l">${g.ha} ${esc(g.opp)}${g.po ? '<span class="badge">POST</span>' : ""}${showComp ? `<span class="badge">${esc(SHORT[g.s.split("|")[0]] || g.s.split("|")[0])}</span>` : ""}</td>
+  return games.map(g => g.dnp ? `<tr class="dnp"><td class="l">${dfmt(g.d)}</td><td class="l">${g.ha} ${esc(g.opp)}</td>
+    <td class="l"><span class="wl ${g.wl}">${g.wl}</span> ${g.sc}</td><td colspan="${COLS.length + 3}" class="dnpc">DNP · did not play</td></tr>` : `<tr><td class="l">${dfmt(g.d)}</td><td class="l">${g.ha} ${esc(g.opp)}${g.po ? '<span class="badge">POST</span>' : ""}${showComp ? `<span class="badge">${esc(SHORT[g.s.split("|")[0]] || g.s.split("|")[0])}</span>` : ""}</td>
     <td class="l"><span class="wl ${g.wl}">${g.wl}</span> ${g.sc}</td>
     ${COLS.map(([, k]) => `<td${k === "pts" ? ' class="hi"' : ""}>${g[k]}</td>`).join("")}
     <td>${g.fgm}-${g.fga}</td><td>${g.tpm}-${g.tpa}</td><td>${g.ftm}-${g.fta}</td></tr>`).join("");
@@ -762,6 +765,9 @@ function openPlayer(p, skey) {
     const sg = gamesFor(p, s);
     const shots = p.shots[s.key] || [];
     const last5 = sg.slice(0, 5);
+    // game log: games played plus the games she sat out (DNP), newest first
+    const log = [...sg, ...(p.dnp || []).filter(x => x.s === s.key || (s.parts || []).includes(x.s)).map(x => ({ ...x, dnp: true }))]
+      .sort((a, b) => b.d.localeCompare(a.d));
     const posName = { G: "Guard", F: "Forward", C: "Center" }[p.pos] || p.pos;
     const kick = `${p.jersey ? "#" + esc(p.jersey) + " · " : ""}${esc(posName)}`;
     dlg.innerHTML = head(`${esc(p.seasons[0].team_full)} · ${p.seasons[0].league} · last game ${dfmtY(p.last_game)}<br><span style="opacity:.75">Source: ${esc((p.sources || []).join(", "))}</span><br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>`, kick) + `
@@ -792,13 +798,13 @@ function openPlayer(p, skey) {
         <h3>Game log · ${s.label} ${s.league}</h3>
         <div class="tblwrap"><table>
           <thead><tr><th>Date</th><th class="l">Opponent</th><th class="l">Result</th>${COLS.map(([h]) => `<th>${h}</th>`).join("")}<th>FG</th><th>3P</th><th>FT</th></tr></thead>
-          <tbody id="glog">${gameRows(sg.slice(0, 10), !!s.parts)}</tbody>
+          <tbody id="glog">${gameRows(log.slice(0, 10), !!s.parts)}</tbody>
         </table></div>
-        ${sg.length > 10 ? `<button class="more" id="more">Show all ${sg.length} games</button>` : ""}
+        ${log.length > 10 ? `<button class="more" id="more">Show all ${log.length} games</button>` : ""}
       </section>
     </div>`;
     const more = $("#more", dlg);
-    if (more) more.onclick = () => { $("#glog", dlg).innerHTML = gameRows(sg, !!s.parts); more.remove(); };
+    if (more) more.onclick = () => { $("#glog", dlg).innerHTML = gameRows(log, !!s.parts); more.remove(); };
   }
   if (!dlg.open) dlg.showModal();
   if (location.hash !== "#" + p.slug) history.replaceState(null, "", "#" + p.slug);
@@ -858,6 +864,15 @@ const ROWS = P.flatMap(p => p.games.filter(g => isCurrent(g.s)).map(g => {
     tab: SPLIT && lg === "ncaa" && POWER.includes(se.conf) ? "ncaap4" : lg,
     photo: p.photo, logo: g.logo || se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey, oppn: g.oppab || g.opp,
     fg2m: g.fgm - g.tpm, fg2a: g.fga - g.tpa, dreb: g.reb - g.oreb, gs: gmsc(g) });
+}));
+// games our players sat out (DNP): listed in the Yesterday table, never counted in stats
+const DNP_ROWS = P.flatMap(p => (p.dnp || []).filter(g => isCurrent(g.s)).map(g => {
+  const se = p.seasons.find(x => x.key === g.s || (x.parts || []).includes(g.s)) || {};
+  const lg = leagueOf(g.s);
+  return { ...g, dnp: true, name: p.name, slug: p.slug, team: g.team || se.short || se.team || "", league: lg,
+    comp: lg === "international" ? g.s.split("|")[0] : TABS[lg], conf: se.conf || "",
+    tab: SPLIT && lg === "ncaa" && POWER.includes(se.conf) ? "ncaap4" : lg,
+    photo: p.photo, logo: se.logo || (p.seasons[0] || {}).logo, jersey: p.jersey, oppn: g.oppab || g.opp, pts: -1, gs: -99 };
 }));
 // season-high points per player per league, for the "Season high" badge
 const HIGH = {}, NGAMES = {};
@@ -920,12 +935,12 @@ const teamTd = r => `<td class="l tm"><span class="lg-tm"><span>${esc(r.team)}</
 const resTd = r => `<td class="l"><span class="lg-res ${r.wl}">${r.wl}</span> <span class="sc">${esc(r.sc)}</span></td>`;
 function gameTable(list, sort = gSort, attr = "data-gk", grouped = false) {
   const lead = [["Player", "name"], ["Date", "d"], ["Team", "team"], ["Opponent", "oppn"], ["League", "comp"], ["Result", "wl"]];
-  const rows = [...list].sort((a, b) => (grouped ? LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab) : 0) || cmp(sort)(a, b)), byDate = sort.k === "d" && !grouped;
+  const rows = [...list].sort((a, b) => (grouped ? LG_ORDER.indexOf(a.tab) - LG_ORDER.indexOf(b.tab) : 0) || (!!a.dnp - !!b.dnp) || cmp(sort)(a, b)), byDate = sort.k === "d" && !grouped;
   let day = "", grp = "", trs = "";
   rows.forEach(r => {
     if (grouped && r.tab !== grp) { grp = r.tab; trs += `<tr class="day"><td class="stick" colspan="1">${TABS[grp]}${TAB_NOTE[grp] ? ` <span class="gnote">· ${TAB_NOTE[grp]}</span>` : ""}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
     if (byDate && r.d !== day) { day = r.d; trs += `<tr class="day"><td class="stick" colspan="1">${dfmtY(r.d)}</td><td colspan="${lead.length - 1 + BOX_COLS.length}"></td></tr>`; }
-    trs += `<tr>${nameTd(r)}<td class="l dt">${dfmt(r.d)}</td>${teamTd(r)}<td class="l op">${r.ha === "@" ? "@ " : ""}${esc(r.oppn)}</td><td class="l">${esc(r.comp)}</td>${resTd(r)}${statTds(r, 0)}</tr>`;
+    trs += `<tr${r.dnp ? ' class="dnp"' : ""}>${nameTd(r)}<td class="l dt">${dfmt(r.d)}</td>${teamTd(r)}<td class="l op">${r.ha === "@" ? "@ " : ""}${esc(r.oppn)}</td><td class="l">${esc(r.comp)}</td>${resTd(r)}${r.dnp ? `<td colspan="${BOX_COLS.length}" class="dnpc">DNP · did not play</td>` : statTds(r, 0)}</tr>`;
   });
   return `<div class="lg-scroll"><table class="lgt">${thead(lead, sort, attr)}<tbody>${trs}</tbody></table></div>`;
 }
@@ -991,6 +1006,7 @@ const section = (title, note, html) => `<div class="lg-sec"><h3>${title}</h3>${n
 /* ---- Yesterday tab: every league's games from the day before the build, same list as the daily email ---- */
 function renderYesterday() {
   const yd = new Date(new Date(DATA.built) - 864e5).toISOString().slice(0, 10), list = ROWS.filter(r => r.d === yd);
+  const dnps = DNP_ROWS.filter(r => r.d === yd);  // sat out: listed at the end of each league's rows
   const top = [...list].sort((a, b) => b.pts - a.pts)[0], n = new Set(list.map(r => r.slug)).size;
   const by = t => list.filter(r => r.tab === t).length;
   const strip = `<div class="lg-strip"><div><b>${list.length}</b><span>games</span></div><div><b>${n}</b><span>players</span></div>
@@ -999,8 +1015,9 @@ function renderYesterday() {
   const best = [...list].sort((a, b) => b.gs - a.gs)[0];  // best Hollinger game score, as for the weekly card
   const body = list.length
     ? `<div class="lg-solo">${hero(best, "Daily top performer")}</div><p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>`
-      + section(`Box scores · ${dfmtY(yd)}`, "Same games as the daily email · Grouped by league · Click a column to sort", gameTable(list, ySort, "data-yk", true))
-    : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. The International, NCAA and WNBA tabs have the last 7 days and full game logs.</span></div>`;
+      + section(`Box scores · ${dfmtY(yd)}`, `Same games as the daily email · Grouped by league${dnps.length ? ` · ${dnps.length} DNP` : ""} · Click a column to sort`, gameTable(list.concat(dnps), ySort, "data-yk", true))
+    : `<div class="lg-off"><b>None of our players played yesterday</b><span>${dfmtY(yd)}. The International, NCAA and WNBA tabs have the last 7 days and full game logs.</span></div>`
+      + (dnps.length ? section(`Did not play · ${dfmtY(yd)}`, "", gameTable(dnps, ySort, "data-yk", true)) : "");
   $("#league").innerHTML = `<div class="lg-head"><h2>Yesterday<small>${dfmtY(yd)}</small></h2>${strip}</div>${body}
     <p class="note lg-foot">Click any player for her full player view. Daily top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent).</p>`;
 }
