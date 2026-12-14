@@ -99,12 +99,9 @@ tr.diff td .up { color: var(--a); } tr.diff td .dn { color: var(--b); }
 td.yt { font: 700 13px var(--mono); }
 td small { display: block; color: var(--muted); font: 400 11px var(--body); }
 
-/* full-court shot chart */
-.fullcourt { border-radius: 14px; overflow: hidden; background: #0e0b10; }
-.fullcourt svg { display: block; width: 100%; height: auto; }
-.fcl rect, .fcl line, .fcl path, .fcl circle { fill: none; stroke: rgba(255,255,255,.16); stroke-width: .16; }
-.fc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
-.fc-head .fa { color: #4a5a86; } .fc-head .fb { color: var(--red); } .fc-head .fm { color: var(--muted); text-transform: none; letter-spacing: .02em; }
+/* half-court shot charts */
+.hcl rect, .hcl line, .hcl path, .hcl circle { fill: none; stroke: #cfc5c7; stroke-width: .2; }
+.charts svg.half { border: 1px solid var(--line); border-radius: 12px; }
 /* shot charts */
 .court line, .court path, .court rect, .court circle.ln { fill: none; stroke: #d8cfd1; stroke-width: .22; }
 .hex { stroke: #fff; stroke-width: .18; }
@@ -278,38 +275,26 @@ function zones(sel) {
   shots.forEach(([x, y, m]) => { const k = zoneOf(x, y); z[k].n++; z[k].m += m; });
   return { shots, z };
 }
-/* full court, both players: A attacks the left basket, B the right. Shot coords: x 0-50 across, y = feet out from the rim. */
-function fullCourt(sa, sb) {
-  const L = 94, Wd = 50, RIM = 5.25, arcY = Math.sqrt(22.15 ** 2 - 22 ** 2);
-  const half = (side) => {  // lines for one end; side = +1 left basket, -1 right basket
-    const bx = side > 0 ? 0 : L, rx = side > 0 ? RIM : L - RIM, dir = side;
-    const keyX = side > 0 ? 0 : L - 19, ftX = bx + dir * 19, cx = bx + dir * (RIM + arcY);
-    const sweep = side > 0 ? 1 : 0;
-    return `<rect x="${keyX}" y="17" width="19" height="16"/>
-      <path d="M${ftX},19 A6,6 0 0 ${sweep} ${ftX},31"/>
-      <path d="M${rx},21 A4,4 0 0 ${sweep} ${rx},29"/>
-      <path d="M${bx},3 L${cx},3 A22.15,22.15 0 0 ${sweep} ${cx},47 L${bx},47"/>
-      <circle cx="${rx}" cy="25" r=".75"/><line x1="${bx + dir * 4}" y1="22" x2="${bx + dir * 4}" y2="28"/>`;
-  };
-  const dots = (shots, side, col) => {
-    const pos = ([x, y]) => side > 0 ? [RIM + y, x] : [L - RIM - y, Wd - x];
-    const miss = shots.filter(s => !s[2]).map(s => { const [px, py] = pos(s); return `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r=".32" fill="${col}" opacity=".38"/>`; }).join("");
-    const made = shots.filter(s => s[2]).map(s => { const [px, py] = pos(s); return `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r=".55" fill="${col}"/>`; }).join("");
-    return `<g>${miss}</g><g filter="url(#glow)">${made}</g><g>${made.replaceAll('r=".55"', 'r=".3" fill="#fff" fill-opacity=".9"').replaceAll(`fill="${col}"`, "")}</g>`;
-  };
-  return `<div class="fullcourt"><svg viewBox="-1 -1 96 52" role="img" aria-label="Every charted shot, both players">
-    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".55" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <radialGradient id="fcbg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#22141b"/><stop offset="1" stop-color="#0e0b10"/></radialGradient></defs>
-    <rect x="-1" y="-1" width="96" height="52" fill="url(#fcbg)"/>
-    <g class="fcl"><rect x="0" y="0" width="${L}" height="${Wd}"/><line x1="47" y1="0" x2="47" y2="50"/><circle cx="47" cy="25" r="6"/>${half(1)}${half(-1)}</g>
-    ${dots(sa, 1, "#c9d4f2")}${dots(sb, -1, "#ff6f8e")}</svg></div>`;
+/* half court, dots: made = solid, missed = faint ring. Shot coords: x 0-50 across, y = feet out from the rim (rim at top). */
+function halfCourt(shots, col) {
+  const top = -5.25, maxY = 31, arcY = Math.sqrt(22.15 ** 2 - 22 ** 2), ftY = 19 + top;
+  const keep = shots.filter(s => s[1] <= maxY);
+  const miss = keep.filter(s => !s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".42" fill="none" stroke="${col}" stroke-width=".14" opacity=".45"/>`).join("");
+  const made = keep.filter(s => s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.05" fill="${col}" opacity=".13"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".55" fill="${col}"/>`).join("");
+  return `<svg class="half" viewBox="-1 ${top - 1} 52 ${maxY - top + 2}" role="img" aria-label="Shot chart, ${shots.length} attempts">
+    <rect x="-1" y="${top - 1}" width="52" height="${maxY - top + 2}" fill="#fff"/>
+    <g class="hcl"><line x1="0" y1="${top}" x2="50" y2="${top}"/><line x1="0" y1="${top}" x2="0" y2="${maxY}"/><line x1="50" y1="${top}" x2="50" y2="${maxY}"/>
+      <rect x="17" y="${top}" width="16" height="19"/><path d="M19,${ftY} A6,6 0 0 0 31,${ftY}"/><path d="M21,0 A4,4 0 0 0 29,0"/>
+      <circle cx="25" cy="0" r=".75"/><line x1="22" y1="-1.25" x2="28" y2="-1.25"/>
+      <path d="M3,${top} L3,${arcY.toFixed(2)} A22.15,22.15 0 0 0 47,${arcY.toFixed(2)} L47,${top}"/></g>
+    ${miss}${made}</svg>`;
 }
 
 function shotSection() {
   const za = zones(A), zb = zones(B);
   const mk = z => z.shots.reduce((a, s) => a + s[2], 0);
-  const head = `<div class="fc-head"><span class="fa">${esc(tag(A))} · ${za.shots.length} shots · ${mk(za)} made</span>
-    <span class="fm">← glowing = made →</span><span class="fb">${esc(tag(B))} · ${zb.shots.length} shots · ${mk(zb)} made</span></div>`;
+  const one = (sel, zz, cls, col) => `<div><h3 class="${cls}">${esc(tag(sel))} <small>${zz.shots.length} shots · ${mk(zz)} made${zz.shots.length ? ` · ${fmt(100 * mk(zz) / zz.shots.length)} FG%` : ""}</small></h3>
+    ${zz.shots.length ? halfCourt(zz.shots, col) : `<p class="note">No shot locations for this season.</p>`}</div>`;
   const cell = (v, total) => v.n ? 100 * v.m / v.n : null;
   const rows = ZONES.map(([nm, avg], i) => {
     const a = za.z[i], b = zb.z[i], pa = cell(a), pb = cell(b);
@@ -318,8 +303,8 @@ function shotSection() {
     return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${a.m}/${a.n}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
       <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${b.m}/${b.n}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
-  return `${head}${fullCourt(za.shots, zb.shots)}
-    <p class="note" style="margin:6px 0 14px">${esc(tag(A))} shoots at the left basket, ${esc(tag(B))} at the right. Every charted attempt; missed shots are the small faint dots.</p>
+  return `<div class="charts">${one(A, za, "a", "#1b1517")}${one(B, zb, "b", "#ba0c2f")}</div>
+    <p class="note" style="margin:6px 0 14px">Every charted attempt. Solid dot = made, faint ring = missed.</p>
     <div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
     <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.</p>`;
