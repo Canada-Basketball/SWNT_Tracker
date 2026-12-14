@@ -15,7 +15,7 @@
   --bg: #ffffff; --ink: #1b1517; --muted: #6c6064; --line: #e4dcdd; --soft: #f6f2f2;
   --red: #ba0c2f; --deep: #7a0814; --head: #8e1024; --dark: #1b1517;
   --h1: #1f4e9c; --h2: #8fb3e0; --h3: #f4b6c0; --h4: #dc3048; --h5: #85091e;
-  --a: #1b1517; --b: #ba0c2f;
+  --a: #ba0c2f; --b: #1b1517;
   --display: "Saira Condensed", "Arial Narrow", sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -41,19 +41,21 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
 
 /* header band */
 .hero { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
-  background: var(--dark); color: #fff; border-radius: 16px; padding: 16px 20px; }
+  background: linear-gradient(90deg, #c8102e 0%, #8e1024 50%, var(--dark) 50%, #2a2124 100%); color: #fff; border-radius: 16px; padding: 16px 20px; }
+.hero .ph.a { background: #9e0b27; }
 .hero .ph { width: clamp(70px, 11vw, 130px); aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #2c2326; display: grid; place-items: end center; }
 .hero .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .hero .ph b { font: 800 40px var(--display); color: rgba(255,255,255,.5); align-self: center; }
 .hero .who { min-width: 0; }
 .hero .who.b { text-align: right; }
 .hero .kick { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ff8a9b; }
+.hero .who.a .kick { color: rgba(255,255,255,.78); }
 .hero h1 { font: 800 clamp(26px, 4.2vw, 50px)/.95 var(--display); text-transform: uppercase; margin: 4px 0 6px; letter-spacing: .01em; overflow-wrap: anywhere; }
 .hero .sub { font-size: 13px; opacity: .85; }
 .hero .who.b .lg { justify-content: flex-end; }
 .hero .lg { display: flex; align-items: center; gap: 8px; }
 .hero .lg img { width: 26px; height: 26px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
-.hero .vs { font: 800 34px var(--display); color: var(--red); text-align: center; }
+.hero .vs { font: 800 26px/1 var(--display); color: var(--ink); background: #fff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-content: center; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
 .hero .vs small { display: block; font: 500 10px var(--mono); letter-spacing: .1em; color: rgba(255,255,255,.6); }
 
 /* layout */
@@ -65,7 +67,24 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .sh span { font: 500 11.5px var(--body); color: var(--muted); text-align: right; }
 .note { font-size: 12px; color: var(--muted); }
 
-/* percentile butterfly */
+/* percentile comparison: nested bars, A (red) over B (black); bar length = percentile, value at the end */
+.nleg { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 700 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 8px; }
+.nleg i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.nrow { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f1ecec; }
+.nrow .lab { font: 600 12.5px var(--body); }
+.nrow .lab small { display: block; font: 400 10.5px var(--body); color: var(--muted); }
+.nbars { position: relative; }
+.nbars::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px dashed #d9d0d2; }
+.nb { position: relative; height: 15px; }
+.nb + .nb { margin-top: 2px; }
+.nb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; min-width: 2px; }
+.nb.a i { background: var(--a); } .nb.b i { background: var(--b); }
+.nb span { position: absolute; top: -1px; font: 500 12px/17px var(--mono); white-space: nowrap; padding-left: 6px; color: #9a8f92; }
+.nb span.in { padding: 0 6px 0 0; transform: translateX(-100%); color: rgba(255,255,255,.7); }
+.nb span.win { font-weight: 700; color: var(--ink); }
+.nb span.in.win { color: #fff; }
+.nb span em { font-style: normal; font-size: 10.5px; opacity: .8; }
+/* (old butterfly styles kept for reference) */
 .who-row { display: grid; grid-template-columns: 1fr 1fr; font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
 .who-row .b { text-align: right; color: var(--b); }
 .prow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 104px minmax(0, 1fr) 52px; align-items: center; gap: 8px; padding: 4px 0; }
@@ -119,7 +138,7 @@ td small { display: block; color: var(--muted); font: 400 11px var(--body); }
 .fglegend i { display: inline-block; width: 14px; height: 10px; margin-right: 1px; }
 td.better { font-weight: 700; }
 td.ca { color: var(--a); } td.cb { color: var(--b); }
-th.ca { background: #3a3033; } th.cb { background: var(--red); }
+th.ca { background: var(--red); } th.cb { background: #2c2326; }
 .trend svg { display: block; width: 100%; height: auto; }
 .trend .ax { font: 500 10px var(--mono); fill: var(--muted); }
 #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: #fff; font: 500 12px var(--body); padding: 6px 9px; border-radius: 6px; max-width: 260px; }
@@ -130,7 +149,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hero { grid-template-columns: auto minmax(0, 1fr) auto; background: linear-gradient(180deg, #c8102e 0%, #8e1024 50%, var(--dark) 50%, #2a2124 100%); row-gap: 32px; }
   .hero .vs { display: none; }
   .hero .ph.b, .hero .who.b { grid-row: 2; }
   .hero .who.b { grid-column: 2 / 4; grid-row: 2; text-align: left; } .hero .ph.b { grid-column: 1; grid-row: 2; }
@@ -205,18 +224,19 @@ function header(sel, side) {
       <div class="lg">${side === "a" && s.logo ? `<img src="${s.logo}" alt="">` : ""}<span class="sub">${esc(pr.team || s.team || "")} · ${esc(p.pos || "")}${cls ? " · " + esc(cls) : ""}</span>${side === "b" && s.logo ? `<img src="${s.logo}" alt="">` : ""}</div></div>` + (side === "b" ? ph : "");
 }
 
-function butterfly() {
+function nested() {
   const ma = A.p.profile[A.k].metrics, mb = B.p.profile[B.k].metrics;
+  const bar = (cls, v, p, win) => {
+    if (p == null) return `<div class="nb ${cls}"><span style="left:0">${v ?? "–"}</span></div>`;
+    const inside = p >= 78, w = Math.max(p, 1);
+    return `<div class="nb ${cls}" title="${p}th percentile"><i style="width:${w}%"></i><span class="${inside ? "in" : ""}${win ? " win" : ""}" style="left:${w}%">${v ?? "–"} <em>${p}th</em></span></div>`;
+  };
   const rows = ma.map(([key, label, va, pa], i) => {
     const [, , vb, pb] = mb[i] || [];
-    const wa = pa != null && (pb == null || pa > pb), wb = pb != null && (pa == null || pb > pa);
-    // A's track is mirrored: 100th percentile at the outer (left) edge, 0 next to the label
-    const ta = pa == null ? "" : `<i style="left:${100 - pa}%;right:0;background:${pVar(pa)}"></i><b style="left:${100 - pa}%;background:${pVar(pa)};color:${pInk(pa)}">${pa}</b>`;
-    const tb = pb == null ? "" : `<i style="left:0;width:${pb}%;background:${pVar(pb)}"></i><b style="left:${pb}%;background:${pVar(pb)};color:${pInk(pb)}">${pb}</b>`;
-    return `<div class="prow"><span class="v a num${wa ? " win" : ""}">${va ?? "–"}</span><div class="trk">${ta}</div>
-      <span class="lab" title="${esc(label)}">${esc(label)}</span><div class="trk">${tb}</div><span class="v b num${wb ? " win" : ""}">${vb ?? "–"}</span></div>`;
+    const wa = pa != null && pb != null && pa > pb, wb = pa != null && pb != null && pb > pa;
+    return `<div class="nrow"><div class="lab">${esc(label)}</div><div class="nbars">${bar("a", va, pa, wa)}${bar("b", vb, pb, wb)}</div></div>`;
   }).join("");
-  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span class="b">${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>${rows}`;
+  return `<div class="nleg"><span><i style="background:var(--a)"></i>${esc(tag(A))}</span><span><i style="background:var(--b)"></i>${esc(tag(B))}</span></div>${rows}`;
 }
 
 function radar() {
@@ -230,7 +250,7 @@ function radar() {
   const labels = sa.map(([nm], i) => { const [x, y] = pt(i, R + 22), anc = Math.abs(x - cx) < 5 ? "middle" : x > cx ? "start" : "end";
     return `<text x="${x}" y="${y + 4}" text-anchor="${anc}" font-family="IBM Plex Sans" font-weight="600" font-size="13" fill="#1b1517">${nm}</text>`; }).join("");
   return `<svg class="radar" viewBox="0 0 460 390" role="img" aria-label="Skill radar">${rings}${spokes}
-    ${poly(sb, "#ba0c2f", "rgba(186,12,47,.22)")}${poly(sa, "#1b1517", "rgba(27,21,23,.10)")}${labels}</svg>
+    ${poly(sb, "#1b1517", "rgba(27,21,23,.10)")}${poly(sa, "#ba0c2f", "rgba(186,12,47,.22)")}${labels}</svg>
     <div class="legend"><span><i style="background:var(--a)"></i>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span><i style="background:var(--b)"></i>${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>`;
 }
 
@@ -336,7 +356,7 @@ function shotSection() {
     return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${za.shots.length ? `${a.m}/${a.n}` : "–"}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
       <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${zb.shots.length ? `${b.m}/${b.n}` : "–"}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
-  return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#7d93d6" : "#2a55c4")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}</div>
+  return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#9aa3b5" : "#1b1517")}</div>
     <p class="note" style="margin:6px 0 14px">Solid dots = made, small grey specks = missed. Courts are shown only for seasons where ESPN located every shot (2025-26 on; earlier college seasons have locations for about a quarter of shots).</p>
     ${mixTable(za.shots.length || zb.shots.length)}
     ${za.shots.length || zb.shots.length ? `<div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
@@ -373,7 +393,7 @@ function formSection() {
     ${gs.map((g, i) => `<circle cx="${X(i)}" cy="${Y(g.pts)}" r="3.4" fill="${col}" data-tip="Game ${i + 1} · ${dfmt(g.d)} ${g.ha} ${esc(g.oppab || g.opp)} (${g.wl} ${g.sc}): ${g.pts} PTS, ${g.reb} REB, ${g.ast} AST, ${g.fgm}-${g.fga} FG, ${g.min} min"/>`).join("")}`;
   const sa = summarize(ga), sb = summarize(gb);
   const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game">${grid}${xt}
-    ${line(gb, "#ba0c2f", sb ? sb.ppg : 0)}${line(ga, "#1b1517", sa ? sa.ppg : 0)}
+    ${line(gb, "#1b1517", sb ? sb.ppg : 0)}${line(ga, "#ba0c2f", sa ? sa.ppg : 0)}
     <text class="ax" x="${L - 6}" y="${T - 4}" text-anchor="end">PTS</text></svg>`;
   const l5 = (sel, cls) => {
     const gs = gamesOf(sel), s = summarize(gs), f = summarize(gs.slice(0, 5));
@@ -395,10 +415,10 @@ function render() {
   fillPick("a", A); fillPick("b", B);
   const pa = A.p.profile[A.k], pb = B.p.profile[B.k];
   const q = [A, B].filter(s => !s.p.profile[s.k].qualified).map(s => s.p.name);
-  $("#out").innerHTML = `<section class="hero">${header(A, "a")}<div class="vs">VS<small>percentiles</small></div>${header(B, "b")}</section>
+  $("#out").innerHTML = `<section class="hero">${header(A, "a")}<div class="vs">VS</div>${header(B, "b")}</section>
     <div class="grid">
-      <section><div class="sh"><h2>Percentile comparison</h2><span>vs. same league, season and role group · 100 = best</span></div>
-        ${butterfly()}
+      <section><div class="sh"><h2>Percentile comparison</h2><span>bar = percentile vs peers · dashed = 50th · bold = better</span></div>
+        ${nested()}
         <p class="note">${esc(A.p.name)}: vs ${pa.peers} ${esc(pa.group)} (${seasonLabel(A.k)}). ${esc(B.p.name)}: vs ${pb.peers} ${esc(pb.group)} (${seasonLabel(B.k)}). Turnover % and fouls: fewer is better, so a high percentile means few.
         ${q.length ? `<br>${q.map(esc).join(" and ")} ${q.length > 1 ? "are" : "is"} below the playing-time cut so far; ranked anyway.` : ""}</p></section>
       <section><div class="sh"><h2>Skills</h2><span>average percentile of each skill's stats</span></div>${radar()}</section>
