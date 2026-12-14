@@ -103,6 +103,8 @@ td small { display: block; color: var(--muted); font: 400 11px var(--body); }
 .hcl rect, .hcl line, .hcl path, .hcl circle { fill: none; stroke: #cfc5c7; stroke-width: .2; }
 .charts svg.half { border: 1px solid var(--line); border-radius: 12px; }
 .charts svg.half.dark { border-color: #0e0b10; }
+.nochart { display: grid; place-content: center; text-align: center; aspect-ratio: 52 / 38.25; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font: 600 14px var(--body); padding: 16px; }
+.nochart small { display: block; font: 400 12px var(--body); margin-top: 6px; }
 .charts svg.half.dark .hcl * { stroke: rgba(255,255,255,.18); }
 /* shot charts */
 .court line, .court path, .court rect, .court circle.ln { fill: none; stroke: #d8cfd1; stroke-width: .22; }
@@ -272,8 +274,10 @@ function zoneOf(x, y) {
   if (Math.abs(x - 25) <= 8 && y <= 13.75) return 1;
   return 2;
 }
+// a season gets a court chart only when ESPN located (nearly) every shot; older college seasons are ~25% charted
+const fullChart = sel => { const m = (sel.p.shotmix || {})[sel.k]; return !!m && m.total > 0 && m.charted / m.total >= 0.95; };
 function zones(sel) {
-  const shots = (sel.p.shots || {})[sel.k] || [], z = ZONES.map(() => ({ n: 0, m: 0 }));
+  const shots = fullChart(sel) ? (sel.p.shots || {})[sel.k] || [] : [], z = ZONES.map(() => ({ n: 0, m: 0 }));
   shots.forEach(([x, y, m]) => { const k = zoneOf(x, y); z[k].n++; z[k].m += m; });
   return { shots, z };
 }
@@ -301,7 +305,7 @@ function halfCourt(shots, col) {
 }
 
 /* full-season shot mix: every play-by-play shot, by type (no location needed) */
-function mixTable() {
+function mixTable(zonesToo) {
   const ma = (A.p.shotmix || {})[A.k], mb = (B.p.shotmix || {})[B.k];
   if (!ma && !mb) return "";
   const kinds = [["rim", "At the rim (layups, dunks, tips)"], ["j2", "2-pt jumpers"], ["j3", "3-pointers"]];
@@ -315,30 +319,29 @@ function mixTable() {
   return `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">Shot mix · every shot of the season</h3>
     <div class="tbl" style="margin-bottom:16px"><table><thead><tr><th>Shot type</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
-    <h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">By zone · charted shots only</h3>`;
+    ${zonesToo ? `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">By zone</h3>` : ""}`;
 }
 
 function shotSection() {
   const za = zones(A), zb = zones(B);
   const mk = z => z.shots.reduce((a, s) => a + s[2], 0);
   const cov = sel => { const m = (sel.p.shotmix || {})[sel.k]; return m ? `${m.charted} of ${m.total} shots have a location (${m.games_charted} of ${m.games} games)` : ""; };
-  const one = (sel, zz, cls, col) => `<div><h3 class="${cls}">${esc(tag(sel))} <small>${zz.shots.length} charted · ${mk(zz)} made${zz.shots.length ? ` · ${fmt(100 * mk(zz) / zz.shots.length)} FG%` : ""}</small></h3>
-    <p class="note" style="margin:0 0 6px">${cov(sel)}</p>
-    ${zz.shots.length ? halfCourt(zz.shots, col) : `<p class="note">No shot locations for this season.</p>`}</div>`;
+  const one = (sel, zz, cls, col) => `<div><h3 class="${cls}">${esc(tag(sel))} <small>${zz.shots.length ? `${zz.shots.length} shots · ${mk(zz)} made · ${fmt(100 * mk(zz) / zz.shots.length)} FG%` : ""}</small></h3>
+    ${zz.shots.length ? halfCourt(zz.shots, col) : `<div class="nochart">No full shot chart for this season<small>${cov(sel) || "no shot locations"} · see the shot mix below, which counts every shot</small></div>`}</div>`;
   const cell = (v, total) => v.n ? 100 * v.m / v.n : null;
   const rows = ZONES.map(([nm, avg], i) => {
     const a = za.z[i], b = zb.z[i], pa = cell(a), pb = cell(b);
     const ba = pa != null && pb != null && pa > pb, bb = pa != null && pb != null && pb > pa;
     const share = (v, zz) => zz.shots.length ? fmt(100 * v.n / zz.shots.length, 0) + "%" : "–";
-    return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${a.m}/${a.n}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
-      <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${b.m}/${b.n}</td><td class="num">${share(b, zb)}</td></tr>`;
+    return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${za.shots.length ? `${a.m}/${a.n}` : "–"}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
+      <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${zb.shots.length ? `${b.m}/${b.n}` : "–"}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
   return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#7d93d6" : "#2a55c4")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}</div>
-    <p class="note" style="margin:6px 0 14px">Solid dots = made, small grey specks = missed. ESPN records shot locations for only some games (about a quarter of all D-I shots), so the courts show part of a season; the shot mix below counts every shot.</p>
-    ${mixTable()}
-    <div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
+    <p class="note" style="margin:6px 0 14px">Solid dots = made, small grey specks = missed. Courts are shown only for seasons where ESPN located every shot (2025-26 on; earlier college seasons have locations for about a quarter of shots).</p>
+    ${mixTable(za.shots.length || zb.shots.length)}
+    ${za.shots.length || zb.shots.length ? `<div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
-    <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.</p>`;
+    <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.${za.shots.length && zb.shots.length ? "" : " A season without a full chart shows –."}</p>` : ""}`;
 }
 
 /* ---- production vs good teams ---- */
@@ -403,7 +406,7 @@ function render() {
     <div class="grid one">
       <section><div class="sh"><h2>Grades</h2><span>arrow points to the higher grade</span></div>${grades()}</section>
       <section><div class="sh"><h2>Class vs level</h2><span>how experienced, against her peer group</span></div>${level()}</section>
-      <section><div class="sh"><h2>Shot charts</h2><span>every charted field-goal attempt, by zone</span></div>${shotSection()}</section>
+      <section><div class="sh"><h2>Shots</h2><span>where she shoots from and how well</span></div>${shotSection()}</section>
     </div>
     <div class="grid">
       <section><div class="sh"><h2>vs good teams</h2><span>does the production hold up against strong opponents?</span></div>${teamsSection()}</section>
