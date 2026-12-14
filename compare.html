@@ -279,12 +279,12 @@ function zones(sel) {
 }
 /* half court, dots: made shots glow, misses are small faint dots. Shot coords: x 0-50 across, y = feet out from the rim
    (rim at top). SHOT_THEME "light" = white court, "dark" = dark court. */
-const SHOT_THEME = "dark";
+const SHOT_THEME = "light";
 let glowId = 0;
 function halfCourt(shots, col) {
   const dark = SHOT_THEME === "dark", top = -5.25, maxY = 31, arcY = Math.sqrt(22.15 ** 2 - 22 ** 2), ftY = 19 + top, id = "g" + (++glowId);
   const keep = shots.filter(s => s[1] <= maxY);
-  const miss = keep.filter(s => !s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".17" fill="${dark ? "#9a8f94" : col}" opacity="${dark ? .55 : .3}"/>`).join("");
+  const miss = keep.filter(s => !s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".17" fill="${dark ? "#9a8f94" : "#a89da0"}" opacity="${dark ? .55 : .75}"/>`).join("");
   const pts = keep.filter(s => s[2]).map(([x, y]) => [x.toFixed(2), y.toFixed(2)]);
   // made: a small solid white dot with a faint, diffuse glow of the player's colour around it (no ring)
   const glow = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".75" fill="${col}"/>`).join("");
@@ -297,13 +297,33 @@ function halfCourt(shots, col) {
       <rect x="17" y="${top}" width="16" height="19"/><path d="M19,${ftY} A6,6 0 0 0 31,${ftY}"/><path d="M21,0 A4,4 0 0 0 29,0"/>
       <circle cx="25" cy="0" r=".75"/><line x1="22" y1="-1.25" x2="28" y2="-1.25"/>
       <path d="M3,${top} L3,${arcY.toFixed(2)} A22.15,22.15 0 0 0 47,${arcY.toFixed(2)} L47,${top}"/></g>
-    ${miss}<g filter="url(#${id})" opacity="${dark ? .55 : .3}">${glow}</g>${core}</svg>`;
+    ${miss}<g filter="url(#${id})" opacity="${dark ? .55 : .32}">${glow}</g>${core}</svg>`;
+}
+
+/* full-season shot mix: every play-by-play shot, by type (no location needed) */
+function mixTable() {
+  const ma = (A.p.shotmix || {})[A.k], mb = (B.p.shotmix || {})[B.k];
+  if (!ma && !mb) return "";
+  const kinds = [["rim", "At the rim (layups, dunks, tips)"], ["j2", "2-pt jumpers"], ["j3", "3-pointers"]];
+  const tot = m => m ? m.rim[1] + m.j2[1] + m.j3[1] : 0;
+  const pc = (m, k) => m && m[k][1] ? 100 * m[k][0] / m[k][1] : null;
+  const rows = kinds.map(([k, nm]) => { const a = pc(ma, k), b = pc(mb, k);
+    const ba = a != null && b != null && a > b, bb = a != null && b != null && b > a;
+    const sh = m => m && tot(m) ? fmt(100 * m[k][1] / tot(m), 0) + "%" : "–", fgs = m => m ? `${m[k][0]}/${m[k][1]}` : "–";
+    return `<tr><td>${nm}</td><td class="num">${sh(ma)}</td><td class="num">${fgs(ma)}</td><td class="num ca${ba ? " better" : ""}">${fmt(a)}</td>
+      <td class="num cb${bb ? " better" : ""}">${fmt(b)}</td><td class="num">${fgs(mb)}</td><td class="num">${sh(mb)}</td></tr>`; }).join("");
+  return `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">Shot mix · every shot of the season</h3>
+    <div class="tbl" style="margin-bottom:16px"><table><thead><tr><th>Shot type</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">By zone · charted shots only</h3>`;
 }
 
 function shotSection() {
   const za = zones(A), zb = zones(B);
   const mk = z => z.shots.reduce((a, s) => a + s[2], 0);
-  const one = (sel, zz, cls, col) => `<div><h3 class="${cls}">${esc(tag(sel))} <small>${zz.shots.length} shots · ${mk(zz)} made${zz.shots.length ? ` · ${fmt(100 * mk(zz) / zz.shots.length)} FG%` : ""}</small></h3>
+  const cov = sel => { const m = (sel.p.shotmix || {})[sel.k]; return m ? `${m.charted} of ${m.total} shots have a location (${m.games_charted} of ${m.games} games)` : ""; };
+  const one = (sel, zz, cls, col) => `<div><h3 class="${cls}">${esc(tag(sel))} <small>${zz.shots.length} charted · ${mk(zz)} made${zz.shots.length ? ` · ${fmt(100 * mk(zz) / zz.shots.length)} FG%` : ""}</small></h3>
+    <p class="note" style="margin:0 0 6px">${cov(sel)}</p>
     ${zz.shots.length ? halfCourt(zz.shots, col) : `<p class="note">No shot locations for this season.</p>`}</div>`;
   const cell = (v, total) => v.n ? 100 * v.m / v.n : null;
   const rows = ZONES.map(([nm, avg], i) => {
@@ -314,7 +334,8 @@ function shotSection() {
       <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${b.m}/${b.n}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
   return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#7d93d6" : "#2a55c4")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}</div>
-    <p class="note" style="margin:6px 0 14px">Every charted attempt. Bright dots = made, small grey specks = missed.</p>
+    <p class="note" style="margin:6px 0 14px">Solid dots = made, small grey specks = missed. ESPN records shot locations for only some games (about a quarter of all D-I shots), so the courts show part of a season; the shot mix below counts every shot.</p>
+    ${mixTable()}
     <div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
     <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.</p>`;

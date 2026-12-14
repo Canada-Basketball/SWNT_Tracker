@@ -11,6 +11,7 @@ import base64, io, json, re, sys, datetime as dt
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 import requests
 from PIL import Image
@@ -415,6 +416,18 @@ def compare_payload(payload, roster, offline, data_date):
     pbp = pd.concat([pd.read_parquet(RAW / f"{lg.lower()}_shots_{yr}.parquet").assign(skey=f"{lg}-{yr}")
                      for lg, yr, _ in allsrc], ignore_index=True)
     scout.add_pbp(prof, box_x, pbp)
+    # full-season shot mix from every play-by-play shot (ESPN has court locations for only about a quarter of
+    # shots, game by game), plus how many shots and games have a location
+    fg = pbp[~pbp.type_text.str.contains("Free", na=False) & pbp.athlete_id_1.isin(ids)].copy()
+    fg["cat"] = np.where(fg.score_value == 3, "j3", np.where(fg.type_text.str.contains("LayUp|Dunk|Tip", na=False), "rim", "j2"))
+    fg["made"] = fg.scoring_play.fillna(False).astype(bool)
+    fg["loc"] = fg.coordinate_x_raw.notna()
+    mix = {}
+    for (aid, skey), g in fg.groupby(["athlete_id_1", "skey"]):
+        d = {c: [int(g[g.cat == c].made.sum()), int((g.cat == c).sum())] for c in ("rim", "j2", "j3")}
+        d["charted"], d["total"] = int(g["loc"].sum()), len(g)
+        d["games_charted"], d["games"] = int(g[g["loc"]].game_id.nunique()), int(g.game_id.nunique())
+        mix.setdefault(int(aid), {})[skey] = d
     by_name = {p["name"]: p for p in roster}
     out, logos = [], {}
     for pl in payload["players"]:
@@ -430,7 +443,7 @@ def compare_payload(payload, roster, offline, data_date):
             u = s.get("logo")
             s["logo"] = (local_uri(Path(u[6:]), LOGO_W) if u.startswith("local:") else data_uri(u, LOGO_W)) if u else None
         out.append({**pl, "seasons": px["seasons"], "games": px["games"], "shots": px["shots"],
-                    "profile": prof.get(p["espn_id"], {})})
+                    "profile": prof.get(p["espn_id"], {}), "shotmix": mix.get(p["espn_id"], {})})
     print(f"  compare: {sum(len(p.get('profile') or {}) for p in out)} player-seasons with percentiles")
     return {**payload, "players": out}
 
