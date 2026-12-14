@@ -42,9 +42,9 @@ def season_label(league, season):
     return f"{season - 1}-{str(season)[2:]}" if league == "NCAA" else str(season)
 
 
-def fetch(offline):
+def fetch(offline, sources=None):
     RAW.mkdir(parents=True, exist_ok=True)
-    for league, season, tag in SOURCES:
+    for league, season, tag in sources or SOURCES:
         pre = league.lower()
         for kind, name in [("player_boxscores", "player_box"), ("shots", "shots")]:
             dest = RAW / f"{pre}_{name}_{season}.parquet"
@@ -58,9 +58,9 @@ def fetch(offline):
     espn_backfill.backfill(RAW / f"ncaa_player_box_{ncaa}.parquet", RAW / f"ncaa_shots_{ncaa}.parquet", ncaa)
 
 
-def load():
+def load(sources=None):
     box, shots = [], []
-    for league, season, _ in SOURCES:
+    for league, season, _ in sources or SOURCES:
         pre = league.lower()
         b = pd.read_parquet(RAW / f"{pre}_player_box_{season}.parquet")
         b["league"], b["skey"] = league, f"{league}-{season}"
@@ -148,11 +148,11 @@ CONF_SHORT = {"Atlantic Coast Conference": "ACC", "Southeastern Conference": "SE
 CLASS_RANK = {"Freshman": 1, "Sophomore": 2, "Junior": 3, "Senior": 4}
 
 
-def roster_classes():
+def roster_classes(sources=None):
     """{skey: {athlete_id: (rank, label)}}: NCAA class year and WNBA years of experience from ESPN's roster files,
     for the comparison page's "class vs level" table (ESPN rosters have almost no birth dates, so no ages)."""
     out = {}
-    for league, season, tag in SOURCES:
+    for league, season, tag in sources or SOURCES:
         try:
             r = requests.get(f"{REL}/{tag}_rosters/rosters_{season}.parquet", timeout=120)
             r.raise_for_status()
@@ -395,6 +395,46 @@ def site_text(html):
     return html
 
 
+# comparison page (preview): earlier seasons too, so a player can be compared with her own past seasons
+COMPARE_EXTRA = [("NCAA", y, "espn_womens_college_basketball") for y in range(2020, 2026)] + \
+                [("WNBA", y, "espn_wnba") for y in (2023, 2024, 2025)]
+
+
+def compare_payload(payload, roster, offline, data_date):
+    """The site's payload with each ESPN player's seasons, games, shots and percentile profiles redone over the
+    current seasons plus COMPARE_EXTRA (only for the comparison page; the main site keeps its own seasons)."""
+    allsrc = SOURCES + [x for x in COMPARE_EXTRA if x not in SOURCES]
+    try:
+        fetch(offline, allsrc)
+        box_x, shots_x = load(allsrc)
+    except Exception as e:  # noqa: BLE001 - fall back to the current seasons only
+        print(f"  compare: earlier seasons unavailable ({type(e).__name__}: {e}); current seasons only")
+        return payload
+    ids = [p["espn_id"] for p in roster if p.get("espn_id")]
+    prof = scout.profiles(box_x, ids, classes=roster_classes(allsrc))
+    pbp = pd.concat([pd.read_parquet(RAW / f"{lg.lower()}_shots_{yr}.parquet").assign(skey=f"{lg}-{yr}")
+                     for lg, yr, _ in allsrc], ignore_index=True)
+    scout.add_pbp(prof, box_x, pbp)
+    by_name = {p["name"]: p for p in roster}
+    out, logos = [], {}
+    for pl in payload["players"]:
+        p = by_name.get(pl["name"], {})
+        if not p.get("espn_id"):
+            out.append(pl)
+            continue
+        px = build_player(p, box_x, shots_x, data_date, logos)
+        if not px.get("covered"):
+            out.append(pl)
+            continue
+        for s in px["seasons"]:
+            u = s.get("logo")
+            s["logo"] = (local_uri(Path(u[6:]), LOGO_W) if u.startswith("local:") else data_uri(u, LOGO_W)) if u else None
+        out.append({**pl, "seasons": px["seasons"], "games": px["games"], "shots": px["shots"],
+                    "profile": prof.get(p["espn_id"], {})})
+    print(f"  compare: {sum(len(p.get('profile') or {}) for p in out)} player-seasons with percentiles")
+    return {**payload, "players": out}
+
+
 def main():
     offline = "--offline" in sys.argv
     print("fetching SportsDataverse releases..." if not offline else "using cached data")
@@ -516,7 +556,11 @@ def main():
             print(f"wrote {dest}")
     # player comparison (preview, not official yet): built only for local previews, never published to docs/
     if (ROOT / "compare.html").exists() and SITE != "canadians" and not PUBLIC:
-        page = (ROOT / "compare.html").read_text().replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))).replace(
+        cpay = compare_payload(payload, roster, offline, data_date)
+        tpl = (ROOT / "template.html").read_text()
+        chart = tpl[tpl.index("/* ---- shot chart"):tpl.index("/* ---- cards ---- */")]
+        page = (ROOT / "compare.html").read_text().replace("/*__SHOTCHART__*/", chart).replace(
+            "/*__DATA__*/null", json.dumps(cpay, separators=(",", ":"))).replace(
             "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
         (OUT.parent / "compare.html").write_text(page)
         print(f"wrote {OUT.parent / 'compare.html'} (preview, not published)")

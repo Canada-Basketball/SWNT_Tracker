@@ -99,6 +99,25 @@ tr.diff td .up { color: var(--a); } tr.diff td .dn { color: var(--b); }
 td.yt { font: 700 13px var(--mono); }
 td small { display: block; color: var(--muted); font: 400 11px var(--body); }
 
+/* shot charts */
+.court line, .court path, .court rect, .court circle.ln { fill: none; stroke: #d8cfd1; stroke-width: .22; }
+.hex { stroke: #fff; stroke-width: .18; }
+.hex:hover { stroke: var(--ink); stroke-width: .3; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.charts h3 { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+.charts h3.a { color: var(--a); } .charts h3.b { color: var(--b); }
+.charts h3 small { font: 500 11px var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: none; }
+.charts svg { display: block; width: 100%; height: auto; }
+.fglegend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 11.5px; color: var(--muted); margin: 8px 0 14px; }
+.fglegend i { display: inline-block; width: 14px; height: 10px; margin-right: 1px; }
+td.better { font-weight: 700; }
+td.ca { color: var(--a); } td.cb { color: var(--b); }
+th.ca { background: #3a3033; } th.cb { background: var(--red); }
+.trend svg { display: block; width: 100%; height: auto; }
+.trend .ax { font: 500 10px var(--mono); fill: var(--muted); }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: #fff; font: 500 12px var(--body); padding: 6px 9px; border-radius: 6px; max-width: 260px; }
+@media (max-width: 700px) { .charts { grid-template-columns: 1fr; } }
+
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); font: 500 11.5px var(--mono); color: var(--muted); }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
 
@@ -129,6 +148,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <div id="out"></div>
   <footer><span>Canada Basketball · SWNT · Data: ESPN via SportsDataverse</span><span id="built"></span></footer>
 </div>
+<div id="tip" hidden></div>
 <script>
 const DATA = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
@@ -139,6 +159,21 @@ const pVar = p => p == null ? "#d9d2d3" : `var(${p < 20 ? "--h1" : p < 40 ? "--h
 const pInk = p => p != null && (p < 20 || p >= 80) ? "#fff" : "var(--ink)";
 const seasonLabel = k => { const [lg, y] = k.split("-"); return lg === "NCAA" ? `${y - 1}-${String(y).slice(2)} NCAA` : `${y} ${lg}`; };
 const CLS = ["", "Fr.", "So.", "Jr.", "Sr."];
+const fmt = (v, d = 1) => v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(d);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dfmt = iso => { const [, m, d] = iso.split("-").map(Number); return `${MON[m - 1]} ${d}`; };
+
+/*__SHOTCHART__*/
+
+const gamesOf = sel => (sel.p.games || []).filter(g => g.s === sel.k);  // newest first
+const tag = sel => `${sel.p.name.split(" ").slice(-1)[0]} ${seasonLabel(sel.k).split(" ")[0]}`;
+function summarize(games) {
+  const n = games.length, sum = k => games.reduce((a, g) => a + (g[k] || 0), 0);
+  if (!n) return null;
+  const pct = (m, a) => sum(a) ? 100 * sum(m) / sum(a) : null, tsa = sum("fga") + 0.44 * sum("fta");
+  return { gp: n, mpg: sum("min") / n, ppg: sum("pts") / n, rpg: sum("reb") / n, apg: sum("ast") / n, tpg: sum("tov") / n,
+    fg: pct("fgm", "fga"), tp: pct("tpm", "tpa"), ft: pct("ftm", "fta"), ts: tsa ? 100 * sum("pts") / (2 * tsa) : null };
+}
 
 // every player-season with percentile numbers (NCAA and WNBA; overseas leagues have no league-wide data)
 const P = DATA.players.filter(p => p.profile && Object.keys(p.profile).length)
@@ -222,6 +257,87 @@ function level() {
     <p class="note">Class year from ESPN rosters (WNBA: years of experience). Level avg = average class of her peer group (1 = freshman … 4 = senior). Younger than = share of her peer group in a later year than her.</p>`;
 }
 
+/* ---- shot charts + zones ---- */
+const ZONES = [["At the rim", 58], ["Paint (non-rim)", 40], ["Midrange", 38], ["Corner 3", 33], ["Above-break 3", 33]];
+function zoneOf(x, y) {
+  const d = Math.hypot(x - 25, y);
+  if (Math.abs(x - 25) >= 22 && y <= AVG_CORNER_Y) return 3;
+  if (d > 22.15) return 4;
+  if (d < 4) return 0;
+  if (Math.abs(x - 25) <= 8 && y <= 13.75) return 1;
+  return 2;
+}
+function zones(sel) {
+  const shots = (sel.p.shots || {})[sel.k] || [], z = ZONES.map(() => ({ n: 0, m: 0 }));
+  shots.forEach(([x, y, m]) => { const k = zoneOf(x, y); z[k].n++; z[k].m += m; });
+  return { shots, z };
+}
+function shotSection() {
+  const za = zones(A), zb = zones(B);
+  const chart = (sel, zz, cls) => `<div><h3 class="${cls}">${esc(sel.p.name)} ${seasonLabel(sel.k).split(" ")[0]} <small>${zz.shots.length} FGA charted</small></h3>
+    ${zz.shots.length ? courtSVG(zz.shots, { r: 1.25, maxY: 30, interactive: true }) : `<p class="note">No shot locations for this season.</p>`}</div>`;
+  const legend = `<div class="fglegend"><span>Bigger hex = more attempts. Colour = FG% vs the average for that spot:</span>
+    <span>${FG_STEPS.map(([, , v]) => `<i style="background:var(${v})"></i>`).join("")}</span><span>15+ below → 15+ above</span></div>`;
+  const cell = (v, total) => v.n ? 100 * v.m / v.n : null;
+  const rows = ZONES.map(([nm, avg], i) => {
+    const a = za.z[i], b = zb.z[i], pa = cell(a), pb = cell(b);
+    const ba = pa != null && pb != null && pa > pb, bb = pa != null && pb != null && pb > pa;
+    const share = (v, zz) => zz.shots.length ? fmt(100 * v.n / zz.shots.length, 0) + "%" : "–";
+    return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${a.m}/${a.n}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
+      <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${b.m}/${b.n}</td><td class="num">${share(b, zb)}</td></tr>`;
+  }).join("");
+  return `<div class="charts">${chart(A, za, "a")}${chart(B, zb, "b")}</div>${legend}
+    <div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.</p>`;
+}
+
+/* ---- production vs good teams ---- */
+function teamsSection() {
+  const statRow = (label, x, cls) => !x ? `<tr><td class="${cls}">${label}</td><td colspan="8" style="color:var(--muted)">no games</td></tr>`
+    : `<tr><td class="${cls}">${label}</td><td class="num">${x.gp}</td><td class="num">${fmt(x.mpg)}</td><td class="num">${fmt(x.ppg)}</td><td class="num">${fmt(x.rpg)}</td>
+      <td class="num">${fmt(x.apg)}</td><td class="num">${fmt(x.fg)}</td><td class="num">${fmt(x.tp)}</td><td class="num">${fmt(x.ts)}</td></tr>`;
+  const block = (sel, cls) => {
+    const pr = sel.p.profile[sel.k], gs = gamesOf(sel), rk = pr.opp_rank || {}, top = pr.top || 50;
+    const good = gs.filter(g => (rk[g.d] ?? 999) <= top), rest = gs.filter(g => (rk[g.d] ?? 999) > top);
+    return `<tr class="diff"><td colspan="9" class="${cls}" style="font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em">${esc(sel.p.name)} · ${seasonLabel(sel.k)}${pr.avg_opp_rank ? ` · avg opponent rank ${pr.avg_opp_rank} of ${pr.n_teams}` : ""}</td></tr>
+      ${statRow(`vs top ${top}`, summarize(good), "")}${statRow("vs the rest", summarize(rest), "")}${statRow("Season", summarize(gs), "")}`;
+  };
+  return `<div class="tbl"><table><thead><tr><th>Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG%</th><th>3P%</th><th>TS%</th></tr></thead>
+    <tbody>${block(A, "a1")}${block(B, "b1")}</tbody></table></div>
+    <p class="note">Top teams = top 50 in our D-I ratings for that season (top 5 in the WNBA), from every game's score margin with home court, so it reflects how good the opponent actually was that year.</p>`;
+}
+
+/* ---- form trend ---- */
+function formSection() {
+  const ga = gamesOf(A).slice().reverse(), gb = gamesOf(B).slice().reverse();
+  const W = 640, H = 236, L = 34, R = 12, T = 20, Bm = 26, n = Math.max(ga.length, gb.length, 2);
+  const ymax = Math.max(10, ...ga.map(g => g.pts), ...gb.map(g => g.pts)) + 4;
+  const X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - Bm) * (1 - v / ymax);
+  const grid = [0, .25, .5, .75, 1].map(f => { const v = Math.round(ymax * f); return `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee6e7"/><text class="ax" x="${L - 6}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`; }).join("");
+  const xt = [...Array(n).keys()].filter(i => n <= 12 || i % Math.ceil(n / 10) === 0 || i === n - 1).map(i => `<text class="ax" x="${X(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`).join("");
+  const line = (gs, col, avg) => !gs.length ? "" : `<line x1="${L}" x2="${W - R}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="${col}" stroke-dasharray="4 4" opacity=".55"/>
+    <polyline points="${gs.map((g, i) => `${X(i)},${Y(g.pts)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+    ${gs.map((g, i) => `<circle cx="${X(i)}" cy="${Y(g.pts)}" r="3.4" fill="${col}" data-tip="Game ${i + 1} · ${dfmt(g.d)} ${g.ha} ${esc(g.oppab || g.opp)} (${g.wl} ${g.sc}): ${g.pts} PTS, ${g.reb} REB, ${g.ast} AST, ${g.fgm}-${g.fga} FG, ${g.min} min"/>`).join("")}`;
+  const sa = summarize(ga), sb = summarize(gb);
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game">${grid}${xt}
+    ${line(gb, "#ba0c2f", sb ? sb.ppg : 0)}${line(ga, "#1b1517", sa ? sa.ppg : 0)}
+    <text class="ax" x="${L - 6}" y="${T - 4}" text-anchor="end">PTS</text></svg>`;
+  const l5 = (sel, cls) => {
+    const gs = gamesOf(sel), s = summarize(gs), f = summarize(gs.slice(0, 5));
+    if (!s) return "";
+    const d = (a, b, dig = 1) => { const x = a - b; return Math.abs(x) < 0.05 ? "" : `<small style="color:${x > 0 ? "#1a7f37" : "var(--red)"}">${x > 0 ? "+" : ""}${fmt(x, dig)}</small>`; };
+    return `<tr><td class="${cls}">${esc(tag(sel))}<small>last 5 vs season</small></td>
+      <td class="num">${fmt(f.ppg)} ${d(f.ppg, s.ppg)}</td><td class="num">${fmt(f.rpg)} ${d(f.rpg, s.rpg)}</td><td class="num">${fmt(f.apg)} ${d(f.apg, s.apg)}</td>
+      <td class="num">${fmt(f.ts)} ${f.ts != null && s.ts != null ? d(f.ts, s.ts) : ""}</td><td class="num">${fmt(f.mpg)} ${d(f.mpg, s.mpg)}</td></tr>`;
+  };
+  return `<div class="trend">${svg}</div>
+    <div class="legend"><span><i style="background:var(--a)"></i>${esc(tag(A))}</span><span><i style="background:var(--b)"></i>${esc(tag(B))}</span><span style="color:var(--muted);font-weight:500">dashed = season average</span></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>Last 5 games</th><th>PTS</th><th>REB</th><th>AST</th><th>TS%</th><th>MIN</th></tr></thead>
+    <tbody>${l5(A, "a1")}${l5(B, "b1")}</tbody></table></div>
+    <p class="note">Points in each game of the season, in order (x-axis = game number). Small numbers = change from her season average (last season's view shows that season's last 5).</p>`;
+}
+
 function render() {
   if (!A || !B) { $("#out").innerHTML = `<p class="empty">Not enough NCAA or WNBA seasons to compare yet.</p>`; return; }
   fillPick("a", A); fillPick("b", B);
@@ -238,6 +354,11 @@ function render() {
     <div class="grid one">
       <section><div class="sh"><h2>Grades</h2><span>arrow points to the higher grade</span></div>${grades()}</section>
       <section><div class="sh"><h2>Class vs level</h2><span>how experienced, against her peer group</span></div>${level()}</section>
+      <section><div class="sh"><h2>Shot charts</h2><span>every charted field-goal attempt, by zone</span></div>${shotSection()}</section>
+    </div>
+    <div class="grid">
+      <section><div class="sh"><h2>vs good teams</h2><span>does the production hold up against strong opponents?</span></div>${teamsSection()}</section>
+      <section><div class="sh"><h2>Form</h2><span>points by game, with the last 5 games against the season</span></div>${formSection()}</section>
     </div>`;
   history.replaceState(null, "", `#${A.p.slug}@${A.k}/${B.p.slug}@${B.k}`);
 }
@@ -257,6 +378,13 @@ for (const w of ["a", "b"]) {
   $("#s" + w).addEventListener("change", e => { (w === "a" ? A : B).k = e.target.value; render(); });
 }
 $("#swap").addEventListener("click", () => { [A, B] = [B, A]; render(); });
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest?.("[data-tip]"), tip = $("#tip");
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
 $("#built").textContent = `Data through ${DATA.data_through} · built ${DATA.built}`;
 fromHash();
 </script>
