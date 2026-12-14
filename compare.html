@@ -87,7 +87,19 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .nb span.win { font-weight: 700; color: var(--ink); }
 .nb span.in.win { color: #fff; }
 .nb span em { font-style: normal; font-size: 10.5px; opacity: .8; }
-/* (old butterfly styles kept for reference) */
+/* needles: the better side per row — value in a pill of the player's colour, the other side faded, arrow by the stat */
+.prow .v { padding: 2px 6px; border-radius: 6px; justify-self: start; }
+.prow .v.b { justify-self: end; }
+.prow.wa .v.a { background: var(--a); color: #fff; font-weight: 700; }
+.prow.wb .v.b { background: var(--b); color: #fff; font-weight: 700; }
+.prow.wa .tb, .prow.wa .v.b, .prow.wb .ta, .prow.wb .v.a { opacity: .35; }
+.prow .lab .ar { font-style: normal; font-size: 10px; margin: 0 5px; }
+.prow .lab .ar.a { color: var(--a); } .prow .lab .ar.b { color: var(--b); }
+.prow.wa .lab, .prow.wb .lab { font-weight: 700; }
+.tally { display: flex; justify-content: space-between; font: 500 12px var(--body); color: var(--muted); margin: -2px 0 6px; }
+.tally b { font: 700 15px var(--mono); }
+.tally .a b { color: var(--a); } .tally .b b { color: var(--b); }
+
 .who-row { display: grid; grid-template-columns: 1fr 1fr; font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
 .who-row span:first-child { color: var(--a); }
 .who-row .b { text-align: right; color: var(--b); }
@@ -95,7 +107,7 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .prow .v { font: 500 12.5px var(--mono); }
 .prow .v.a { text-align: left; } .prow .v.b { text-align: right; }
 .prow .v.win { font-weight: 700; color: var(--ink); }
-.prow .v:not(.win) { color: var(--muted); }
+.prow .v { color: var(--ink); }
 .prow .lab { text-align: center; font: 600 12px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trk { position: relative; height: 22px; }
 .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: #efe9ea; border-radius: 2px; }
@@ -230,16 +242,21 @@ function header(sel, side) {
 
 function butterfly() {
   const ma = A.p.profile[A.k].metrics, mb = B.p.profile[B.k].metrics;
+  let na = 0, nb = 0;
   const rows = ma.map(([key, label, va, pa], i) => {
     const [, , vb, pb] = mb[i] || [];
-    const wa = pa != null && (pb == null || pa > pb), wb = pb != null && (pa == null || pb > pa);
+    const wa = pa != null && pb != null && pa > pb, wb = pa != null && pb != null && pb > pa;
+    na += wa; nb += wb;
     // A's track is mirrored: 100th percentile at the outer (left) edge, 0 next to the label
     const ta = pa == null ? "" : `<i style="left:${100 - pa}%;right:0;background:${pVar(pa)}"></i><b style="left:${100 - pa}%;background:${pVar(pa)};color:${pInk(pa)}">${pa}</b>`;
     const tb = pb == null ? "" : `<i style="left:0;width:${pb}%;background:${pVar(pb)}"></i><b style="left:${pb}%;background:${pVar(pb)};color:${pInk(pb)}">${pb}</b>`;
-    return `<div class="prow"><span class="v a num${wa ? " win" : ""}">${va ?? "–"}</span><div class="trk">${ta}</div>
-      <span class="lab" title="${esc(label)}">${esc(label)}</span><div class="trk">${tb}</div><span class="v b num${wb ? " win" : ""}">${vb ?? "–"}</span></div>`;
+    const lab = `${wa ? '<i class="ar a">◀</i>' : ""}${esc(label)}${wb ? '<i class="ar b">▶</i>' : ""}`;
+    return `<div class="prow${wa ? " wa" : wb ? " wb" : ""}"><span class="v a num">${va ?? "–"}</span><div class="trk ta">${ta}</div>
+      <span class="lab" title="${esc(label)}">${lab}</span><div class="trk tb">${tb}</div><span class="v b num">${vb ?? "–"}</span></div>`;
   }).join("");
-  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span class="b">${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>${rows}`;
+  const n = ma.length;
+  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span class="b">${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>
+    <div class="tally"><span class="a"><b>${na}</b> of ${n} better</span><span class="b"><b>${nb}</b> of ${n} better</span></div>${rows}`;
 }
 
 function nested() {
@@ -433,7 +450,7 @@ function render() {
   const q = [A, B].filter(s => !s.p.profile[s.k].qualified).map(s => s.p.name);
   $("#out").innerHTML = `<section class="hero">${header(A, "a")}<div class="vs">VS</div>${header(B, "b")}</section>
     <div class="grid">
-      <section><div class="sh"><h2>Percentile comparison</h2><span>${pctView === "nested" ? "bar = percentile vs peers · dashed = 50th · bold = better" : "needle = percentile vs peers (100 = best) · bold = better"}</span></div>
+      <section><div class="sh"><h2>Percentile comparison</h2><span>${pctView === "nested" ? "bar = percentile vs peers · dashed = 50th · bold = better" : "needle = percentile vs peers (100 = best) · filled value + arrow = better"}</span></div>
         <div class="pv" role="group" aria-label="Chart style"><button data-pv="nested" aria-pressed="${pctView === "nested"}">Nested bars</button><button data-pv="needles" aria-pressed="${pctView === "needles"}">Needles</button></div>
         ${pctView === "nested" ? nested() : butterfly()}
         <p class="note">${esc(A.p.name)}: vs ${pa.peers} ${esc(pa.group)} (${seasonLabel(A.k)}). ${esc(B.p.name)}: vs ${pb.peers} ${esc(pb.group)} (${seasonLabel(B.k)}). Turnover % and fouls: fewer is better, so a high percentile means few.
