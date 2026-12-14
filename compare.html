@@ -68,6 +68,9 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .note { font-size: 12px; color: var(--muted); }
 
 /* percentile comparison: nested bars, A (red) over B (black); bar length = percentile, value at the end */
+.pv { display: inline-flex; gap: 0; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.pv button { font: 600 12.5px var(--body); padding: 6px 14px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.pv button[aria-pressed=true] { background: var(--ink); color: #fff; }
 .nleg { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 700 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 8px; }
 .nleg i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .nrow { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f1ecec; }
@@ -86,6 +89,7 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .nb span em { font-style: normal; font-size: 10.5px; opacity: .8; }
 /* (old butterfly styles kept for reference) */
 .who-row { display: grid; grid-template-columns: 1fr 1fr; font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.who-row span:first-child { color: var(--a); }
 .who-row .b { text-align: right; color: var(--b); }
 .prow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 104px minmax(0, 1fr) 52px; align-items: center; gap: 8px; padding: 4px 0; }
 .prow .v { font: 500 12.5px var(--mono); }
@@ -206,7 +210,7 @@ const P = DATA.players.filter(p => p.profile && Object.keys(p.profile).length)
   .map(p => ({ ...p, slug: slug(p.name), keys: Object.keys(p.profile).sort((a, b) => (b.split("-")[1] - a.split("-")[1]) || a.localeCompare(b)) }))
   .sort((a, b) => a.name.localeCompare(b.name));
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
-let A = null, B = null;  // { p, k }
+let A = null, B = null, pctView = "nested";  // { p, k }
 
 function fillPick(which, sel) {
   const ps = $("#p" + which), ss = $("#s" + which);
@@ -222,6 +226,20 @@ function header(sel, side) {
     <div class="who ${side}"><div class="kick">${seasonLabel(k)} · ${pr.gp} GP · ${pr.mpg} MPG</div>
       <h1>${esc(p.name)}</h1>
       <div class="lg">${side === "a" && s.logo ? `<img src="${s.logo}" alt="">` : ""}<span class="sub">${esc(pr.team || s.team || "")} · ${esc(p.pos || "")}${cls ? " · " + esc(cls) : ""}</span>${side === "b" && s.logo ? `<img src="${s.logo}" alt="">` : ""}</div></div>` + (side === "b" ? ph : "");
+}
+
+function butterfly() {
+  const ma = A.p.profile[A.k].metrics, mb = B.p.profile[B.k].metrics;
+  const rows = ma.map(([key, label, va, pa], i) => {
+    const [, , vb, pb] = mb[i] || [];
+    const wa = pa != null && (pb == null || pa > pb), wb = pb != null && (pa == null || pb > pa);
+    // A's track is mirrored: 100th percentile at the outer (left) edge, 0 next to the label
+    const ta = pa == null ? "" : `<i style="left:${100 - pa}%;right:0;background:${pVar(pa)}"></i><b style="left:${100 - pa}%;background:${pVar(pa)};color:${pInk(pa)}">${pa}</b>`;
+    const tb = pb == null ? "" : `<i style="left:0;width:${pb}%;background:${pVar(pb)}"></i><b style="left:${pb}%;background:${pVar(pb)};color:${pInk(pb)}">${pb}</b>`;
+    return `<div class="prow"><span class="v a num${wa ? " win" : ""}">${va ?? "–"}</span><div class="trk">${ta}</div>
+      <span class="lab" title="${esc(label)}">${esc(label)}</span><div class="trk">${tb}</div><span class="v b num${wb ? " win" : ""}">${vb ?? "–"}</span></div>`;
+  }).join("");
+  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span class="b">${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>${rows}`;
 }
 
 function nested() {
@@ -339,7 +357,7 @@ function mixTable(zonesToo) {
   return `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">Shot mix · every shot of the season</h3>
     <div class="tbl" style="margin-bottom:16px"><table><thead><tr><th>Shot type</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
-    ${zonesToo ? `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">By zone</h3>` : ""}`;
+    ${zonesToo ? `<h3 style="font:700 15px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px">By zone <small style="font:500 11px var(--body);text-transform:none;letter-spacing:0;color:var(--muted)">seasons where ESPN located every shot (2025-26 on)</small></h3>` : ""}`;
 }
 
 function shotSection() {
@@ -356,9 +374,7 @@ function shotSection() {
     return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${za.shots.length ? `${a.m}/${a.n}` : "–"}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
       <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${zb.shots.length ? `${b.m}/${b.n}` : "–"}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
-  return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#9aa3b5" : "#1b1517")}</div>
-    <p class="note" style="margin:6px 0 14px">Solid dots = made, small grey specks = missed. Courts are shown only for seasons where ESPN located every shot (2025-26 on; earlier college seasons have locations for about a quarter of shots).</p>
-    ${mixTable(za.shots.length || zb.shots.length)}
+  return `${mixTable(za.shots.length || zb.shots.length)}
     ${za.shots.length || zb.shots.length ? `<div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
     <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.${za.shots.length && zb.shots.length ? "" : " A season without a full chart shows –."}</p>` : ""}`;
@@ -417,8 +433,9 @@ function render() {
   const q = [A, B].filter(s => !s.p.profile[s.k].qualified).map(s => s.p.name);
   $("#out").innerHTML = `<section class="hero">${header(A, "a")}<div class="vs">VS</div>${header(B, "b")}</section>
     <div class="grid">
-      <section><div class="sh"><h2>Percentile comparison</h2><span>bar = percentile vs peers · dashed = 50th · bold = better</span></div>
-        ${nested()}
+      <section><div class="sh"><h2>Percentile comparison</h2><span>${pctView === "nested" ? "bar = percentile vs peers · dashed = 50th · bold = better" : "needle = percentile vs peers (100 = best) · bold = better"}</span></div>
+        <div class="pv" role="group" aria-label="Chart style"><button data-pv="nested" aria-pressed="${pctView === "nested"}">Nested bars</button><button data-pv="needles" aria-pressed="${pctView === "needles"}">Needles</button></div>
+        ${pctView === "nested" ? nested() : butterfly()}
         <p class="note">${esc(A.p.name)}: vs ${pa.peers} ${esc(pa.group)} (${seasonLabel(A.k)}). ${esc(B.p.name)}: vs ${pb.peers} ${esc(pb.group)} (${seasonLabel(B.k)}). Turnover % and fouls: fewer is better, so a high percentile means few.
         ${q.length ? `<br>${q.map(esc).join(" and ")} ${q.length > 1 ? "are" : "is"} below the playing-time cut so far; ranked anyway.` : ""}</p></section>
       <section><div class="sh"><h2>Skills</h2><span>average percentile of each skill's stats</span></div>${radar()}</section>
@@ -426,7 +443,7 @@ function render() {
     <div class="grid one">
       <section><div class="sh"><h2>Grades</h2><span>arrow points to the higher grade</span></div>${grades()}</section>
       <section><div class="sh"><h2>Class vs level</h2><span>how experienced, against her peer group</span></div>${level()}</section>
-      <section><div class="sh"><h2>Shots</h2><span>where she shoots from and how well</span></div>${shotSection()}</section>
+      <section><div class="sh"><h2>Shots</h2><span>shot mix and efficiency</span></div>${shotSection()}</section>
     </div>
     <div class="grid">
       <section><div class="sh"><h2>vs good teams</h2><span>does the production hold up against strong opponents?</span></div>${teamsSection()}</section>
@@ -450,6 +467,7 @@ for (const w of ["a", "b"]) {
   $("#s" + w).addEventListener("change", e => { (w === "a" ? A : B).k = e.target.value; render(); });
 }
 $("#swap").addEventListener("click", () => { [A, B] = [B, A]; render(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (b) { pctView = b.dataset.pv; render(); } });
 document.addEventListener("mousemove", e => {
   const t = e.target.closest?.("[data-tip]"), tip = $("#tip");
   if (!t) { tip.hidden = true; return; }
