@@ -145,6 +145,33 @@ CONF_SHORT = {"Atlantic Coast Conference": "ACC", "Southeastern Conference": "SE
               "Mid-Eastern Athletic Conference": "MEAC", "Coastal Athletic Association": "CAA"}
 
 
+CLASS_RANK = {"Freshman": 1, "Sophomore": 2, "Junior": 3, "Senior": 4}
+
+
+def roster_classes():
+    """{skey: {athlete_id: (rank, label)}}: NCAA class year and WNBA years of experience from ESPN's roster files,
+    for the comparison page's "class vs level" table (ESPN rosters have almost no birth dates, so no ages)."""
+    out = {}
+    for league, season, tag in SOURCES:
+        try:
+            r = requests.get(f"{REL}/{tag}_rosters/rosters_{season}.parquet", timeout=120)
+            r.raise_for_status()
+            df = pd.read_parquet(io.BytesIO(r.content))
+        except Exception as e:  # noqa: BLE001 - the comparison just leaves class out
+            print(f"  classes: {league} {season} rosters unavailable ({type(e).__name__})")
+            continue
+        m = {}
+        for row in df.itertuples():
+            aid = int(float(row.athlete_id))
+            if league == "NCAA" and row.experience_display_value in CLASS_RANK:
+                m[aid] = (CLASS_RANK[row.experience_display_value], row.experience_display_value)
+            elif league == "WNBA" and str(row.experience_years).isdigit():
+                y = int(row.experience_years)
+                m[aid] = (y, "Rookie" if y == 0 else f"{y} yr{'s' if y > 1 else ''} exp")
+        out[f"{league}-{season}"] = m
+    return out
+
+
 def conferences():
     """D-I team id -> conference, from ESPN's conference list. ESPN lists only 25 conferences (all of the
     Power conferences in full); other teams have no conference here and count as "other conferences".
@@ -447,7 +474,7 @@ def main():
             pl["photo"] = data_uri("https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/"
                                    f"{p['photo_espn_id']}.png", PHOTO_W)
     # scouting-report numbers (percentiles vs league peers, skills, similar players) for NCAA/WNBA seasons
-    prof = scout.profiles(box, [p["espn_id"] for p in roster if p.get("espn_id")])
+    prof = scout.profiles(box, [p["espn_id"] for p in roster if p.get("espn_id")], classes=roster_classes())
     # play-by-play: ESPN's shot events incl. free throws (unfiltered), for creation, quarters, clutch and schedule
     pbp = pd.concat([pd.read_parquet(RAW / f"{lg.lower()}_shots_{yr}.parquet").assign(skey=f"{lg}-{yr}")
                      for lg, yr, _ in SOURCES], ignore_index=True)
@@ -487,6 +514,12 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page)
             print(f"wrote {dest}")
+    # player comparison (preview, not official yet): built only for local previews, never published to docs/
+    if (ROOT / "compare.html").exists() and SITE != "canadians" and not PUBLIC:
+        page = (ROOT / "compare.html").read_text().replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))).replace(
+            "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
+        (OUT.parent / "compare.html").write_text(page)
+        print(f"wrote {OUT.parent / 'compare.html'} (preview, not published)")
     out = OUT.parent / "canadians" / "index.html" if SITE == "canadians" else OUT
     if PUBLIC:  # same content as the private build, written to docs/ for GitHub Pages
         out = ROOT / "docs" / ("canadians/" if SITE == "canadians" else "") / "index.html"

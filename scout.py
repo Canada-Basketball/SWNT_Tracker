@@ -99,8 +99,10 @@ def pct_rank(series, v, higher):
     return int(round(100 * (r if higher else 1 - r)))
 
 
-def profiles(box, ids):
-    """{espn_id: {skey: profile}} for the given ESPN athlete ids."""
+def profiles(box, ids, classes=None):
+    """{espn_id: {skey: profile}} for the given ESPN athlete ids. classes: {skey: {athlete_id: (rank, label)}}
+    from the ESPN rosters (NCAA class year, WNBA years of experience), for the "class vs level" comparison."""
+    classes = classes or {}
     t = season_table(box)
     out = {}
     for skey in t.skey.unique():
@@ -134,7 +136,18 @@ def profiles(box, ids):
                                 "mpg": round(float(q.mpg), 1), "ppg": round(float(q.ppg), 1), "rpg": round(float(q.rpg), 1),
                                 "apg": round(float(q.apg), 1), "ts": None if pd.isna(q.ts) else round(float(q.ts), 1),
                                 "match": int(round(100 - float(d[i])))})
+            # class vs level: her class (year) and the share of her peer group in a later year than her
+            cl = classes.get(skey, {})
+            mine_cl = cl.get(int(r.athlete_id))
+            peer_cl = [cl[int(a)][0] for a in peers.athlete_id if int(a) in cl]
+            level = None
+            if mine_cl and peer_cl:
+                level = {"cls": mine_cl[1], "avg": round(sum(peer_cl) / len(peer_cl), 2), "rank": mine_cl[0],
+                         "younger_than": int(round(100 * sum(c > mine_cl[0] for c in peer_cl) / len(peer_cl))),
+                         "same": int(round(100 * sum(c == mine_cl[0] for c in peer_cl) / len(peer_cl)))}
             out.setdefault(int(r.athlete_id), {})[skey] = {
+                "gp": int(r.gp), "mpg": round(float(r.mpg), 1), "ppg": round(float(r.ppg), 1),
+                "rpg": round(float(r.rpg), 1), "apg": round(float(r.apg), 1), "team": r.team, "level": level,
                 "peers": int(len(peers)), "league": skey.split("-")[0], "group": "guards and wings" if r.group == "G" else "bigs (forwards and centres)",
                 "role": "G" if r.group == "G" else "F",
                 "min_gp": need, "min_mpg": MIN_MPG, "qualified": bool(r.mpg >= MIN_MPG and r.gp >= need),
