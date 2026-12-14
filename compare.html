@@ -279,25 +279,25 @@ function zones(sel) {
 }
 /* half court, dots: made shots glow, misses are small faint dots. Shot coords: x 0-50 across, y = feet out from the rim
    (rim at top). SHOT_THEME "light" = white court, "dark" = dark court. */
-const SHOT_THEME = "light";
+const SHOT_THEME = "dark";
 let glowId = 0;
 function halfCourt(shots, col) {
   const dark = SHOT_THEME === "dark", top = -5.25, maxY = 31, arcY = Math.sqrt(22.15 ** 2 - 22 ** 2), ftY = 19 + top, id = "g" + (++glowId);
   const keep = shots.filter(s => s[1] <= maxY);
-  const miss = keep.filter(s => !s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".3" fill="${col}" opacity="${dark ? .45 : .3}"/>`).join("");
+  const miss = keep.filter(s => !s[2]).map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".17" fill="${dark ? "#9a8f94" : col}" opacity="${dark ? .55 : .3}"/>`).join("");
   const pts = keep.filter(s => s[2]).map(([x, y]) => [x.toFixed(2), y.toFixed(2)]);
-  const glow = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".62" fill="${col}"/>`).join("");
-  const core = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".26" fill="#fff" opacity="${dark ? .95 : .85}"/>`).join("");
+  // made: a small solid white dot with a faint, diffuse glow of the player's colour around it (no ring)
+  const glow = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".75" fill="${col}"/>`).join("");
+  const core = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".33" fill="${dark ? "#fff" : col}"/>`).join("");
   return `<svg class="half ${dark ? "dark" : ""}" viewBox="-1 ${top - 1} 52 ${maxY - top + 2}" role="img" aria-label="Shot chart, ${shots.length} attempts">
-    <defs><filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${dark ? .6 : .45}" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <defs><filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".55"/></filter>
       <radialGradient id="${id}bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#24161d"/><stop offset="1" stop-color="#0e0b10"/></radialGradient></defs>
     <rect x="-1" y="${top - 1}" width="52" height="${maxY - top + 2}" fill="${dark ? `url(#${id}bg)` : "#fff"}"/>
     <g class="hcl"><line x1="0" y1="${top}" x2="50" y2="${top}"/><line x1="0" y1="${top}" x2="0" y2="${maxY}"/><line x1="50" y1="${top}" x2="50" y2="${maxY}"/>
       <rect x="17" y="${top}" width="16" height="19"/><path d="M19,${ftY} A6,6 0 0 0 31,${ftY}"/><path d="M21,0 A4,4 0 0 0 29,0"/>
       <circle cx="25" cy="0" r=".75"/><line x1="22" y1="-1.25" x2="28" y2="-1.25"/>
       <path d="M3,${top} L3,${arcY.toFixed(2)} A22.15,22.15 0 0 0 47,${arcY.toFixed(2)} L47,${top}"/></g>
-    ${miss}<g filter="url(#${id})">${glow}</g>${core}</svg>`;
+    ${miss}<g filter="url(#${id})" opacity="${dark ? .55 : .3}">${glow}</g>${core}</svg>`;
 }
 
 function shotSection() {
@@ -313,8 +313,8 @@ function shotSection() {
     return `<tr><td>${nm}</td><td class="num">${share(a, za)}</td><td class="num">${a.m}/${a.n}</td><td class="num ca${ba ? " better" : ""}">${fmt(pa)}</td>
       <td class="num">${avg}%</td><td class="num cb${bb ? " better" : ""}">${fmt(pb)}</td><td class="num">${b.m}/${b.n}</td><td class="num">${share(b, zb)}</td></tr>`;
   }).join("");
-  return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#b9c8f2" : "#2a55c4")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#ff6f8e" : "#d81b3f")}</div>
-    <p class="note" style="margin:6px 0 14px">Every charted attempt. Glowing = made, small faint dot = missed.</p>
+  return `<div class="charts">${one(A, za, "a", SHOT_THEME === "dark" ? "#7d93d6" : "#2a55c4")}${one(B, zb, "b", SHOT_THEME === "dark" ? "#c8466a" : "#d81b3f")}</div>
+    <p class="note" style="margin:6px 0 14px">Every charted attempt. Bright dots = made, small grey specks = missed.</p>
     <div class="tbl"><table><thead><tr><th>Zone</th><th class="ca">Share</th><th class="ca">FG</th><th class="ca">FG%</th><th>Avg</th><th class="cb">FG%</th><th class="cb">FG</th><th class="cb">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
     <p class="note">Left columns: ${esc(tag(A))}. Right columns: ${esc(tag(B))}. Share = part of her shots taken from that zone. Avg = typical FG% from that zone.</p>`;
