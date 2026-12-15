@@ -110,6 +110,11 @@ th:first-child { text-align: left; }
 td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
 td:first-child { text-align: left; font-weight: 600; }
 td.a1 { color: var(--a); } td.b1 { color: var(--b); }
+table.gr th { padding: 6px 4px; font-size: 10px; letter-spacing: .06em; }
+table.gr td { padding: 6px 4px; }
+table.gr td:first-child { font-size: 12px; white-space: normal; }
+table.gr td .g { min-width: 34px; padding: 4px 6px; font-size: 13px; }
+table.gr tr.diff td { padding: 3px 4px; font-size: 11px; }
 td .g { display: inline-block; min-width: 40px; padding: 5px 8px; border-radius: 6px; font: 700 14px var(--mono); }
 tr.diff td { background: var(--soft); font: 600 12px var(--mono); color: var(--muted); padding: 5px 8px; }
 tr.diff td .up { color: var(--a); } tr.diff td .dn { color: var(--b); }
@@ -262,12 +267,13 @@ function radar() {
 
 function grades() {
   const pa = A.p.profile[A.k], pb = B.p.profile[B.k];
+  const SH = { Scoring: "SCR", Efficiency: "EFF", Shooting: "SHT", Playmaking: "PLY", Rebounding: "REB", Defense: "DEF", Overall: "OVR" };
   const cols = pa.skills.map(([nm]) => nm).concat("Overall");
   const va = pa.skills.map(([, v]) => v).concat(pa.overall), vb = pb.skills.map(([, v]) => v).concat(pb.overall);
   const cell = v => `<td><span class="g" style="background:${pVar(v)};color:${pInk(v)}">${v ?? "–"}</span></td>`;
   const diff = va.map((v, i) => { const w = vb[i]; if (v == null || w == null) return "<td>–</td>"; const d = v - w;
     return `<td>${d === 0 ? "=" : d > 0 ? `<span class="up">▲ ${d}</span>` : `<span class="dn">▼ ${-d}</span>`}</td>`; }).join("");
-  return `<div class="tbl"><table><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+  return `<div class="tbl"><table class="gr"><thead><tr><th></th>${cols.map(c => `<th title="${c}">${SH[c] || c}</th>`).join("")}</tr></thead><tbody>
     <tr><td class="a1">${esc(A.p.name.split(" ").slice(-1)[0])} ${seasonShort(A.k)}</td>${va.map(cell).join("")}</tr>
     <tr class="diff"><td>Diff</td>${diff}</tr>
     <tr><td class="b1">${esc(B.p.name.split(" ").slice(-1)[0])} ${seasonShort(B.k)}</td>${vb.map(cell).join("")}</tr>
@@ -425,16 +431,18 @@ function render() {
         ${butterfly()}
         <p class="note">${esc(A.p.name)}: vs ${pa.peers} ${esc(pa.group)} (${seasonLabel(A.k)}). ${esc(B.p.name)}: vs ${pb.peers} ${esc(pb.group)} (${seasonLabel(B.k)}). Turnover % and fouls: fewer is better, so a high percentile means few.
         ${q.length ? `<br>${q.map(esc).join(" and ")} ${q.length > 1 ? "are" : "is"} below the playing-time cut so far; ranked anyway.` : ""}</p></section>
-      <section><div class="sh"><h2>Skills</h2><span>average percentile of each skill's stats</span></div>${radar()}</section>
+      <section><div class="sh"><h2>Skills</h2><span>average percentile of each skill's stats</span></div>${radar()}
+        <div class="sh" style="margin-top:22px"><h2>Grades</h2><span>arrow points to the higher grade</span></div>${grades()}</section>
     </div>
     <div class="grid one">
-      <section><div class="sh"><h2>Grades</h2><span>arrow points to the higher grade</span></div>${grades()}</section>
-      <section><div class="sh"><h2>Class vs level</h2><span>how experienced, against her peer group</span></div>${level()}</section>
       <section><div class="sh"><h2>Shots</h2><span>shot mix and efficiency</span></div>${shotSection()}</section>
     </div>
     <div class="grid">
       <section><div class="sh"><h2>vs good teams</h2><span>does the production hold up against strong opponents?</span></div>${teamsSection()}</section>
       <section><div class="sh"><h2>Form</h2><span>points by game, with the last 5 games against the season</span></div>${formSection()}</section>
+    </div>
+    <div class="grid one">
+      <section><div class="sh"><h2>Class vs level</h2><span>how experienced, against her peer group</span></div>${level()}</section>
     </div>`;
   history.replaceState(null, "", `#${A.p.slug}@${A.k}/${B.p.slug}@${B.k}`);
 }
