@@ -11,6 +11,16 @@ print(json.dumps({kk: vv for kk, vv in g.items() if kk not in ("competition", "r
 for cand in sorted({str(gid)} | {str(v) for kk, v in g.items() if isinstance(v, (int, str)) and re.fullmatch(r"\d{6,8}", str(v))}):
     r = overseas._get(f"{overseas.GENIUS}/data/{cand}/data.json")
     print("genius", cand, r.status_code, r.text[:150].replace("\n", " "))
+full = overseas._get(f"{overseas.FIBA}/getgdapgamebyid", headers=H, params={"gdapGameId": gid}).json()
+def walk(o, path=""):
+    if isinstance(o, dict):
+        for kk, vv in o.items(): walk(vv, f"{path}.{kk}")
+    elif isinstance(o, list):
+        print(f"{path}: list[{len(o)}]", json.dumps(o[:1])[:300] if o else "")
+        for i, vv in enumerate(o[:1]): walk(vv, f"{path}[{i}]")
+    else:
+        print(f"{path} = {str(o)[:120]}")
+walk(full)
 for m in ("getgdapgamebyid", "getgdapgameboxscorebygameid", "getgdapgameplaybyplaybygameid", "getgdapgameshotchartbygameid"):
     try:
         r = overseas._get(f"{overseas.FIBA}/{m}", headers=H, params={"gdapGameId": gid, "gameId": gid})
