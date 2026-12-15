@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 import overseas
@@ -59,8 +60,13 @@ def main():
     # {"act": "shot", "ac": "P2"/"P3", "txt", "oId" (team org), "pId" (player), "made", "x", "y"}
     shots = {}
     for gid in games:
-        r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}")
-        text = r.text.replace('\\"', '"')  # the data sits inside escaped JS strings in the page
+        # FIBA serves a page without the play-by-play to quick repeat requests: go slowly, retry a few times
+        for attempt in range(4):
+            time.sleep(8 if attempt == 0 else 30)
+            r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}")
+            text = r.text.replace('\\"', '"')  # the data sits inside escaped JS strings in the page
+            if '{"act":"shot"' in text:
+                break
         acts = []
         for m_ in re.finditer(r'\{"act":"shot"[^{}]*\}', text):
             try:
