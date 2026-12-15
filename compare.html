@@ -367,7 +367,7 @@ function shotRows(rows) {
 }
 function mixTable() {
   const ma = (A.p.shotmix || {})[A.k], mb = (B.p.shotmix || {})[B.k];
-  if (!ma && !mb) return `<p class="note">No shot data for these seasons (FIBA events have box scores only).</p>`;
+  if (!ma && !mb) return `<p class="note">No shot data for these seasons.</p>`;
   const kinds = [["rim", "At the rim", "layups, dunks, tips"], ["j2", "2-pt jumpers", ""], ["j3", "3-pointers", ""]];
   const tot = m => m ? m.rim[1] + m.j2[1] + m.j3[1] : 0;
   const cell = (m, k) => m ? { m: m[k][0], n: m[k][1], share: tot(m) ? 100 * m[k][1] / tot(m) : null } : null;
@@ -377,7 +377,7 @@ function shotSection() {
   const za = zones(A), zb = zones(B);
   const zc = (zz, i) => zz.shots.length ? { m: zz.z[i].m, n: zz.z[i].n, share: 100 * zz.z[i].n / zz.shots.length } : null;
   const zonesHtml = za.shots.length || zb.shots.length
-    ? `<h3 class="sub" style="margin-top:22px">By zone <small>seasons where ESPN located every shot (2025-26 on) · avg = typical FG% from that zone</small></h3>
+    ? `<h3 class="sub" style="margin-top:22px">By zone <small>seasons where every shot has a location (ESPN 2025-26 on, FIBA events) · avg = typical FG% from that zone</small></h3>
        ${shotRows(ZONES.map(([nm, avg], i) => [nm, `avg ${avg}%`, zc(za, i), zc(zb, i)]))}` : "";
   return `${mixTable()}${zonesHtml}
     <p class="note" style="margin-top:10px">Filled = the better FG% of the two (◀ / ▶ points to her). Small numbers: makes/attempts and the share of her shots from there.</p>`;

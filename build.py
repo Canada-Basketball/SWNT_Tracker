@@ -454,13 +454,33 @@ def fiba_events(roster):
             continue
         fbox = pd.DataFrame(rows)
         can = {p["personId"]: p for p in d["players"] if p["teamCode"] == "CAN"}
+        # shots from FIBA's play-by-play: x across (0-280), y out from the baseline, 280/15 units per metre.
+        # Converted to the site's frame (x 0-50 ft across, y feet out from the rim); free throws left out.
+        U = 280 / 15
+        fshots, fmix = {}, {}
+        for gid_, lst in (d.get("shots") or {}).items():
+            for pid_, _org, ac, made, x, y, txt, _t in lst:
+                if ac not in ("P2", "P3") or pid_ not in can:
+                    continue
+                fshots.setdefault(pid_, []).append([round(x / 280 * 50, 1), round((y / U - 1.575) * 3.281, 1), int(made)])
+                cat = "j3" if ac == "P3" else "rim" if re.search(r"layup|dunk|tip|putback|alley", txt or "", re.I) else "j2"
+                m_ = fmix.setdefault(pid_, {"rim": [0, 0], "j2": [0, 0], "j3": [0, 0], "games": set()})
+                m_[cat][0] += int(made)
+                m_[cat][1] += 1
+                m_["games"].add(gid_)
         prof = scout.profiles(fbox, list(can))
         for pid, p in can.items():
             name = names.get(overseas.norm(p["name"]))
             if not name or pid not in prof:
                 continue
             logo = data_uri(overseas.FIBA_LOGO.format(org=p["org"]), LOGO_W) if p.get("org") else None
-            e = out.setdefault(name, {"games": [], "seasons": [], "profile": {}})
+            e = out.setdefault(name, {"games": [], "seasons": [], "profile": {}, "shots": {}, "shotmix": {}})
+            if pid in fshots:
+                e["shots"][skey] = fshots[pid]
+                m_ = fmix[pid]
+                n_ = sum(m_[k][1] for k in ("rim", "j2", "j3"))
+                e["shotmix"][skey] = {"rim": m_["rim"], "j2": m_["j2"], "j3": m_["j3"], "charted": n_, "total": n_,
+                                      "games_charted": len(m_["games"]), "games": len(m_["games"])}
             e["games"] += sorted(games_by.get(pid, []), key=lambda g: g["d"], reverse=True)
             e["seasons"].append({"key": skey, "league": "FIBA", "label": c["label"], "team": "Canada", "logo": logo})
             e["profile"].update(prof[pid])
@@ -521,6 +541,8 @@ def compare_payload(payload, roster, offline, data_date):
             pl["games"] = (pl.get("games") or []) + e["games"]
             pl["seasons"] = (pl.get("seasons") or []) + e["seasons"]
             pl["profile"] = {**(pl.get("profile") or {}), **e["profile"]}
+            pl["shots"] = {**(pl.get("shots") or {}), **e["shots"]}
+            pl["shotmix"] = {**(pl.get("shotmix") or {}), **e["shotmix"]}
             pl["covered"] = True
     print(f"  compare: {sum(len(p.get('profile') or {}) for p in out)} player-seasons with percentiles")
     return {**payload, "players": out, "season_labels": labels}
