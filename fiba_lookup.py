@@ -29,17 +29,17 @@ def main():
             print(f"  {a}..{b}: HTTP {r.status_code}, {r.text[:120]!r}")
         a = b + dt.timedelta(days=1)
     print(f"{len(games)} FIBA games between {d0} and {d1}")
-    mine = [g for g in games if team.lower() in (g["teamA"].get("officialName", "") + g["teamA"].get("name", "")
-                                                  + g["teamB"].get("officialName", "") + g["teamB"].get("name", "")).lower()]
+    nm = t => " ".join(str((t or {}).get(k) or "") for k in ("officialName", "name", "shortName", "code"))
+    mine = [g for g in games if team.lower() in (nm(g.get("teamA")) + " " + nm(g.get("teamB"))).lower()]
     comps = {}
     for g in mine:
-        c = g["competition"]
+        c = g.get("competition") or {}
         comps.setdefault((c.get("competitionId"), c.get("name") or c.get("officialName")), []).append(g)
     for (cid, cname), gs in sorted(comps.items(), key=lambda x: x[1][0]["gameDateTime"]):
         print(f"\n== {cid} · {cname} · {len(gs)} games")
         for g in sorted(gs, key=lambda g: g["gameDateTime"]):
-            print(" ", g["gameDateTime"][:10], g["gameId"], g["teamA"].get("name"), g.get("teamAScore"), "-",
-                  g.get("teamBScore"), g["teamB"].get("name"), "| status", g.get("statusCode"))
+            print(" ", g["gameDateTime"][:10], g["gameId"], (g.get("teamA") or {}).get("name"), g.get("teamAScore"), "-",
+                  g.get("teamBScore"), (g.get("teamB") or {}).get("name"), "| status", g.get("statusCode"))
     if mine:
         print("\nfirst game, all fields:")
         print(json.dumps(mine[0], indent=1)[:4000])
