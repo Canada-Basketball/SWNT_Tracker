@@ -1,0 +1,19 @@
+"""One-off: print every field of one FIBA game and try the FIBA LiveStats (Genius) feed for it."""
+import json, re, sys
+import overseas
+gid = int(sys.argv[1]); d0, d1 = sys.argv[2], sys.argv[3]
+page = overseas._get("https://www.fiba.basketball/en").text
+k = re.search(r'NEXT_CLIENT_APIM_SUBSCRIPTION_KEY\\*"\s*:\s*\\*"([0-9a-f]{32})', page).group(1)
+H = {"Ocp-Apim-Subscription-Key": k}
+games = overseas._get(f"{overseas.FIBA}/getgdapgamesbetweentwodates", headers=H, params={"dateFrom": d0, "dateTo": d1}).json()
+g = next(x for x in games if x.get("gameId") == gid)
+print(json.dumps({kk: vv for kk, vv in g.items() if kk not in ("competition", "round")}, indent=1))
+for cand in sorted({str(gid)} | {str(v) for kk, v in g.items() if isinstance(v, (int, str)) and re.fullmatch(r"\d{6,8}", str(v))}):
+    r = overseas._get(f"{overseas.GENIUS}/data/{cand}/data.json")
+    print("genius", cand, r.status_code, r.text[:150].replace("\n", " "))
+for m in ("getgdapgamebyid", "getgdapgameboxscorebygameid", "getgdapgameplaybyplaybygameid", "getgdapgameshotchartbygameid"):
+    try:
+        r = overseas._get(f"{overseas.FIBA}/{m}", headers=H, params={"gdapGameId": gid, "gameId": gid})
+        print(m, r.status_code, r.text[:300].replace("\n", " "))
+    except Exception as e:
+        print(m, "error", e)

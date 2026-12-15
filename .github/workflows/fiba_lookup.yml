@@ -10,6 +10,9 @@ on:
         default: "2026-12-31"
       team:
         default: "Canada"
+      probe_game:
+        description: "Optional: a FIBA game id to inspect (prints all fields, tries LiveStats)"
+        default: ""
 
 permissions:
   contents: read
@@ -25,3 +28,6 @@ jobs:
           python-version: "3.12"
       - run: pip install requests pandas
       - run: python fiba_lookup.py "${{ inputs.date_from }}" "${{ inputs.date_to }}" "${{ inputs.team }}"
+        if: inputs.probe_game == ''
+      - run: python fiba_probe.py "${{ inputs.probe_game }}" "${{ inputs.date_from }}" "${{ inputs.date_to }}"
+        if: inputs.probe_game != ''
