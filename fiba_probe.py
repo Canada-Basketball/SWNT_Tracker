@@ -28,14 +28,29 @@ for m in ("getgdapgamebyid", "getgdapgameboxscorebygameid", "getgdapgameplaybypl
     except Exception as e:
         print(m, "error", e)
 
-# FIBA's own game page: how does it call hapi/getcustomgateway (play-by-play / shot chart)?
+# FIBA's own game page: find the shot chart data source
 r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}", allow_redirects=True)
 t = r.text
-for m_ in re.finditer(r"getcustomgateway", t):
-    print("HTML ctx:", t[max(0, m_.start() - 300):m_.start() + 300].replace("\n", " "))
+for w in ("shot", "Shot", "actionType", "playByPlay", "pbp", "\\"x\\"", "coordX", "FIBA_CUSTOM"):
+    print("HTML count", w, t.count(w))
+i = t.find("Shot")
+print("HTML first Shot ctx:", t[max(0, i - 200): i + 400].replace("\n", " ") if i >= 0 else "-")
 chunks = sorted(set(re.findall(r'/_next/static/chunks/[^"\' ]+\.js', t)))
-print(len(chunks), "chunks")
-for js in chunks:
+seen = set()
+def scan(js):
+    if js in seen: return
+    seen.add(js)
     b = overseas._get("https://www.fiba.basketball" + js).text
-    for m_ in re.finditer(r"getcustomgateway|shotChart|shotchart|playByPlay|livestats|fibalivestats|actions\.json|data\.json", b):
-        print("JS", js[-30:], m_.group(0), "::", b[max(0, m_.start() - 250):m_.start() + 250].replace("\n", " "))
+    for m_ in re.finditer(r"FIBA_CUSTOM_URL|getcustomgateway|shot[Cc]hart|ShotChart", b):
+        print("JS", js[-30:], m_.group(0), "::", b[max(0, m_.start() - 300):m_.start() + 400].replace("\n", " "))
+    return b
+for js in chunks:
+    b = scan(js)
+# webpack runtime lists lazy chunks: fetch those too
+rt = [c for c in chunks if "webpack" in c]
+for c in rt:
+    b = overseas._get("https://www.fiba.basketball" + c).text
+    ids = re.findall(r'(\d{2,5}):"([0-9a-f]{16})"', b)
+    print("lazy chunks", len(ids))
+    for cid, h in ids[:400]:
+        scan(f"/_next/static/chunks/{cid}.{h}.js")
