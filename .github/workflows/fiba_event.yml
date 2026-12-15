@@ -1,0 +1,40 @@
+# Manual only: fetch one FIBA national-team event (all teams' box scores) into data/fiba/ for the comparison page.
+name: FIBA event
+
+on:
+  workflow_dispatch:
+    inputs:
+      competition:
+        description: "FIBA competition id (from the FIBA lookup run)"
+        default: "209090"
+      date_from:
+        default: "2026-08-10"
+      date_to:
+        default: "2026-08-30"
+      label:
+        default: "2026 Olympic Pre-Qualifier"
+
+permissions:
+  contents: write
+
+concurrency: daily-refresh   # commits to main, so never at the same time as the daily run
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas
+      - run: python fiba_event.py "${{ inputs.competition }}" "${{ inputs.date_from }}" "${{ inputs.date_to }}" "${{ inputs.label }}"
+      - name: Commit
+        run: |
+          git config user.name "jordanngo205"
+          git config user.email "jordanngo205@users.noreply.github.com"
+          git add data/fiba/
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "FIBA event ${{ inputs.competition }}: ${{ inputs.label }}"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase --no-edit; done; exit 1

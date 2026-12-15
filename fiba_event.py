@@ -1,0 +1,68 @@
+"""Fetch one FIBA national-team event (every team, every player's box scores) from FIBA's public data API and save
+it as data/fiba/<competition id>.json for the comparison page. Events are fetched once (they don't change after
+they end); re-running replaces the file.
+Usage: python fiba_event.py <competition id> <date from> <date to> "<label>"
+  e.g. python fiba_event.py 209090 2026-08-10 2026-08-30 "2026 Olympic Pre-Qualifier"
+"""
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+import overseas
+
+OUT = Path(__file__).parent / "data" / "fiba"
+
+
+def main():
+    comp, d0, d1, label = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
+    page = overseas._get("https://www.fiba.basketball/en").text
+    m = re.search(r'NEXT_CLIENT_APIM_SUBSCRIPTION_KEY\\*"\s*:\s*\\*"([0-9a-f]{32})', page)
+    if not m:
+        sys.exit("FIBA key not found")
+    H = {"Ocp-Apim-Subscription-Key": m.group(1)}
+    fj = lambda method, **q: overseas._get(f"{overseas.FIBA}/{method}", headers=H, params=q).json()
+    games, a, end = {}, dt.date.fromisoformat(d0), dt.date.fromisoformat(d1)
+    while a <= end:
+        b = min(end, a + dt.timedelta(days=30))
+        for g in fj("getgdapgamesbetweentwodates", dateFrom=a.isoformat(), dateTo=b.isoformat()):
+            if (g.get("competition") or {}).get("competitionId") == comp and g.get("teamA") and g.get("teamB"):
+                games[g["gameId"]] = g
+        a = b + dt.timedelta(days=1)
+    if not games:
+        sys.exit(f"no games for competition {comp} between {d0} and {d1}")
+    c = next(iter(games.values()))["competition"]
+    teams = {t["teamId"]: t for g in games.values() for t in (g["teamA"], g["teamB"])}
+    print(f"{c.get('officialName')}: {len(games)} games, {len(teams)} teams")
+    players = []
+    for tid, t in teams.items():
+        roster = fj("getgdapcompetitionteamlatestrosterbyteamid", gdapTeamId=tid).get("players", [])
+        for p in roster:
+            body = fj("getgdapplayergamestatisticsbyplayerid", gdapPlayerId=p["personId"], gdapCompetitionId=comp)
+            rows = [r for r in body.get("gameStatistics") or [] if r.get("gameId") in games]
+            if not rows:
+                continue
+            players.append({
+                "personId": p["personId"], "name": f"{p.get('firstName', '')} {p.get('lastName', '')}".strip(),
+                "nationality": p.get("nationality"), "jersey": str(p.get("uniformNumber") or ""),
+                "position": p.get("position") or "", "teamId": tid, "team": t.get("officialName") or t.get("shortName"),
+                "teamCode": t.get("code"), "org": t.get("organisationId"),
+                "games": [{k: r.get(k) for k in (
+                    "gameId", "teamId", "teamName", "versusTeamName", "playDurationInSeconds", "points", "rebounds",
+                    "offensiveRebounds", "defensiveRebounds", "assists", "steals", "blockedShots", "turnovers",
+                    "personalFouls", "fieldGoalsMade", "fieldGoalsAttempted", "threePointsMade", "threePointsAttempted",
+                    "freeThrowsMade", "freeThrowsAttempted", "isStarter", "starter")} for r in rows]})
+        print(f"  {t.get('officialName')}: {sum(1 for x in players if x['teamId'] == tid)} players")
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = {"competition": {"id": comp, "name": c.get("officialName"), "label": label, "season": c.get("season"),
+                            "start": c.get("start"), "end": c.get("end")},
+            "games": {str(k): {"date": g["gameDateTime"][:10], "a": g["teamA"], "b": g["teamB"],
+                               "sa": g.get("teamAScore"), "sb": g.get("teamBScore")} for k, g in games.items()},
+            "players": players}
+    (OUT / f"{comp}.json").write_text(json.dumps(data, indent=0, ensure_ascii=False))
+    print(f"wrote data/fiba/{comp}.json: {len(players)} players")
+
+
+if __name__ == "__main__":
+    main()
