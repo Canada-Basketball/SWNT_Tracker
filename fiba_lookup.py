@@ -1,0 +1,40 @@
+"""One-off helper: list Canada's FIBA women's national-team games (competition, game ids, scores) between two dates,
+from FIBA's public data API (the same one overseas.py reads for EuroLeague / EuroCup Women).
+Usage: python fiba_lookup.py 2025-06-01 2026-12-31 [team substring, default Canada]
+"""
+import json
+import re
+import sys
+
+import overseas
+
+
+def main():
+    d0, d1 = sys.argv[1], sys.argv[2]
+    team = sys.argv[3] if len(sys.argv) > 3 else "Canada"
+    page = overseas._get("https://www.fiba.basketball/en").text
+    m = re.search(r'NEXT_CLIENT_APIM_SUBSCRIPTION_KEY\\*"\s*:\s*\\*"([0-9a-f]{32})', page)
+    if not m:
+        sys.exit("FIBA key not found")
+    H = {"Ocp-Apim-Subscription-Key": m.group(1)}
+    games = overseas._get(f"{overseas.FIBA}/getgdapgamesbetweentwodates", headers=H,
+                          params={"dateFrom": d0, "dateTo": d1}).json()
+    print(f"{len(games)} FIBA games between {d0} and {d1}")
+    mine = [g for g in games if team.lower() in (g["teamA"].get("officialName", "") + g["teamA"].get("name", "")
+                                                  + g["teamB"].get("officialName", "") + g["teamB"].get("name", "")).lower()]
+    comps = {}
+    for g in mine:
+        c = g["competition"]
+        comps.setdefault((c.get("competitionId"), c.get("name") or c.get("officialName")), []).append(g)
+    for (cid, cname), gs in sorted(comps.items(), key=lambda x: x[1][0]["gameDateTime"]):
+        print(f"\n== {cid} · {cname} · {len(gs)} games")
+        for g in sorted(gs, key=lambda g: g["gameDateTime"]):
+            print(" ", g["gameDateTime"][:10], g["gameId"], g["teamA"].get("name"), g.get("teamAScore"), "-",
+                  g.get("teamBScore"), g["teamB"].get("name"), "| status", g.get("statusCode"))
+    if mine:
+        print("\nfirst game, all fields:")
+        print(json.dumps(mine[0], indent=1)[:4000])
+
+
+if __name__ == "__main__":
+    main()

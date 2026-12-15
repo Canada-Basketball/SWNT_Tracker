@@ -1,0 +1,27 @@
+# Manual only: list Canada's FIBA national-team games (to find competition and game ids). Reads only; commits nothing.
+name: FIBA lookup
+
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        default: "2025-06-01"
+      date_to:
+        default: "2026-12-31"
+      team:
+        default: "Canada"
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas
+      - run: python fiba_lookup.py "${{ inputs.date_from }}" "${{ inputs.date_to }}" "${{ inputs.team }}"
