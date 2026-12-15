@@ -71,6 +71,9 @@ def main():
                 continue
             acts.append([a_.get("pId"), a_.get("oId"), a_.get("ac"), bool(a_.get("made")), a_.get("x"), a_.get("y"),
                          a_.get("txt", ""), a_.get("Time", "")])
+        if not acts:
+            print(f"  game {gid}: page {r.status_code}, {len(r.text)} chars, {r.text.count('act')} 'act', "
+                  f"{text.count('{\"act\":\"shot\"')} shot objects, url {r.url[:140]}")
         # the page repeats the play-by-play; keep each shot once
         shots[str(gid)] = [list(x) for x in dict.fromkeys(tuple(x) for x in acts)]
         print(f"  game {gid}: {len(shots[str(gid)])} shots")
