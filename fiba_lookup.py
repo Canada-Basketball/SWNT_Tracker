@@ -29,7 +29,8 @@ def main():
             print(f"  {a}..{b}: HTTP {r.status_code}, {r.text[:120]!r}")
         a = b + dt.timedelta(days=1)
     print(f"{len(games)} FIBA games between {d0} and {d1}")
-    nm = t => " ".join(str((t or {}).get(k) or "") for k in ("officialName", "name", "shortName", "code"))
+    def nm(t):
+        return " ".join(str((t or {}).get(k) or "") for k in ("officialName", "name", "shortName", "code"))
     mine = [g for g in games if team.lower() in (nm(g.get("teamA")) + " " + nm(g.get("teamB"))).lower()]
     comps = {}
     for g in mine:
