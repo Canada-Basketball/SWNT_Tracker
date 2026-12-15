@@ -17,8 +17,17 @@ def main():
     if not m:
         sys.exit("FIBA key not found")
     H = {"Ocp-Apim-Subscription-Key": m.group(1)}
-    games = overseas._get(f"{overseas.FIBA}/getgdapgamesbetweentwodates", headers=H,
-                          params={"dateFrom": d0, "dateTo": d1}).json()
+    import datetime as dt
+    games, a, end = [], dt.date.fromisoformat(d0), dt.date.fromisoformat(d1)
+    while a <= end:  # one month per request (the API returns nothing for long ranges)
+        b = min(end, a + dt.timedelta(days=30))
+        r = overseas._get(f"{overseas.FIBA}/getgdapgamesbetweentwodates", headers=H,
+                          params={"dateFrom": a.isoformat(), "dateTo": b.isoformat()})
+        try:
+            games += r.json()
+        except ValueError:
+            print(f"  {a}..{b}: HTTP {r.status_code}, {r.text[:120]!r}")
+        a = b + dt.timedelta(days=1)
     print(f"{len(games)} FIBA games between {d0} and {d1}")
     mine = [g for g in games if team.lower() in (g["teamA"].get("officialName", "") + g["teamA"].get("name", "")
                                                   + g["teamB"].get("officialName", "") + g["teamB"].get("name", "")).lower()]
