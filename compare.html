@@ -33,6 +33,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
 .bar .t { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin-right: auto; }
 .bar .t span { display: block; font: 600 11px var(--mono); letter-spacing: .18em; color: var(--red); margin-bottom: 3px; }
 .bar .t em { font: 600 10px var(--mono); letter-spacing: .1em; color: #fff; background: var(--muted); border-radius: 4px; padding: 2px 6px; margin-left: 8px; vertical-align: 4px; font-style: normal; }
+.bar a.back { font: 600 13px var(--body); padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pick label { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .pick label.a { color: var(--a); } .pick label.b { color: var(--b); }
@@ -67,26 +68,7 @@ h2 { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing:
 .sh span { font: 500 11.5px var(--body); color: var(--muted); text-align: right; }
 .note { font-size: 12px; color: var(--muted); }
 
-/* percentile comparison: nested bars, A (red) over B (black); bar length = percentile, value at the end */
-.pv { display: inline-flex; gap: 0; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.pv button { font: 600 12.5px var(--body); padding: 6px 14px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
-.pv button[aria-pressed=true] { background: var(--ink); color: #fff; }
-.nleg { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 700 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 8px; }
-.nleg i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.nrow { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f1ecec; }
-.nrow .lab { font: 600 12.5px var(--body); }
-.nrow .lab small { display: block; font: 400 10.5px var(--body); color: var(--muted); }
-.nbars { position: relative; }
-.nbars::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px dashed #d9d0d2; }
-.nb { position: relative; height: 15px; }
-.nb + .nb { margin-top: 2px; }
-.nb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; min-width: 2px; }
-.nb.a i { background: var(--a); } .nb.b i { background: var(--b); }
-.nb span { position: absolute; top: -1px; font: 500 12px/17px var(--mono); white-space: nowrap; padding-left: 6px; color: #9a8f92; }
-.nb span.in { padding: 0 6px 0 0; transform: translateX(-100%); color: rgba(255,255,255,.7); }
-.nb span.win { font-weight: 700; color: var(--ink); }
-.nb span.in.win { color: #fff; }
-.nb span em { font-style: normal; font-size: 10.5px; opacity: .8; }
+/* percentile comparison: needles */
 /* needles: the better side per row — value in a pill of the player's colour, the other side faded, arrow by the stat */
 .prow .v { padding: 2px 6px; border-radius: 6px; justify-self: start; }
 .prow .v.b { justify-self: end; }
@@ -180,7 +162,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 <div class="wrap">
   <div class="bar">
     <img src="/*__CB_LOGO__*/" alt="">
-    <div class="t"><span>Canada Basketball · SWNT</span>Player Comparison<em>PREVIEW</em></div>
+    <div class="t"><span>Canada Basketball · SWNT</span>Player Comparison</div>
+    <a class="back" href="./">← SWNT Tracker</a>
     <div class="pick">
       <label class="a" for="pa">A</label><select id="pa" aria-label="Player A"></select><select id="sa" aria-label="Season A"></select>
       <button id="swap" title="Swap players">⇄</button>
@@ -222,7 +205,7 @@ const P = DATA.players.filter(p => p.profile && Object.keys(p.profile).length)
   .map(p => ({ ...p, slug: slug(p.name), keys: Object.keys(p.profile).sort((a, b) => (b.split("-")[1] - a.split("-")[1]) || a.localeCompare(b)) }))
   .sort((a, b) => a.name.localeCompare(b.name));
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
-let A = null, B = null, pctView = "nested";  // { p, k }
+let A = null, B = null;  // { p, k }
 
 function fillPick(which, sel) {
   const ps = $("#p" + which), ss = $("#s" + which);
@@ -259,20 +242,6 @@ function butterfly() {
     <div class="tally"><span class="a"><b>${na}</b> of ${n} better</span><span class="b"><b>${nb}</b> of ${n} better</span></div>${rows}`;
 }
 
-function nested() {
-  const ma = A.p.profile[A.k].metrics, mb = B.p.profile[B.k].metrics;
-  const bar = (cls, v, p, win) => {
-    if (p == null) return `<div class="nb ${cls}"><span style="left:0">${v ?? "–"}</span></div>`;
-    const inside = p >= 78, w = Math.max(p, 1);
-    return `<div class="nb ${cls}" title="${p}th percentile"><i style="width:${w}%"></i><span class="${inside ? "in" : ""}${win ? " win" : ""}" style="left:${w}%">${v ?? "–"} <em>${p}th</em></span></div>`;
-  };
-  const rows = ma.map(([key, label, va, pa], i) => {
-    const [, , vb, pb] = mb[i] || [];
-    const wa = pa != null && pb != null && pa > pb, wb = pa != null && pb != null && pb > pa;
-    return `<div class="nrow"><div class="lab">${esc(label)}</div><div class="nbars">${bar("a", va, pa, wa)}${bar("b", vb, pb, wb)}</div></div>`;
-  }).join("");
-  return `<div class="nleg"><span><i style="background:var(--a)"></i>${esc(tag(A))}</span><span><i style="background:var(--b)"></i>${esc(tag(B))}</span></div>${rows}`;
-}
 
 function radar() {
   const sa = A.p.profile[A.k].skills, sb = B.p.profile[B.k].skills, n = sa.length, R = 150, cx = 230, cy = 190;
@@ -450,9 +419,8 @@ function render() {
   const q = [A, B].filter(s => !s.p.profile[s.k].qualified).map(s => s.p.name);
   $("#out").innerHTML = `<section class="hero">${header(A, "a")}<div class="vs">VS</div>${header(B, "b")}</section>
     <div class="grid">
-      <section><div class="sh"><h2>Percentile comparison</h2><span>${pctView === "nested" ? "bar = percentile vs peers · dashed = 50th · bold = better" : "needle = percentile vs peers (100 = best) · filled value + arrow = better"}</span></div>
-        <div class="pv" role="group" aria-label="Chart style"><button data-pv="nested" aria-pressed="${pctView === "nested"}">Nested bars</button><button data-pv="needles" aria-pressed="${pctView === "needles"}">Needles</button></div>
-        ${pctView === "nested" ? nested() : butterfly()}
+      <section><div class="sh"><h2>Percentile comparison</h2><span>needle = percentile vs peers (100 = best) · filled value + arrow = better</span></div>
+        ${butterfly()}
         <p class="note">${esc(A.p.name)}: vs ${pa.peers} ${esc(pa.group)} (${seasonLabel(A.k)}). ${esc(B.p.name)}: vs ${pb.peers} ${esc(pb.group)} (${seasonLabel(B.k)}). Turnover % and fouls: fewer is better, so a high percentile means few.
         ${q.length ? `<br>${q.map(esc).join(" and ")} ${q.length > 1 ? "are" : "is"} below the playing-time cut so far; ranked anyway.` : ""}</p></section>
       <section><div class="sh"><h2>Skills</h2><span>average percentile of each skill's stats</span></div>${radar()}</section>
@@ -484,7 +452,6 @@ for (const w of ["a", "b"]) {
   $("#s" + w).addEventListener("change", e => { (w === "a" ? A : B).k = e.target.value; render(); });
 }
 $("#swap").addEventListener("click", () => { [A, B] = [B, A]; render(); });
-document.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (b) { pctView = b.dataset.pv; render(); } });
 document.addEventListener("mousemove", e => {
   const t = e.target.closest?.("[data-tip]"), tip = $("#tip");
   if (!t) { tip.hidden = true; return; }

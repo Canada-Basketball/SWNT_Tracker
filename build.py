@@ -378,7 +378,7 @@ SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
                   ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
                    '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
                   # Player Watch and the Detailed Player Profile are SWNT-only
-                  ('<button data-tab="watch">SWNT Player Watch</button>'
+                  ('<button data-tab="watch">SWNT Player Watch</button><a class="tab-link" href="compare.html">Compare</a>'
                    '<a class="tab-link" href="canadians/">All Canadians<span aria-hidden="true"> ↗</span></a>',
                    '<a class="tab-link" href="../">Senior Pool<span aria-hidden="true"> ↗</span></a>'),
                   ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
@@ -442,7 +442,9 @@ def compare_payload(payload, roster, offline, data_date):
         for s in px["seasons"]:
             u = s.get("logo")
             s["logo"] = (local_uri(Path(u[6:]), LOGO_W) if u.startswith("local:") else data_uri(u, LOGO_W)) if u else None
-        out.append({**pl, "seasons": px["seasons"], "games": px["games"], "shots": px["shots"],
+        m = mix.get(p["espn_id"], {})
+        full = {k: v for k, v in px["shots"].items() if m.get(k, {}).get("total") and m[k]["charted"] / m[k]["total"] >= 0.95}
+        out.append({**pl, "seasons": px["seasons"], "games": px["games"], "shots": full,
                     "profile": prof.get(p["espn_id"], {}), "shotmix": mix.get(p["espn_id"], {})})
     print(f"  compare: {sum(len(p.get('profile') or {}) for p in out)} player-seasons with percentiles")
     return {**payload, "players": out}
@@ -567,16 +569,17 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page)
             print(f"wrote {dest}")
-    # player comparison (preview, not official yet): built only for local previews, never published to docs/
-    if (ROOT / "compare.html").exists() and SITE != "canadians" and not PUBLIC:
+    # player comparison page (SWNT site only): compare.html, with earlier seasons too
+    if (ROOT / "compare.html").exists() and SITE != "canadians":
         cpay = compare_payload(payload, roster, offline, data_date)
         tpl = (ROOT / "template.html").read_text()
         chart = tpl[tpl.index("/* ---- shot chart"):tpl.index("/* ---- cards ---- */")]
         page = (ROOT / "compare.html").read_text().replace("/*__SHOTCHART__*/", chart).replace(
             "/*__DATA__*/null", json.dumps(cpay, separators=(",", ":"))).replace(
             "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + base64.b64encode(logo_svg).decode())
-        (OUT.parent / "compare.html").write_text(page)
-        print(f"wrote {OUT.parent / 'compare.html'} (preview, not published)")
+        dest = ROOT / "docs" / "compare.html" if PUBLIC else OUT.parent / "compare.html"
+        dest.write_text(page)
+        print(f"wrote {dest} ({dest.stat().st_size / 1e6:.1f} MB)")
     out = OUT.parent / "canadians" / "index.html" if SITE == "canadians" else OUT
     if PUBLIC:  # same content as the private build, written to docs/ for GitHub Pages
         out = ROOT / "docs" / ("canadians/" if SITE == "canadians" else "") / "index.html"
