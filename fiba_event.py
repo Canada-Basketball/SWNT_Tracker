@@ -55,12 +55,34 @@ def main():
                     "personalFouls", "fieldGoalsMade", "fieldGoalsAttempted", "threePointsMade", "threePointsAttempted",
                     "freeThrowsMade", "freeThrowsAttempted", "isStarter", "starter")} for r in rows]})
         print(f"  {t.get('officialName')}: {sum(1 for x in players if x['teamId'] == tid)} players")
+    # every shot, from the play-by-play built into FIBA's game page (the page's own shot chart uses it):
+    # {"act": "shot", "ac": "P2"/"P3", "txt", "oId" (team org), "pId" (player), "made", "x", "y"}
+    shots = {}
+    for gid in games:
+        r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}", headers={"RSC": "1"})
+        acts = []
+        for m_ in re.finditer(r'\{"act":"shot"[^{}]*\}', r.text):
+            try:
+                a_ = json.loads(m_.group(0))
+            except ValueError:
+                continue
+            if a_.get("x") is None or a_.get("y") is None:
+                continue
+            acts.append([a_.get("pId"), a_.get("oId"), a_.get("ac"), bool(a_.get("made")), a_.get("x"), a_.get("y"),
+                         a_.get("txt", ""), a_.get("Time", "")])
+        # the page repeats the play-by-play; keep each shot once
+        shots[str(gid)] = [list(x) for x in dict.fromkeys(tuple(x) for x in acts)]
+        print(f"  game {gid}: {len(shots[str(gid)])} shots")
+    allxy = [(s_[4], s_[5]) for v in shots.values() for s_ in v]
+    if allxy:
+        xs, ys = [a for a, _ in allxy], [b for _, b in allxy]
+        print(f"  shot coords: x {min(xs)}..{max(xs)}, y {min(ys)}..{max(ys)}")
     OUT.mkdir(parents=True, exist_ok=True)
     data = {"competition": {"id": comp, "name": c.get("officialName"), "label": label, "short": short, "season": c.get("season"),
                             "start": c.get("start"), "end": c.get("end")},
             "games": {str(k): {"date": g["gameDateTime"][:10], "a": g["teamA"], "b": g["teamB"],
                                "sa": g.get("teamAScore"), "sb": g.get("teamBScore")} for k, g in games.items()},
-            "players": players}
+            "players": players, "shots": shots}
     (OUT / f"{comp}.json").write_text(json.dumps(data, indent=0, ensure_ascii=False))
     print(f"wrote data/fiba/{comp}.json: {len(players)} players")
 
