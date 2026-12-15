@@ -1,8 +1,8 @@
 """Fetch one FIBA national-team event (every team, every player's box scores) from FIBA's public data API and save
 it as data/fiba/<competition id>.json for the comparison page. Events are fetched once (they don't change after
 they end); re-running replaces the file.
-Usage: python fiba_event.py <competition id> <date from> <date to> "<label>"
-  e.g. python fiba_event.py 209090 2026-08-10 2026-08-30 "2026 Olympic Pre-Qualifier"
+Usage: python fiba_event.py <competition id> <date from> <date to> "<label>" ["<short label>"]
+  e.g. python fiba_event.py 209090 2026-08-10 2026-08-30 "2026 Olympic Pre-Qualifier" "OPQT 2026"
 """
 import datetime as dt
 import json
@@ -17,6 +17,7 @@ OUT = Path(__file__).parent / "data" / "fiba"
 
 def main():
     comp, d0, d1, label = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
+    short = sys.argv[5] if len(sys.argv) > 5 else ""
     page = overseas._get("https://www.fiba.basketball/en").text
     m = re.search(r'NEXT_CLIENT_APIM_SUBSCRIPTION_KEY\\*"\s*:\s*\\*"([0-9a-f]{32})', page)
     if not m:
@@ -55,7 +56,7 @@ def main():
                     "freeThrowsMade", "freeThrowsAttempted", "isStarter", "starter")} for r in rows]})
         print(f"  {t.get('officialName')}: {sum(1 for x in players if x['teamId'] == tid)} players")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"competition": {"id": comp, "name": c.get("officialName"), "label": label, "season": c.get("season"),
+    data = {"competition": {"id": comp, "name": c.get("officialName"), "label": label, "short": short, "season": c.get("season"),
                             "start": c.get("start"), "end": c.get("end")},
             "games": {str(k): {"date": g["gameDateTime"][:10], "a": g["teamA"], "b": g["teamB"],
                                "sa": g.get("teamAScore"), "sb": g.get("teamBScore")} for k, g in games.items()},

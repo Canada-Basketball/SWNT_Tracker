@@ -13,6 +13,9 @@ on:
         default: "2026-08-30"
       label:
         default: "2026 Olympic Pre-Qualifier"
+      short:
+        description: "Short label, e.g. OPQT 2026"
+        default: "OPQT 2026"
 
 permissions:
   contents: write
@@ -29,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pandas
-      - run: python fiba_event.py "${{ inputs.competition }}" "${{ inputs.date_from }}" "${{ inputs.date_to }}" "${{ inputs.label }}"
+      - run: python fiba_event.py "${{ inputs.competition }}" "${{ inputs.date_from }}" "${{ inputs.date_to }}" "${{ inputs.label }}" "${{ inputs.short }}"
       - name: Commit
         run: |
           git config user.name "jordanngo205"

@@ -402,6 +402,72 @@ COMPARE_EXTRA = [("NCAA", y, "espn_womens_college_basketball") for y in range(20
                 [("WNBA", y, "espn_wnba") for y in (2023, 2024, 2025)]
 
 
+FIBA_POS = {"Point Guard": "G", "Guard": "G", "Shooting Guard": "G", "Small Forward": "F", "Forward": "F",
+            "Power Forward": "F", "Center": "C", "Centre": "C"}
+
+
+def fiba_events(roster):
+    """National-team events saved by fiba_event.py (data/fiba/<id>.json): for each SWNT player who played, a season
+    with her games and percentiles against every player at that event. Returns ({name: {"games", "seasons",
+    "profile"}}, {skey: [label, short label]})."""
+    names = {overseas.norm(p["name"]): p["name"] for p in roster}
+    out, labels = {}, {}
+    for f in sorted((ROOT / "data" / "fiba").glob("*.json")):
+        d = json.loads(f.read_text())
+        c = d["competition"]
+        skey = f"FIBA-{c['id']}"
+        short = "".join(w[0] for w in c["label"].split() if w[0].isalpha() and w[0].isupper()) or "FIBA"
+        labels[skey] = [c["label"], c.get("short") or f"{short} {c.get('season') or ''}".strip()]
+        rows, games_by = [], {}
+        for p in d["players"]:
+            for g in p["games"]:
+                mins = (g.get("playDurationInSeconds") or 0) / 60
+                gm = d["games"].get(str(g["gameId"]))
+                if mins <= 0 or not gm:
+                    continue
+                n = lambda k: float(g.get(k) or 0)
+                rows.append({"athlete_id": p["personId"], "game_id": g["gameId"], "team_id": p["teamId"], "skey": skey,
+                             "season": c.get("season") or 0, "game_date": dt.date.fromisoformat(gm["date"]),
+                             "game_date_time": pd.Timestamp(gm["date"]), "athlete_display_name": p["name"],
+                             "team_location": p["team"], "athlete_position_abbreviation": FIBA_POS.get(p["position"], "G"),
+                             "minutes": mins, "points": n("points"), "field_goals_made": n("fieldGoalsMade"),
+                             "field_goals_attempted": n("fieldGoalsAttempted"), "three_point_field_goals_made": n("threePointsMade"),
+                             "three_point_field_goals_attempted": n("threePointsAttempted"), "free_throws_made": n("freeThrowsMade"),
+                             "free_throws_attempted": n("freeThrowsAttempted"), "offensive_rebounds": n("offensiveRebounds"),
+                             "defensive_rebounds": n("defensiveRebounds"), "rebounds": n("rebounds"), "assists": n("assists"),
+                             "steals": n("steals"), "blocks": n("blockedShots"), "turnovers": n("turnovers"), "fouls": n("personalFouls"),
+                             "starter": bool(g.get("isStarter") or g.get("starter")), "did_not_play": False})
+                if p["teamCode"] == "CAN":
+                    home = gm["a"]["teamId"] == p["teamId"]
+                    tp, op = (gm["sa"], gm["sb"]) if home else (gm["sb"], gm["sa"])
+                    opp = gm["b"] if home else gm["a"]
+                    games_by.setdefault(p["personId"], []).append({
+                        "d": gm["date"], "s": skey, "po": False, "opp": opp.get("officialName") or opp.get("shortName"),
+                        "oppab": opp.get("code"), "ha": "vs", "wl": "W" if tp > op else "L", "sc": f"{tp}-{op}",
+                        "st": bool(g.get("isStarter") or g.get("starter")), "min": round(mins), "pts": int(n("points")),
+                        "reb": int(n("rebounds")), "oreb": int(n("offensiveRebounds")), "ast": int(n("assists")),
+                        "stl": int(n("steals")), "blk": int(n("blockedShots")), "tov": int(n("turnovers")),
+                        "pf": int(n("personalFouls")), "fgm": int(n("fieldGoalsMade")), "fga": int(n("fieldGoalsAttempted")),
+                        "tpm": int(n("threePointsMade")), "tpa": int(n("threePointsAttempted")),
+                        "ftm": int(n("freeThrowsMade")), "fta": int(n("freeThrowsAttempted"))})
+        if not rows:
+            continue
+        fbox = pd.DataFrame(rows)
+        can = {p["personId"]: p for p in d["players"] if p["teamCode"] == "CAN"}
+        prof = scout.profiles(fbox, list(can))
+        for pid, p in can.items():
+            name = names.get(overseas.norm(p["name"]))
+            if not name or pid not in prof:
+                continue
+            logo = data_uri(overseas.FIBA_LOGO.format(org=p["org"]), LOGO_W) if p.get("org") else None
+            e = out.setdefault(name, {"games": [], "seasons": [], "profile": {}})
+            e["games"] += sorted(games_by.get(pid, []), key=lambda g: g["d"], reverse=True)
+            e["seasons"].append({"key": skey, "league": "FIBA", "label": c["label"], "team": "Canada", "logo": logo})
+            e["profile"].update(prof[pid])
+    print(f"  compare: FIBA events {', '.join(v[0] for v in labels.values()) or 'none'}; {len(out)} SWNT players")
+    return out, labels
+
+
 def compare_payload(payload, roster, offline, data_date):
     """The site's payload with each ESPN player's seasons, games, shots and percentile profiles redone over the
     current seasons plus COMPARE_EXTRA (only for the comparison page; the main site keeps its own seasons)."""
@@ -447,8 +513,17 @@ def compare_payload(payload, roster, offline, data_date):
         full = {k: v for k, v in px["shots"].items() if m.get(k, {}).get("total") and m[k]["charted"] / m[k]["total"] >= 0.95}
         out.append({**pl, "seasons": px["seasons"], "games": px["games"], "shots": full,
                     "profile": prof.get(p["espn_id"], {}), "shotmix": mix.get(p["espn_id"], {})})
+    # FIBA national-team events (data/fiba/), percentiles against every player at the event
+    fiba, labels = fiba_events(roster)
+    for pl in out:
+        e = fiba.get(pl["name"])
+        if e:
+            pl["games"] = (pl.get("games") or []) + e["games"]
+            pl["seasons"] = (pl.get("seasons") or []) + e["seasons"]
+            pl["profile"] = {**(pl.get("profile") or {}), **e["profile"]}
+            pl["covered"] = True
     print(f"  compare: {sum(len(p.get('profile') or {}) for p in out)} player-seasons with percentiles")
-    return {**payload, "players": out}
+    return {**payload, "players": out, "season_labels": labels}
 
 
 def main():

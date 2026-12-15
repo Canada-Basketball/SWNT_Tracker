@@ -171,7 +171,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     </div>
   </div>
   <div id="out"></div>
-  <footer><span>Canada Basketball · SWNT · Data: ESPN via SportsDataverse</span><span id="built"></span></footer>
+  <footer><span>Canada Basketball · SWNT · Data: ESPN via SportsDataverse; FIBA (national-team events)</span><span id="built"></span></footer>
 </div>
 <div id="tip" hidden></div>
 <script>
@@ -182,7 +182,9 @@ const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("");
 const slug = n => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const pVar = p => p == null ? "#d9d2d3" : `var(${p < 20 ? "--h1" : p < 40 ? "--h2" : p < 60 ? "--h3" : p < 80 ? "--h4" : "--h5"})`;
 const pInk = p => p != null && (p < 20 || p >= 80) ? "#fff" : "var(--ink)";
-const seasonLabel = k => { const [lg, y] = k.split("-"); return lg === "NCAA" ? `${y - 1}-${String(y).slice(2)} NCAA` : `${y} ${lg}`; };
+const LABELS = DATA.season_labels || {};  // FIBA events: {skey: [label, short label]}
+const seasonLabel = k => { if (LABELS[k]) return LABELS[k][0]; const [lg, y] = k.split("-"); return lg === "NCAA" ? `${y - 1}-${String(y).slice(2)} NCAA` : `${y} ${lg}`; };
+const seasonShort = k => LABELS[k] ? LABELS[k][1] : seasonLabel(k).split(" ")[0];
 const CLS = ["", "Fr.", "So.", "Jr.", "Sr."];
 const fmt = (v, d = 1) => v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(d);
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -191,7 +193,7 @@ const dfmt = iso => { const [, m, d] = iso.split("-").map(Number); return `${MON
 /*__SHOTCHART__*/
 
 const gamesOf = sel => (sel.p.games || []).filter(g => g.s === sel.k);  // newest first
-const tag = sel => `${sel.p.name.split(" ").slice(-1)[0]} ${seasonLabel(sel.k).split(" ")[0]}`;
+const tag = sel => `${sel.p.name.split(" ").slice(-1)[0]} ${seasonShort(sel.k)}`;
 function summarize(games) {
   const n = games.length, sum = k => games.reduce((a, g) => a + (g[k] || 0), 0);
   if (!n) return null;
@@ -202,7 +204,7 @@ function summarize(games) {
 
 // every player-season with percentile numbers (NCAA and WNBA; overseas leagues have no league-wide data)
 const P = DATA.players.filter(p => p.profile && Object.keys(p.profile).length)
-  .map(p => ({ ...p, slug: slug(p.name), keys: Object.keys(p.profile).sort((a, b) => (b.split("-")[1] - a.split("-")[1]) || a.localeCompare(b)) }))
+  .map(p => ({ ...p, slug: slug(p.name), keys: Object.keys(p.profile).sort((a, b) => (a.startsWith("FIBA") - b.startsWith("FIBA")) || (b.split("-")[1] - a.split("-")[1]) || a.localeCompare(b)) }))
   .sort((a, b) => a.name.localeCompare(b.name));
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
 let A = null, B = null;  // { p, k }
@@ -238,7 +240,7 @@ function butterfly() {
       <span class="lab" title="${esc(label)}">${lab}</span><div class="trk tb">${tb}</div><span class="v b num">${vb ?? "–"}</span></div>`;
   }).join("");
   const n = ma.length;
-  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span class="b">${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>
+  return `<div class="who-row"><span>${esc(A.p.name)} ${seasonShort(A.k)}</span><span class="b">${esc(B.p.name)} ${seasonShort(B.k)}</span></div>
     <div class="tally"><span class="a"><b>${na}</b> of ${n} better</span><span class="b"><b>${nb}</b> of ${n} better</span></div>${rows}`;
 }
 
@@ -255,7 +257,7 @@ function radar() {
     return `<text x="${x}" y="${y + 4}" text-anchor="${anc}" font-family="IBM Plex Sans" font-weight="600" font-size="13" fill="#1b1517">${nm}</text>`; }).join("");
   return `<svg class="radar" viewBox="0 0 460 390" role="img" aria-label="Skill radar">${rings}${spokes}
     ${poly(sb, "#1b1517", "rgba(27,21,23,.10)")}${poly(sa, "#ba0c2f", "rgba(186,12,47,.22)")}${labels}</svg>
-    <div class="legend"><span><i style="background:var(--a)"></i>${esc(A.p.name)} ${seasonLabel(A.k).split(" ")[0]}</span><span><i style="background:var(--b)"></i>${esc(B.p.name)} ${seasonLabel(B.k).split(" ")[0]}</span></div>`;
+    <div class="legend"><span><i style="background:var(--a)"></i>${esc(A.p.name)} ${seasonShort(A.k)}</span><span><i style="background:var(--b)"></i>${esc(B.p.name)} ${seasonShort(B.k)}</span></div>`;
 }
 
 function grades() {
@@ -266,9 +268,9 @@ function grades() {
   const diff = va.map((v, i) => { const w = vb[i]; if (v == null || w == null) return "<td>–</td>"; const d = v - w;
     return `<td>${d === 0 ? "=" : d > 0 ? `<span class="up">▲ ${d}</span>` : `<span class="dn">▼ ${-d}</span>`}</td>`; }).join("");
   return `<div class="tbl"><table><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
-    <tr><td class="a1">${esc(A.p.name.split(" ").slice(-1)[0])} ${seasonLabel(A.k).split(" ")[0]}</td>${va.map(cell).join("")}</tr>
+    <tr><td class="a1">${esc(A.p.name.split(" ").slice(-1)[0])} ${seasonShort(A.k)}</td>${va.map(cell).join("")}</tr>
     <tr class="diff"><td>Diff</td>${diff}</tr>
-    <tr><td class="b1">${esc(B.p.name.split(" ").slice(-1)[0])} ${seasonLabel(B.k).split(" ")[0]}</td>${vb.map(cell).join("")}</tr>
+    <tr><td class="b1">${esc(B.p.name.split(" ").slice(-1)[0])} ${seasonShort(B.k)}</td>${vb.map(cell).join("")}</tr>
     </tbody></table></div>`;
 }
 
@@ -331,7 +333,7 @@ function halfCourt(shots, col) {
 /* full-season shot mix: every play-by-play shot, by type (no location needed) */
 function mixTable(zonesToo) {
   const ma = (A.p.shotmix || {})[A.k], mb = (B.p.shotmix || {})[B.k];
-  if (!ma && !mb) return "";
+  if (!ma && !mb) return `<p class="note">No shot data for these seasons (FIBA events have box scores only).</p>`;
   const kinds = [["rim", "At the rim (layups, dunks, tips)"], ["j2", "2-pt jumpers"], ["j3", "3-pointers"]];
   const tot = m => m ? m.rim[1] + m.j2[1] + m.j3[1] : 0;
   const pc = (m, k) => m && m[k][1] ? 100 * m[k][0] / m[k][1] : null;
@@ -372,10 +374,10 @@ function teamsSection() {
     : `<tr><td class="${cls}">${label}</td><td class="num">${x.gp}</td><td class="num">${fmt(x.mpg)}</td><td class="num">${fmt(x.ppg)}</td><td class="num">${fmt(x.rpg)}</td>
       <td class="num">${fmt(x.apg)}</td><td class="num">${fmt(x.fg)}</td><td class="num">${fmt(x.tp)}</td><td class="num">${fmt(x.ts)}</td></tr>`;
   const block = (sel, cls) => {
-    const pr = sel.p.profile[sel.k], gs = gamesOf(sel), rk = pr.opp_rank || {}, top = pr.top || 50;
+    const pr = sel.p.profile[sel.k], gs = gamesOf(sel), rk = pr.opp_rank || {}, top = pr.top || 50, ranked = !!pr.opp_rank;
     const good = gs.filter(g => (rk[g.d] ?? 999) <= top), rest = gs.filter(g => (rk[g.d] ?? 999) > top);
     return `<tr class="diff"><td colspan="9" class="${cls}" style="font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em">${esc(sel.p.name)} · ${seasonLabel(sel.k)}${pr.avg_opp_rank ? ` · avg opponent rank ${pr.avg_opp_rank} of ${pr.n_teams}` : ""}</td></tr>
-      ${statRow(`vs top ${top}`, summarize(good), "")}${statRow("vs the rest", summarize(rest), "")}${statRow("Season", summarize(gs), "")}`;
+      ${ranked ? statRow(`vs top ${top}`, summarize(good), "") + statRow("vs the rest", summarize(rest), "") : ""}${statRow(ranked ? "Season" : "All games (no team ratings for FIBA events)", summarize(gs), "")}`;
   };
   return `<div class="tbl"><table><thead><tr><th>Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG%</th><th>3P%</th><th>TS%</th></tr></thead>
     <tbody>${block(A, "a1")}${block(B, "b1")}</tbody></table></div>
