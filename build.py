@@ -373,15 +373,16 @@ PUBLIC = "--public" in sys.argv
 SITE = sys.argv[sys.argv.index("--site") + 1] if "--site" in sys.argv else "swnt"
 if SITE == "canadians":
     PHOTO_W = 300
+COMPARE_CTA = '<a class="profile-cta cta2" href="compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M1.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2z"/><path d="M13.2 14.3c.9-.4 1.8-.5 2.8-.5 3.6 0 6.5 2.6 6.5 6.2h-6.2"/></svg><span>Compare Players</span><b aria-hidden="true">→</b></a>'
 SITE_TEXT = {  # (old, new) text swaps in the templates for the Canadians site
     "canadians": [("<title>Canada SWNT Tracker</title>", "<title>Canadian Women's Basketball Tracker</title>"),
                   ('<h1 class="b2">SWNT Tracker<span>Senior Women\'s National Team · 2026-27</span></h1>',
                    '<h1 class="b2">Canadians Tracker<span>Canadian women · D-I · WNBA · overseas · 2026-27</span></h1>'),
                   # Player Watch and the Detailed Player Profile are SWNT-only
-                  ('<button data-tab="watch">SWNT Player Watch</button><a class="tab-link" href="compare.html">Compare</a>'
+                  ('<button data-tab="watch">SWNT Player Watch</button>'
                    '<a class="tab-link" href="canadians/">All Canadians<span aria-hidden="true"> ↗</span></a>',
                    '<a class="tab-link" href="../">Senior Pool<span aria-hidden="true"> ↗</span></a>'),
-                  ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>', ""),
+                  ('<a class="profile-cta" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg><span>Detailed Player Profile</span><b aria-hidden="true">→</b></a>\n  ' + COMPARE_CTA, ""),
                   ('<br><a class="report-in" href="profile.html#${p.slug}">Detailed Player Profile →</a>', ""),
                   ('<button data-tab="ncaa">NCAA</button>', '<button data-tab="ncaap4">NCAA P4</button><button data-tab="ncaa">NCAA</button>'),
                   ('<button data-tab="wnba">WNBA</button>', '<button data-tab="wnba">WNBA</button><button data-tab="all">All players</button>'),
