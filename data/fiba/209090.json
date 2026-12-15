@@ -12070,16 +12070,15806 @@ false,
 "0:04"
 ]
 ],
-"135062": [],
-"135063": [],
-"135064": [],
-"135065": [],
-"135066": [],
-"135067": [],
-"135068": [],
-"135069": [],
-"135070": [],
-"135071": [],
+"135062": [
+[
+258137,
+113,
+"P2",
+true,
+125,
+27,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"9:38"
+],
+[
+153423,
+14,
+"P2",
+false,
+73,
+59,
+"2PtsFG inside left, jump shot missed",
+"9:16"
+],
+[
+317318,
+113,
+"P2",
+false,
+134,
+68,
+"2pt turnaround jump shot missed",
+"8:51"
+],
+[
+214723,
+14,
+"P2",
+false,
+136,
+39,
+"2PtsFG under the basket, layup missed",
+"8:35"
+],
+[
+317318,
+113,
+"P2",
+true,
+145,
+36,
+"2PtsFG under the basket, fast break, turnaround jump shot made",
+"8:27"
+],
+[
+163689,
+14,
+"P2",
+false,
+148,
+100,
+"2pt jump shot missed",
+"8:08"
+],
+[
+302892,
+14,
+"P2",
+false,
+128,
+35,
+"2PtsFG under the basket, points after turnover, jump shot missed",
+"7:33"
+],
+[
+221602,
+14,
+"P2",
+true,
+156,
+36,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"7:19"
+],
+[
+214723,
+14,
+"P2",
+true,
+130,
+33,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"7:00"
+],
+[
+328255,
+113,
+"P2",
+false,
+110,
+45,
+"layup missed",
+"6:47"
+],
+[
+214723,
+14,
+"P2",
+false,
+158,
+19,
+"2PtsFG under the basket, driving layup missed",
+"6:30"
+],
+[
+258137,
+113,
+"P2",
+false,
+84,
+112,
+"2PtsFG inside left, jump shot missed",
+"6:18"
+],
+[
+221602,
+14,
+"P2",
+true,
+137,
+36,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:09"
+],
+[
+219363,
+113,
+"P3",
+true,
+24,
+124,
+"3pt jump shot made",
+"5:57"
+],
+[
+219363,
+113,
+"P2",
+false,
+114,
+56,
+"2pt jump shot missed",
+"5:33"
+],
+[
+214723,
+14,
+"P3",
+true,
+272,
+39,
+"3pt jump shot made",
+"5:11"
+],
+[
+206251,
+113,
+"P2",
+true,
+148,
+37,
+"2PtsFG under the basket, layup made",
+"4:59"
+],
+[
+214723,
+14,
+"P3",
+false,
+249,
+118,
+"3pt jump shot missed",
+"4:37"
+],
+[
+296082,
+113,
+"P2",
+false,
+101,
+83,
+"2pt jump shot missed",
+"4:19"
+],
+[
+258137,
+113,
+"P2",
+false,
+85,
+86,
+"2PtsFG inside left, jump shot missed",
+"4:13"
+],
+[
+419538,
+14,
+"P3",
+false,
+196,
+163,
+"3pt jump shot missed",
+"3:53"
+],
+[
+258137,
+113,
+"P3",
+true,
+6,
+23,
+"3pt jump shot made",
+"3:44"
+],
+[
+214723,
+14,
+"P3",
+false,
+222,
+161,
+"3pt jump shot missed",
+"3:21"
+],
+[
+258137,
+113,
+"P2",
+true,
+124,
+33,
+"2PtsFG under the basket, jump shot made",
+"3:06"
+],
+[
+153423,
+14,
+"P3",
+true,
+274,
+22,
+"3pt jump shot made",
+"2:40"
+],
+[
+317318,
+113,
+"P2",
+false,
+137,
+50,
+"layup missed",
+"2:26"
+],
+[
+153423,
+14,
+"P3",
+false,
+242,
+137,
+"3pt jump shot missed",
+"2:07"
+],
+[
+328255,
+113,
+"P2",
+false,
+98,
+108,
+"2PtsFG inside center, jump shot missed",
+"1:46"
+],
+[
+317318,
+113,
+"P2",
+false,
+139,
+55,
+"2pt turnaround jump shot missed",
+"1:17"
+],
+[
+170619,
+14,
+"P2",
+false,
+211,
+40,
+"2pt floating jump shot missed",
+"0:59"
+],
+[
+328112,
+113,
+"P2",
+false,
+146,
+39,
+"2PtsFG under the basket, layup missed",
+"0:42"
+],
+[
+401377,
+14,
+"P2",
+false,
+149,
+44,
+"2PtsFG under the basket, jump shot missed",
+"0:28"
+],
+[
+170619,
+14,
+"P2",
+false,
+222,
+43,
+"2PtsFG inside right wing, jump shot missed",
+"0:21"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:17"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:17"
+],
+[
+200337,
+14,
+"P3",
+false,
+271,
+25,
+"3pt jump shot missed",
+"0:01"
+],
+[
+163689,
+14,
+"P3",
+false,
+151,
+167,
+"3pt jump shot missed",
+"9:35"
+],
+[
+219363,
+113,
+"P2",
+true,
+145,
+39,
+"2PtsFG under the basket, jump shot made",
+"9:20"
+],
+[
+239275,
+113,
+"P2",
+false,
+63,
+77,
+"2PtsFG inside left, points after turnover, jump shot missed",
+"8:40"
+],
+[
+296082,
+113,
+"P3",
+true,
+124,
+175,
+"3pt jump shot made",
+"8:31"
+],
+[
+200337,
+14,
+"P3",
+false,
+273,
+37,
+"3pt jump shot missed",
+"8:05"
+],
+[
+163689,
+14,
+"P2",
+false,
+208,
+94,
+"2pt pullup jump shot missed",
+"7:49"
+],
+[
+214723,
+14,
+"P3",
+false,
+10,
+19,
+"3pt jump shot missed",
+"7:26"
+],
+[
+317318,
+113,
+"P2",
+false,
+101,
+121,
+"2PtsFG inside center, jump shot missed",
+"7:02"
+],
+[
+200337,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:54"
+],
+[
+200337,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:54"
+],
+[
+258137,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:37"
+],
+[
+258137,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:37"
+],
+[
+214723,
+14,
+"P2",
+true,
+147,
+51,
+"2pt floating jump shot made",
+"6:14"
+],
+[
+239275,
+113,
+"P2",
+false,
+134,
+55,
+"layup missed",
+"5:55"
+],
+[
+214723,
+14,
+"P3",
+false,
+34,
+132,
+"3pt jump shot missed",
+"5:34"
+],
+[
+153423,
+14,
+"P3",
+false,
+259,
+99,
+"3pt jump shot missed",
+"5:26"
+],
+[
+239275,
+113,
+"P2",
+true,
+27,
+57,
+"2PtsFG inside left, fast break, jump shot made",
+"5:17"
+],
+[
+153423,
+14,
+"P3",
+false,
+9,
+39,
+"3pt jump shot missed",
+"4:57"
+],
+[
+200337,
+14,
+"P2",
+true,
+155,
+37,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"4:51"
+],
+[
+302892,
+14,
+"P2",
+false,
+159,
+26,
+"2PtsFG under the basket, points after turnover, layup missed",
+"4:25"
+],
+[
+200337,
+14,
+"P3",
+false,
+246,
+142,
+"3pt jump shot missed",
+"4:19"
+],
+[
+153423,
+14,
+"P2",
+false,
+149,
+39,
+"2PtsFG under the basket, points from second chance + after turnover, driving layup missed",
+"4:06"
+],
+[
+206251,
+113,
+"P2",
+true,
+145,
+40,
+"2PtsFG under the basket, pullup jump shot made",
+"3:46"
+],
+[
+200337,
+14,
+"P3",
+false,
+185,
+163,
+"3pt jump shot from center missed",
+"3:20"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"3:05"
+],
+[
+163689,
+14,
+"FT",
+false,
+0,
+0,
+"Free throw missed 2 of 2",
+"3:05"
+],
+[
+200337,
+14,
+"P3",
+false,
+208,
+155,
+"3pt jump shot missed",
+"2:41"
+],
+[
+296082,
+113,
+"P3",
+true,
+219,
+146,
+"3pt jump shot made",
+"2:15"
+],
+[
+401377,
+14,
+"P3",
+false,
+63,
+153,
+"3pt jump shot missed",
+"1:51"
+],
+[
+296082,
+113,
+"P3",
+false,
+136,
+182,
+"3pt jump shot from center missed",
+"1:42"
+],
+[
+159332,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:25"
+],
+[
+159332,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:25"
+],
+[
+296082,
+113,
+"P2",
+true,
+124,
+34,
+"2PtsFG under the basket, driving layup made",
+"1:07"
+],
+[
+159332,
+14,
+"P3",
+false,
+237,
+140,
+"3pt jump shot missed",
+"0:44"
+],
+[
+261208,
+113,
+"P2",
+false,
+133,
+96,
+"2pt turnaround jump shot missed",
+"0:36"
+],
+[
+170619,
+14,
+"P2",
+true,
+155,
+31,
+"2PtsFG under the basket, jump shot made",
+"0:15"
+],
+[
+170619,
+14,
+"P2",
+true,
+132,
+26,
+"2PtsFG under the basket, points from fastbreak + after turnover, jump shot made",
+"0:02"
+],
+[
+221602,
+14,
+"P3",
+false,
+28,
+134,
+"3pt jump shot missed",
+"9:25"
+],
+[
+221602,
+14,
+"P3",
+false,
+16,
+103,
+"3pt jump shot missed",
+"8:59"
+],
+[
+153423,
+14,
+"P2",
+false,
+60,
+65,
+"2PtsFG inside left, points from second chance + after turnover, jump shot missed",
+"8:45"
+],
+[
+221602,
+14,
+"P3",
+false,
+251,
+127,
+"3pt jump shot missed",
+"8:40"
+],
+[
+258137,
+113,
+"P2",
+false,
+55,
+43,
+"2pt jump shot missed",
+"8:12"
+],
+[
+317318,
+113,
+"P2",
+false,
+161,
+54,
+"2pt turnaround jump shot missed",
+"8:09"
+],
+[
+214723,
+14,
+"P2",
+false,
+136,
+109,
+"2PtsFG inside center, jump shot missed",
+"7:50"
+],
+[
+221602,
+14,
+"P2",
+false,
+155,
+37,
+"2PtsFG under the basket, points after turnover, jump shot missed",
+"7:14"
+],
+[
+239275,
+113,
+"P2",
+false,
+125,
+33,
+"2PtsFG under the basket, floating jump shot missed",
+"7:07"
+],
+[
+302892,
+14,
+"P2",
+false,
+124,
+52,
+"2pt floating jump shot missed",
+"6:49"
+],
+[
+153423,
+14,
+"P3",
+false,
+22,
+122,
+"3pt jump shot missed",
+"6:39"
+],
+[
+317318,
+113,
+"P2",
+false,
+163,
+41,
+"2pt driving layup missed",
+"6:25"
+],
+[
+221602,
+14,
+"P3",
+false,
+271,
+21,
+"3pt jump shot missed",
+"6:09"
+],
+[
+206251,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"5:49"
+],
+[
+206251,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"5:49"
+],
+[
+214723,
+14,
+"P3",
+true,
+8,
+86,
+"3pt jump shot made",
+"5:25"
+],
+[
+219363,
+113,
+"P2",
+true,
+155,
+32,
+"2PtsFG under the basket, driving layup made",
+"5:05"
+],
+[
+219363,
+113,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"5:05"
+],
+[
+258137,
+113,
+"P2",
+true,
+155,
+44,
+"2PtsFG under the basket, layup made",
+"5:04"
+],
+[
+301664,
+14,
+"P2",
+false,
+114,
+71,
+"2pt jump shot missed",
+"4:56"
+],
+[
+301664,
+14,
+"P3",
+false,
+53,
+171,
+"3pt jump shot missed",
+"4:45"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:50"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:50"
+],
+[
+301664,
+14,
+"P2",
+false,
+132,
+119,
+"2PtsFG inside center, jump shot missed",
+"3:36"
+],
+[
+317318,
+113,
+"P2",
+false,
+159,
+38,
+"2PtsFG under the basket, turnaround jump shot missed",
+"3:18"
+],
+[
+401377,
+14,
+"P3",
+false,
+271,
+60,
+"3pt jump shot missed",
+"3:00"
+],
+[
+159332,
+14,
+"P3",
+true,
+204,
+169,
+"3pt jump shot made",
+"2:25"
+],
+[
+328245,
+14,
+"P3",
+false,
+30,
+142,
+"3pt jump shot missed",
+"2:03"
+],
+[
+317318,
+113,
+"P3",
+true,
+84,
+184,
+"3pt jump shot made",
+"1:52"
+],
+[
+170619,
+14,
+"P2",
+true,
+149,
+43,
+"2PtsFG under the basket, turnaround jump shot made",
+"1:35"
+],
+[
+159332,
+14,
+"P3",
+false,
+231,
+140,
+"3pt jump shot missed",
+"0:40"
+],
+[
+296082,
+113,
+"P3",
+false,
+148,
+179,
+"3pt jump shot from center missed",
+"0:25"
+],
+[
+296082,
+113,
+"P3",
+true,
+275,
+25,
+"3pt jump shot made",
+"8:59"
+],
+[
+317318,
+113,
+"P2",
+false,
+136,
+26,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"8:20"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:34"
+],
+[
+258137,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"7:34"
+],
+[
+163689,
+14,
+"P3",
+false,
+128,
+181,
+"3pt jump shot from center missed",
+"7:13"
+],
+[
+317318,
+113,
+"P2",
+true,
+132,
+34,
+"2PtsFG under the basket, layup made",
+"6:50"
+],
+[
+200337,
+14,
+"P2",
+false,
+51,
+108,
+"2PtsFG inside left, jump shot missed",
+"6:31"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:15"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:15"
+],
+[
+200337,
+14,
+"P2",
+false,
+211,
+38,
+"2PtsFG inside right wing, jump shot missed",
+"5:55"
+],
+[
+221602,
+14,
+"P3",
+false,
+259,
+105,
+"3pt jump shot missed",
+"5:40"
+],
+[
+206251,
+113,
+"P3",
+true,
+220,
+151,
+"3pt jump shot made",
+"5:17"
+],
+[
+206251,
+113,
+"P2",
+true,
+130,
+34,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"4:40"
+],
+[
+159332,
+14,
+"P3",
+false,
+64,
+158,
+"3pt jump shot missed",
+"4:19"
+],
+[
+159332,
+14,
+"P3",
+true,
+270,
+26,
+"3pt jump shot made",
+"4:08"
+],
+[
+296082,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:45"
+],
+[
+296082,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"3:45"
+],
+[
+214723,
+14,
+"P2",
+false,
+51,
+61,
+"2PtsFG inside left, jump shot missed",
+"3:36"
+],
+[
+317318,
+113,
+"P2",
+true,
+152,
+35,
+"2PtsFG under the basket, turnaround jump shot made",
+"3:13"
+],
+[
+200337,
+14,
+"P3",
+false,
+49,
+148,
+"3pt jump shot missed",
+"2:53"
+],
+[
+296082,
+113,
+"P3",
+true,
+8,
+18,
+"3pt jump shot made",
+"2:39"
+],
+[
+214723,
+14,
+"P3",
+false,
+7,
+43,
+"3pt jump shot missed",
+"2:20"
+],
+[
+239275,
+113,
+"P2",
+false,
+66,
+49,
+"2PtsFG inside left, jump shot missed",
+"2:07"
+],
+[
+206251,
+113,
+"P3",
+false,
+65,
+147,
+"3pt jump shot missed",
+"1:59"
+],
+[
+159332,
+14,
+"P3",
+false,
+20,
+109,
+"3pt jump shot missed",
+"1:44"
+],
+[
+159332,
+14,
+"P3",
+false,
+215,
+147,
+"3pt jump shot missed",
+"1:21"
+],
+[
+261208,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:17"
+],
+[
+261208,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:17"
+],
+[
+328112,
+113,
+"P3",
+false,
+249,
+128,
+"3pt jump shot missed",
+"0:55"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:30"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:30"
+],
+[
+401377,
+14,
+"P3",
+false,
+160,
+172,
+"3pt jump shot from center missed",
+"0:06"
+]
+],
+"135063": [
+[
+302154,
+27,
+"P2",
+false,
+103,
+39,
+"2pt driving layup missed",
+"9:44"
+],
+[
+317318,
+113,
+"P2",
+true,
+136,
+112,
+"2PtsFG inside center, jump shot made",
+"9:30"
+],
+[
+302154,
+27,
+"P3",
+true,
+9,
+27,
+"3pt jump shot made",
+"9:09"
+],
+[
+302154,
+27,
+"P2",
+false,
+147,
+31,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"8:42"
+],
+[
+206251,
+113,
+"P2",
+false,
+117,
+35,
+"2PtsFG under the basket, turnaround jump shot missed",
+"8:27"
+],
+[
+392716,
+27,
+"P2",
+false,
+185,
+110,
+"2pt step back jump shot missed",
+"8:12"
+],
+[
+215026,
+27,
+"P3",
+true,
+211,
+149,
+"3pt jump shot made",
+"7:42"
+],
+[
+302154,
+27,
+"P3",
+true,
+15,
+85,
+"3pt jump shot made",
+"7:17"
+],
+[
+219363,
+113,
+"P3",
+false,
+102,
+159,
+"3pt jump shot from center missed",
+"6:52"
+],
+[
+302154,
+27,
+"P2",
+false,
+107,
+114,
+"2pt step back jump shot missed",
+"6:34"
+],
+[
+317318,
+113,
+"P2",
+true,
+159,
+27,
+"2PtsFG under the basket, turnaround jump shot made",
+"6:15"
+],
+[
+215026,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:56"
+],
+[
+215026,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"5:56"
+],
+[
+301995,
+27,
+"P2",
+false,
+178,
+32,
+"2pt turnaround jump shot missed",
+"5:16"
+],
+[
+219363,
+113,
+"P2",
+false,
+154,
+21,
+"2PtsFG under the basket, reverse lay-up missed",
+"5:03"
+],
+[
+392716,
+27,
+"P2",
+true,
+147,
+19,
+"2PtsFG under the basket, driving layup made",
+"4:48"
+],
+[
+392716,
+27,
+"P3",
+false,
+160,
+162,
+"3pt pullup jump shot missed",
+"4:23"
+],
+[
+261208,
+113,
+"P3",
+false,
+268,
+41,
+"3pt jump shot missed",
+"4:11"
+],
+[
+392716,
+27,
+"P2",
+false,
+122,
+38,
+"2PtsFG under the basket, driving layup missed",
+"3:51"
+],
+[
+302154,
+27,
+"P3",
+false,
+170,
+165,
+"3pt jump shot missed",
+"3:33"
+],
+[
+393736,
+27,
+"P3",
+false,
+273,
+30,
+"3pt jump shot missed",
+"3:09"
+],
+[
+261208,
+113,
+"P2",
+false,
+171,
+24,
+"2pt jump shot missed",
+"2:58"
+],
+[
+296082,
+113,
+"P2",
+false,
+185,
+60,
+"2pt driving layup missed",
+"2:43"
+],
+[
+203242,
+27,
+"P2",
+false,
+147,
+66,
+"2pt driving layup missed",
+"2:24"
+],
+[
+392716,
+27,
+"P3",
+false,
+250,
+109,
+"3pt jump shot missed",
+"1:59"
+],
+[
+392716,
+27,
+"P3",
+false,
+186,
+161,
+"3pt jump shot missed",
+"1:32"
+],
+[
+258137,
+113,
+"P2",
+false,
+82,
+33,
+"2pt jump shot missed",
+"1:07"
+],
+[
+203242,
+27,
+"P3",
+false,
+34,
+118,
+"3pt jump shot missed",
+"0:50"
+],
+[
+328112,
+113,
+"P2",
+true,
+128,
+28,
+"2PtsFG under the basket, fast break, layup made",
+"0:43"
+],
+[
+203242,
+27,
+"P2",
+false,
+133,
+43,
+"2PtsFG under the basket, turnaround jump shot missed",
+"0:22"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:04"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:04"
+],
+[
+215026,
+27,
+"P3",
+false,
+31,
+137,
+"3pt jump shot missed",
+"0:00"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"9:41"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"9:41"
+],
+[
+342721,
+27,
+"P2",
+true,
+161,
+48,
+"2pt jump shot made",
+"9:17"
+],
+[
+302154,
+27,
+"P2",
+true,
+141,
+38,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"8:59"
+],
+[
+258137,
+113,
+"P2",
+false,
+121,
+38,
+"2PtsFG under the basket, layup missed",
+"8:39"
+],
+[
+302154,
+27,
+"P2",
+false,
+175,
+96,
+"2pt pullup jump shot missed",
+"8:24"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:17"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"8:17"
+],
+[
+258137,
+113,
+"P3",
+false,
+30,
+105,
+"3pt step back jump shot missed",
+"7:50"
+],
+[
+317318,
+113,
+"P2",
+false,
+155,
+27,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"7:14"
+],
+[
+317318,
+113,
+"P2",
+true,
+121,
+31,
+"2PtsFG under the basket, points after turnover, layup made",
+"6:41"
+],
+[
+301995,
+27,
+"P2",
+true,
+131,
+55,
+"2pt turnaround jump shot made",
+"6:20"
+],
+[
+317318,
+113,
+"P3",
+false,
+79,
+153,
+"3pt jump shot missed",
+"5:47"
+],
+[
+296082,
+113,
+"P3",
+false,
+213,
+164,
+"3pt jump shot missed",
+"5:38"
+],
+[
+203242,
+27,
+"P3",
+false,
+177,
+163,
+"3pt jump shot from center missed",
+"5:26"
+],
+[
+317318,
+113,
+"P2",
+true,
+152,
+35,
+"2PtsFG under the basket, layup made",
+"5:17"
+],
+[
+301995,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:58"
+],
+[
+301995,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"4:58"
+],
+[
+219363,
+113,
+"P3",
+false,
+148,
+169,
+"3pt step back jump shot missed",
+"4:04"
+],
+[
+302154,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:55"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:55"
+],
+[
+392716,
+27,
+"P3",
+false,
+63,
+148,
+"3pt jump shot missed",
+"3:41"
+],
+[
+261208,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 3 free throws made",
+"3:29"
+],
+[
+261208,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 3 free throws missed",
+"3:29"
+],
+[
+261208,
+113,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"3:29"
+],
+[
+301995,
+27,
+"P2",
+false,
+192,
+43,
+"2PtsFG inside right, jump shot missed",
+"3:04"
+],
+[
+317318,
+113,
+"P3",
+true,
+270,
+39,
+"3pt jump shot made",
+"2:46"
+],
+[
+239275,
+113,
+"P2",
+true,
+158,
+29,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"2:06"
+],
+[
+239275,
+113,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"2:06"
+],
+[
+239275,
+113,
+"P2",
+false,
+124,
+30,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"1:29"
+],
+[
+342721,
+27,
+"P2",
+true,
+83,
+98,
+"2PtsFG inside left, jump shot made",
+"1:09"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:46"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:46"
+],
+[
+302154,
+27,
+"P2",
+false,
+166,
+36,
+"2pt driving layup missed",
+"0:38"
+],
+[
+261208,
+113,
+"P3",
+false,
+268,
+31,
+"3pt jump shot missed",
+"0:15"
+],
+[
+302154,
+27,
+"P3",
+false,
+98,
+162,
+"3pt pullup jump shot missed",
+"0:01"
+],
+[
+200399,
+27,
+"P2",
+true,
+153,
+36,
+"2PtsFG under the basket, layup made",
+"9:44"
+],
+[
+328255,
+113,
+"P2",
+false,
+131,
+87,
+"2pt turnaround jump shot missed",
+"9:22"
+],
+[
+302154,
+27,
+"P3",
+true,
+16,
+99,
+"3pt jump shot made",
+"9:03"
+],
+[
+317318,
+113,
+"P3",
+false,
+90,
+159,
+"3pt jump shot missed",
+"8:45"
+],
+[
+317318,
+113,
+"P2",
+true,
+150,
+47,
+"2PtsFG under the basket, turnaround jump shot made",
+"8:36"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 3 free throws made",
+"8:12"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 3 free throws made",
+"8:12"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"8:12"
+],
+[
+215026,
+27,
+"P3",
+true,
+187,
+161,
+"3pt step back jump shot made",
+"7:41"
+],
+[
+239275,
+113,
+"P2",
+false,
+162,
+41,
+"layup missed",
+"7:13"
+],
+[
+206251,
+113,
+"P2",
+false,
+122,
+32,
+"2PtsFG under the basket, layup missed",
+"7:01"
+],
+[
+342721,
+27,
+"P2",
+false,
+132,
+46,
+"2PtsFG under the basket, turnaround jump shot missed",
+"6:51"
+],
+[
+296082,
+113,
+"P3",
+false,
+207,
+162,
+"3pt jump shot missed",
+"6:25"
+],
+[
+302154,
+27,
+"P2",
+false,
+120,
+24,
+"2PtsFG under the basket, points after turnover, eurostep missed",
+"5:49"
+],
+[
+200399,
+27,
+"P2",
+true,
+179,
+28,
+"layup made",
+"5:37"
+],
+[
+261208,
+113,
+"P3",
+false,
+272,
+23,
+"3pt jump shot missed",
+"4:58"
+],
+[
+258137,
+113,
+"P2",
+true,
+139,
+73,
+"2pt fadeaway jump shot made",
+"4:48"
+],
+[
+392716,
+27,
+"P2",
+false,
+77,
+52,
+"2pt pullup jump shot missed",
+"4:31"
+],
+[
+258137,
+113,
+"P3",
+false,
+185,
+159,
+"3pt jump shot from center missed",
+"4:17"
+],
+[
+200399,
+27,
+"P3",
+false,
+14,
+73,
+"3pt jump shot missed",
+"4:03"
+],
+[
+261208,
+113,
+"P3",
+false,
+166,
+164,
+"3pt jump shot missed",
+"3:37"
+],
+[
+392716,
+27,
+"P3",
+false,
+11,
+22,
+"3pt jump shot missed",
+"3:27"
+],
+[
+302154,
+27,
+"P2",
+true,
+147,
+111,
+"2pt pullup jump shot made",
+"3:14"
+],
+[
+206251,
+113,
+"P2",
+false,
+99,
+119,
+"2PtsFG inside center, jump shot missed",
+"2:58"
+],
+[
+392716,
+27,
+"P3",
+true,
+245,
+115,
+"3pt step back jump shot made",
+"2:50"
+],
+[
+261208,
+113,
+"P3",
+false,
+16,
+96,
+"3pt jump shot missed",
+"2:27"
+],
+[
+392716,
+27,
+"P3",
+false,
+209,
+152,
+"3pt step back jump shot missed",
+"2:03"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:44"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:44"
+],
+[
+206251,
+113,
+"P2",
+true,
+124,
+26,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"1:25"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:15"
+],
+[
+302154,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:15"
+],
+[
+302154,
+27,
+"P2",
+false,
+104,
+55,
+"2pt floating jump shot missed",
+"1:02"
+],
+[
+258137,
+113,
+"P3",
+true,
+59,
+148,
+"3pt jump shot made",
+"0:54"
+],
+[
+328255,
+113,
+"P3",
+true,
+49,
+139,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot made",
+"0:22"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:06"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:06"
+],
+[
+206251,
+113,
+"P2",
+true,
+132,
+61,
+"2pt jump shot made",
+"9:49"
+],
+[
+392716,
+27,
+"P3",
+false,
+34,
+117,
+"3pt step back jump shot missed",
+"9:01"
+],
+[
+200399,
+27,
+"P2",
+true,
+170,
+30,
+"2pt jump shot inside the paint made",
+"8:49"
+],
+[
+392716,
+27,
+"P2",
+false,
+155,
+27,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"8:38"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:21"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:21"
+],
+[
+393736,
+27,
+"P2",
+true,
+153,
+29,
+"2PtsFG under the basket, driving layup made",
+"8:02"
+],
+[
+215026,
+27,
+"P3",
+false,
+83,
+156,
+"3pt jump shot missed",
+"7:34"
+],
+[
+258137,
+113,
+"P2",
+false,
+121,
+28,
+"2PtsFG under the basket, layup missed",
+"7:19"
+],
+[
+296082,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:07"
+],
+[
+296082,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:07"
+],
+[
+215026,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"6:38"
+],
+[
+215026,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"6:38"
+],
+[
+219363,
+113,
+"P3",
+false,
+218,
+143,
+"3pt jump shot missed",
+"6:22"
+],
+[
+206251,
+113,
+"P3",
+false,
+188,
+157,
+"3pt jump shot missed",
+"6:08"
+],
+[
+342721,
+27,
+"P2",
+false,
+124,
+45,
+"2PtsFG under the basket, turnaround jump shot missed",
+"5:51"
+],
+[
+317318,
+113,
+"P2",
+false,
+156,
+70,
+"2pt fadeaway jump shot missed",
+"5:15"
+],
+[
+328255,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"5:11"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:11"
+],
+[
+215026,
+27,
+"P3",
+false,
+40,
+126,
+"3pt jump shot missed",
+"4:57"
+],
+[
+200399,
+27,
+"P2",
+false,
+127,
+42,
+"2PtsFG under the basket, turnaround jump shot missed",
+"4:48"
+],
+[
+206251,
+113,
+"P2",
+false,
+136,
+65,
+"2pt driving layup missed",
+"4:31"
+],
+[
+215026,
+27,
+"P2",
+false,
+136,
+64,
+"2pt driving layup missed",
+"4:18"
+],
+[
+258137,
+113,
+"P3",
+true,
+22,
+104,
+"3pt jump shot made",
+"4:03"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:50"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:50"
+],
+[
+178705,
+27,
+"P2",
+true,
+143,
+53,
+"layup made",
+"3:01"
+],
+[
+328255,
+113,
+"P3",
+false,
+63,
+146,
+"3pt jump shot missed",
+"2:49"
+],
+[
+392716,
+27,
+"P3",
+false,
+7,
+29,
+"3pt jump shot missed",
+"2:38"
+],
+[
+317318,
+113,
+"P2",
+true,
+143,
+48,
+"2PtsFG under the basket, layup made",
+"2:23"
+],
+[
+302154,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:05"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:05"
+],
+[
+258137,
+113,
+"P2",
+false,
+161,
+59,
+"layup missed",
+"1:37"
+],
+[
+302154,
+27,
+"P2",
+false,
+79,
+45,
+"2pt step back jump shot missed",
+"1:27"
+],
+[
+178705,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:26"
+],
+[
+178705,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:26"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:25"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:25"
+],
+[
+215026,
+27,
+"P3",
+false,
+7,
+14,
+"3pt jump shot missed",
+"1:12"
+],
+[
+239275,
+113,
+"P2",
+false,
+129,
+63,
+"layup missed",
+"0:53"
+],
+[
+215026,
+27,
+"P2",
+false,
+196,
+34,
+"2PtsFG inside right wing, jump shot missed",
+"0:30"
+],
+[
+258137,
+113,
+"P3",
+false,
+166,
+165,
+"3pt jump shot from center missed",
+"0:24"
+],
+[
+258137,
+113,
+"P3",
+true,
+273,
+23,
+"3pt jump shot made",
+"0:18"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"free throw made",
+"0:18"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:09"
+],
+[
+258137,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:09"
+],
+[
+203242,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:06"
+],
+[
+203242,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:06"
+]
+],
+"135064": [
+[
+302892,
+14,
+"P2",
+false,
+208,
+50,
+"2PtsFG inside right, jump shot missed",
+"9:45"
+],
+[
+328245,
+14,
+"P2",
+true,
+188,
+111,
+"2PtsFG inside center, jump shot made",
+"9:42"
+],
+[
+374577,
+9716,
+"P2",
+true,
+155,
+103,
+"2pt jump shot made",
+"9:21"
+],
+[
+214723,
+14,
+"P3",
+false,
+159,
+186,
+"3pt jump shot from center missed",
+"8:57"
+],
+[
+302892,
+14,
+"P2",
+true,
+143,
+36,
+"2PtsFG under the basket, points from fastbreak + after turnover, reverse lay-up made",
+"8:29"
+],
+[
+214723,
+14,
+"P2",
+false,
+120,
+61,
+"2pt driving layup missed",
+"7:55"
+],
+[
+300668,
+9716,
+"P3",
+false,
+110,
+164,
+"3pt jump shot from center missed",
+"7:46"
+],
+[
+302892,
+14,
+"P2",
+false,
+143,
+112,
+"2PtsFG inside center, jump shot missed",
+"7:26"
+],
+[
+214723,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:59"
+],
+[
+214723,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:59"
+],
+[
+214723,
+14,
+"P2",
+false,
+123,
+53,
+"layup missed",
+"6:45"
+],
+[
+214723,
+14,
+"P2",
+true,
+119,
+89,
+"layup made",
+"6:39"
+],
+[
+300672,
+9716,
+"P3",
+false,
+206,
+179,
+"3pt jump shot missed",
+"6:24"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"6:12"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"6:12"
+],
+[
+302892,
+14,
+"P2",
+false,
+90,
+112,
+"2PtsFG inside center, jump shot missed",
+"6:01"
+],
+[
+373877,
+9716,
+"P2",
+true,
+133,
+32,
+"2PtsFG under the basket, layup made",
+"5:46"
+],
+[
+163689,
+14,
+"P2",
+true,
+158,
+139,
+"2PtsFG inside center, jump shot made",
+"5:27"
+],
+[
+159332,
+14,
+"P3",
+false,
+269,
+40,
+"3pt jump shot missed",
+"5:06"
+],
+[
+373877,
+9716,
+"P2",
+true,
+133,
+30,
+"2PtsFG under the basket, layup made",
+"4:52"
+],
+[
+301664,
+14,
+"P3",
+false,
+233,
+146,
+"3pt jump shot missed",
+"4:35"
+],
+[
+300672,
+9716,
+"P2",
+false,
+79,
+44,
+"2pt pullup jump shot missed",
+"4:18"
+],
+[
+301664,
+14,
+"P2",
+true,
+126,
+36,
+"2PtsFG under the basket, reverse lay-up made",
+"3:53"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:51"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:51"
+],
+[
+373877,
+9716,
+"P2",
+true,
+156,
+31,
+"2PtsFG under the basket, jump shot made",
+"3:42"
+],
+[
+163689,
+14,
+"P2",
+false,
+140,
+125,
+"2pt pullup jump shot missed",
+"3:27"
+],
+[
+300672,
+9716,
+"P3",
+false,
+92,
+165,
+"3pt jump shot from center missed",
+"3:09"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:04"
+],
+[
+373877,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:04"
+],
+[
+214723,
+14,
+"P2",
+true,
+140,
+71,
+"2pt floating jump shot made",
+"2:58"
+],
+[
+170619,
+14,
+"P2",
+false,
+206,
+59,
+"2PtsFG inside right, points after turnover, jump shot missed",
+"2:05"
+],
+[
+170619,
+14,
+"P2",
+true,
+141,
+76,
+"2pt hook shot made",
+"1:36"
+],
+[
+217250,
+9716,
+"P3",
+false,
+63,
+154,
+"3pt jump shot missed",
+"1:26"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:26"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:26"
+],
+[
+200337,
+14,
+"P3",
+true,
+91,
+173,
+"3pt jump shot from center made",
+"1:17"
+],
+[
+300672,
+9716,
+"P3",
+false,
+269,
+70,
+"3pt jump shot missed",
+"1:02"
+],
+[
+419538,
+14,
+"P3",
+false,
+34,
+135,
+"3pt jump shot missed",
+"0:51"
+],
+[
+300672,
+9716,
+"P2",
+false,
+199,
+95,
+"2pt pullup jump shot missed",
+"0:30"
+],
+[
+200337,
+14,
+"P3",
+false,
+226,
+147,
+"3pt jump shot missed",
+"9:37"
+],
+[
+374577,
+9716,
+"P2",
+false,
+166,
+109,
+"2pt pullup jump shot missed",
+"9:16"
+],
+[
+221602,
+14,
+"P3",
+true,
+37,
+137,
+"3pt jump shot made",
+"9:06"
+],
+[
+214723,
+14,
+"P2",
+false,
+158,
+82,
+"2pt floating jump shot missed",
+"8:32"
+],
+[
+374160,
+9716,
+"P2",
+false,
+256,
+30,
+"2PtsFG inside right wing, jump shot missed",
+"8:12"
+],
+[
+217250,
+9716,
+"P3",
+false,
+86,
+165,
+"3pt jump shot missed",
+"8:01"
+],
+[
+159332,
+14,
+"P2",
+false,
+156,
+114,
+"2pt pullup jump shot missed",
+"7:45"
+],
+[
+374577,
+9716,
+"P3",
+false,
+33,
+134,
+"3pt jump shot missed",
+"7:34"
+],
+[
+300673,
+9716,
+"P3",
+false,
+68,
+147,
+"3pt jump shot missed",
+"7:26"
+],
+[
+200337,
+14,
+"P3",
+false,
+237,
+128,
+"3pt jump shot missed",
+"7:11"
+],
+[
+159332,
+14,
+"P3",
+false,
+16,
+109,
+"3pt jump shot missed",
+"7:04"
+],
+[
+170619,
+14,
+"P3",
+false,
+17,
+97,
+"3pt jump shot missed",
+"6:51"
+],
+[
+214723,
+14,
+"P2",
+false,
+120,
+51,
+"2pt driving layup missed",
+"6:21"
+],
+[
+374577,
+9716,
+"P3",
+false,
+14,
+82,
+"3pt jump shot missed",
+"6:03"
+],
+[
+200337,
+14,
+"P2",
+true,
+147,
+28,
+"2PtsFG under the basket, fast break, reverse lay-up made",
+"5:51"
+],
+[
+374577,
+9716,
+"P2",
+true,
+158,
+31,
+"2PtsFG under the basket, jump shot made",
+"5:29"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"5:29"
+],
+[
+200337,
+14,
+"P2",
+false,
+130,
+102,
+"2pt floating jump shot missed",
+"5:12"
+],
+[
+419538,
+14,
+"P3",
+true,
+264,
+90,
+"3pt jump shot made",
+"4:47"
+],
+[
+374577,
+9716,
+"P2",
+true,
+75,
+46,
+"2pt pullup jump shot made",
+"4:36"
+],
+[
+214723,
+14,
+"P2",
+false,
+125,
+39,
+"2PtsFG under the basket, driving layup missed",
+"4:25"
+],
+[
+200337,
+14,
+"P2",
+true,
+143,
+39,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"4:12"
+],
+[
+300673,
+9716,
+"P3",
+false,
+21,
+98,
+"3pt jump shot missed",
+"3:51"
+],
+[
+214723,
+14,
+"P3",
+true,
+4,
+44,
+"3pt jump shot made",
+"3:31"
+],
+[
+300672,
+9716,
+"P2",
+false,
+130,
+42,
+"2PtsFG under the basket, floating jump shot missed",
+"3:16"
+],
+[
+214723,
+14,
+"P2",
+true,
+148,
+37,
+"2PtsFG under the basket, fast break, layup made",
+"3:02"
+],
+[
+300668,
+9716,
+"P2",
+false,
+155,
+39,
+"2PtsFG under the basket, jump shot missed",
+"2:53"
+],
+[
+200337,
+14,
+"P3",
+true,
+202,
+159,
+"3pt step back jump shot made",
+"2:32"
+],
+[
+300672,
+9716,
+"P2",
+false,
+157,
+67,
+"2pt jump shot missed",
+"2:11"
+],
+[
+300668,
+9716,
+"P3",
+false,
+211,
+157,
+"3pt jump shot missed",
+"2:06"
+],
+[
+419538,
+14,
+"P3",
+false,
+270,
+23,
+"3pt jump shot missed",
+"1:44"
+],
+[
+214723,
+14,
+"P2",
+false,
+143,
+40,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup missed",
+"1:33"
+],
+[
+373877,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:24"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:24"
+],
+[
+374577,
+9716,
+"P3",
+true,
+12,
+24,
+"3pt jump shot made",
+"1:14"
+],
+[
+163689,
+14,
+"P3",
+false,
+98,
+180,
+"3pt jump shot from center missed",
+"0:50"
+],
+[
+200337,
+14,
+"P2",
+true,
+124,
+34,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"0:28"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:13"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:13"
+],
+[
+159332,
+14,
+"P3",
+false,
+26,
+126,
+"3pt jump shot missed",
+"0:02"
+],
+[
+200337,
+14,
+"P2",
+false,
+113,
+27,
+"2pt turnaround jump shot missed",
+"9:36"
+],
+[
+214723,
+14,
+"P3",
+false,
+273,
+35,
+"3pt jump shot missed",
+"9:35"
+],
+[
+221602,
+14,
+"P3",
+false,
+205,
+175,
+"3pt jump shot missed",
+"9:28"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:13"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:13"
+],
+[
+163689,
+14,
+"P2",
+false,
+211,
+43,
+"2pt pullup jump shot missed",
+"9:00"
+],
+[
+373877,
+9716,
+"P2",
+true,
+127,
+28,
+"2PtsFG under the basket, driving layup made",
+"8:46"
+],
+[
+302892,
+14,
+"P3",
+false,
+226,
+149,
+"3pt jump shot missed",
+"8:24"
+],
+[
+373877,
+9716,
+"P2",
+false,
+146,
+30,
+"2PtsFG under the basket, pullup jump shot missed",
+"8:14"
+],
+[
+200337,
+14,
+"P2",
+false,
+135,
+35,
+"2PtsFG under the basket, layup missed",
+"7:55"
+],
+[
+374577,
+9716,
+"P2",
+true,
+140,
+36,
+"2PtsFG under the basket, driving layup made",
+"7:43"
+],
+[
+221602,
+14,
+"P2",
+false,
+144,
+56,
+"2pt floating jump shot missed",
+"7:18"
+],
+[
+217250,
+9716,
+"P2",
+false,
+144,
+77,
+"2pt jump shot missed",
+"7:01"
+],
+[
+200337,
+14,
+"P3",
+false,
+268,
+84,
+"3pt jump shot missed",
+"6:50"
+],
+[
+200337,
+14,
+"P2",
+true,
+157,
+29,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:34"
+],
+[
+221602,
+14,
+"P2",
+true,
+130,
+39,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:04"
+],
+[
+373877,
+9716,
+"P2",
+false,
+150,
+40,
+"2PtsFG under the basket, turnaround jump shot missed",
+"5:41"
+],
+[
+373877,
+9716,
+"P2",
+true,
+146,
+35,
+"2PtsFG under the basket, jump shot made",
+"5:32"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"free throw missed",
+"5:32"
+],
+[
+300668,
+9716,
+"P2",
+false,
+113,
+96,
+"2pt floating jump shot missed",
+"5:21"
+],
+[
+300668,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:47"
+],
+[
+300668,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:47"
+],
+[
+200337,
+14,
+"P3",
+false,
+10,
+57,
+"3pt jump shot missed",
+"4:25"
+],
+[
+300672,
+9716,
+"P2",
+false,
+155,
+30,
+"2PtsFG under the basket, turnaround jump shot missed",
+"4:13"
+],
+[
+200337,
+14,
+"P3",
+true,
+22,
+120,
+"3pt jump shot made",
+"3:49"
+],
+[
+300672,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:37"
+],
+[
+300672,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:37"
+],
+[
+300672,
+9716,
+"P3",
+false,
+49,
+145,
+"3pt jump shot missed",
+"3:07"
+],
+[
+259170,
+9716,
+"P2",
+true,
+125,
+41,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"2:48"
+],
+[
+163689,
+14,
+"P2",
+false,
+152,
+118,
+"2PtsFG inside center, jump shot missed",
+"2:30"
+],
+[
+373877,
+9716,
+"P2",
+false,
+125,
+46,
+"2PtsFG under the basket, layup missed",
+"2:16"
+],
+[
+159332,
+14,
+"P2",
+false,
+212,
+97,
+"2PtsFG inside right, jump shot missed",
+"2:06"
+],
+[
+300672,
+9716,
+"P2",
+true,
+125,
+35,
+"2PtsFG under the basket, driving layup made",
+"1:50"
+],
+[
+163689,
+14,
+"P2",
+false,
+109,
+96,
+"2pt jump shot missed",
+"1:30"
+],
+[
+170619,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:16"
+],
+[
+170619,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:16"
+],
+[
+373877,
+9716,
+"P2",
+true,
+145,
+37,
+"2PtsFG under the basket, pullup jump shot made",
+"1:00"
+],
+[
+159332,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:40"
+],
+[
+159332,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:40"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"0:21"
+],
+[
+300672,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:21"
+],
+[
+300672,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:21"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:05"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:05"
+],
+[
+300672,
+9716,
+"P3",
+false,
+252,
+243,
+"3PtsFG back court, jump shot missed",
+"0:01"
+],
+[
+300672,
+9716,
+"P2",
+false,
+210,
+41,
+"2pt floating jump shot missed",
+"9:54"
+],
+[
+217250,
+9716,
+"P2",
+true,
+133,
+30,
+"2PtsFG under the basket, pullup jump shot made",
+"9:50"
+],
+[
+200337,
+14,
+"P2",
+false,
+148,
+61,
+"2pt floating jump shot missed",
+"9:26"
+],
+[
+373877,
+9716,
+"P2",
+true,
+124,
+39,
+"2PtsFG under the basket, fast break, turnaround jump shot made",
+"9:15"
+],
+[
+214723,
+14,
+"P2",
+false,
+190,
+102,
+"2PtsFG inside right, jump shot missed",
+"8:53"
+],
+[
+300672,
+9716,
+"P3",
+true,
+45,
+152,
+"3pt jump shot made",
+"8:25"
+],
+[
+163689,
+14,
+"P2",
+true,
+223,
+72,
+"2pt pullup jump shot made",
+"8:03"
+],
+[
+301664,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:29"
+],
+[
+301664,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:29"
+],
+[
+217250,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"7:11"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:11"
+],
+[
+163689,
+14,
+"P2",
+false,
+70,
+88,
+"2pt pullup jump shot missed",
+"6:56"
+],
+[
+300668,
+9716,
+"P2",
+false,
+141,
+30,
+"2PtsFG under the basket, layup missed",
+"6:42"
+],
+[
+301664,
+14,
+"P2",
+true,
+133,
+44,
+"2PtsFG under the basket, layup made",
+"6:34"
+],
+[
+217250,
+9716,
+"P2",
+false,
+113,
+76,
+"2pt fadeaway jump shot missed",
+"6:17"
+],
+[
+300668,
+9716,
+"P3",
+false,
+23,
+127,
+"3pt jump shot missed",
+"6:11"
+],
+[
+301664,
+14,
+"P2",
+false,
+136,
+37,
+"2PtsFG under the basket, layup missed",
+"5:54"
+],
+[
+214723,
+14,
+"P2",
+false,
+162,
+41,
+"2PtsFG inside paint, points from fastbreak + after turnover, layup missed",
+"5:50"
+],
+[
+163689,
+14,
+"P2",
+true,
+209,
+40,
+"2PtsFG inside right wing, jump shot made",
+"5:07"
+],
+[
+373877,
+9716,
+"P2",
+false,
+118,
+43,
+"layup missed",
+"4:44"
+],
+[
+163689,
+14,
+"P2",
+false,
+181,
+109,
+"2PtsFG inside center, fast break, jump shot missed",
+"4:37"
+],
+[
+374577,
+9716,
+"P3",
+false,
+211,
+164,
+"3pt jump shot missed",
+"4:23"
+],
+[
+301664,
+14,
+"P3",
+false,
+105,
+175,
+"3pt jump shot from center missed",
+"4:06"
+],
+[
+374577,
+9716,
+"P3",
+false,
+252,
+114,
+"3pt jump shot missed",
+"3:51"
+],
+[
+163689,
+14,
+"P2",
+true,
+147,
+41,
+"2PtsFG under the basket, driving layup made",
+"3:35"
+],
+[
+373877,
+9716,
+"P2",
+true,
+147,
+41,
+"2PtsFG under the basket, layup made",
+"3:11"
+],
+[
+170619,
+14,
+"P2",
+false,
+140,
+28,
+"2PtsFG under the basket, points after turnover, layup missed",
+"2:29"
+],
+[
+259170,
+9716,
+"P3",
+true,
+264,
+99,
+"3pt jump shot made",
+"2:10"
+],
+[
+163689,
+14,
+"P2",
+true,
+198,
+99,
+"2pt pullup jump shot made",
+"1:47"
+],
+[
+163689,
+14,
+"P2",
+false,
+183,
+36,
+"2PtsFG inside paint, points after turnover, reverse lay-up missed",
+"1:23"
+],
+[
+214723,
+14,
+"P2",
+false,
+189,
+112,
+"2PtsFG inside center, points from second chance + after turnover, jump shot missed",
+"1:10"
+],
+[
+200337,
+14,
+"P2",
+true,
+154,
+31,
+"2PtsFG under the basket, points from second chance + after turnover, jump shot made",
+"0:53"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:42"
+],
+[
+373877,
+9716,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:42"
+],
+[
+200337,
+14,
+"P2",
+false,
+213,
+84,
+"2pt floating jump shot missed",
+"0:19"
+],
+[
+374577,
+9716,
+"P3",
+true,
+202,
+155,
+"3pt jump shot made",
+"0:07"
+],
+[
+214723,
+14,
+"P3",
+true,
+61,
+161,
+"3pt jump shot made",
+"0:00"
+]
+],
+"135065": [
+[
+302892,
+14,
+"P2",
+false,
+208,
+45,
+"2PtsFG inside right, points after turnover, jump shot missed",
+"9:29"
+],
+[
+302154,
+27,
+"P2",
+true,
+154,
+34,
+"2PtsFG under the basket, layup made",
+"9:16"
+],
+[
+214723,
+14,
+"P3",
+true,
+7,
+31,
+"3pt jump shot made",
+"8:58"
+],
+[
+163689,
+14,
+"P2",
+true,
+71,
+43,
+"2PtsFG inside left, points after turnover, jump shot made",
+"8:10"
+],
+[
+215026,
+27,
+"P3",
+false,
+60,
+160,
+"3pt jump shot missed",
+"7:45"
+],
+[
+302892,
+14,
+"P2",
+true,
+118,
+30,
+"2PtsFG under the basket, reverse lay-up made",
+"7:15"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:58"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:58"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:29"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:29"
+],
+[
+221602,
+14,
+"P3",
+true,
+4,
+55,
+"3PtsFG outside left wing, points from fastbreak + after turnover, jump shot made",
+"6:12"
+],
+[
+392716,
+27,
+"P3",
+true,
+217,
+164,
+"3pt jump shot made",
+"5:56"
+],
+[
+163689,
+14,
+"P2",
+false,
+195,
+133,
+"2PtsFG inside center, jump shot missed",
+"5:31"
+],
+[
+302154,
+27,
+"P3",
+false,
+147,
+182,
+"3pt jump shot missed",
+"4:42"
+],
+[
+302892,
+14,
+"P2",
+true,
+134,
+35,
+"2PtsFG under the basket, layup made",
+"4:23"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:03"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:03"
+],
+[
+170619,
+14,
+"P2",
+false,
+123,
+37,
+"2PtsFG under the basket, points after turnover, layup missed",
+"3:27"
+],
+[
+392716,
+27,
+"P3",
+true,
+16,
+98,
+"3pt step back jump shot made",
+"3:06"
+],
+[
+302154,
+27,
+"P2",
+false,
+161,
+35,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup missed",
+"2:43"
+],
+[
+302154,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:27"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:27"
+],
+[
+392716,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:07"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:07"
+],
+[
+163689,
+14,
+"P2",
+false,
+185,
+109,
+"2pt pullup jump shot missed",
+"1:50"
+],
+[
+170619,
+14,
+"P2",
+false,
+131,
+37,
+"2PtsFG under the basket, layup missed",
+"1:38"
+],
+[
+342721,
+27,
+"P2",
+false,
+151,
+57,
+"layup missed",
+"1:29"
+],
+[
+200337,
+14,
+"P3",
+false,
+268,
+29,
+"3pt jump shot missed",
+"1:10"
+],
+[
+302000,
+27,
+"P3",
+true,
+7,
+37,
+"3pt jump shot made",
+"0:47"
+],
+[
+301664,
+14,
+"P2",
+false,
+106,
+74,
+"2pt driving layup missed",
+"0:28"
+],
+[
+342721,
+27,
+"P2",
+false,
+120,
+38,
+"2PtsFG under the basket, jump shot missed",
+"0:05"
+],
+[
+163689,
+14,
+"P3",
+false,
+210,
+229,
+"3PtsFG back court, jump shot missed",
+"0:01"
+],
+[
+159332,
+14,
+"P2",
+false,
+132,
+73,
+"layup missed",
+"9:55"
+],
+[
+302000,
+27,
+"P3",
+true,
+9,
+28,
+"3pt jump shot made",
+"9:37"
+],
+[
+214723,
+14,
+"P3",
+false,
+245,
+126,
+"3pt jump shot missed",
+"9:22"
+],
+[
+302154,
+27,
+"P2",
+true,
+144,
+52,
+"layup made",
+"9:09"
+],
+[
+221602,
+14,
+"P2",
+true,
+136,
+55,
+"2pt floating jump shot made",
+"8:55"
+],
+[
+215026,
+27,
+"P2",
+false,
+163,
+92,
+"layup missed",
+"8:30"
+],
+[
+203242,
+27,
+"P2",
+true,
+136,
+35,
+"2PtsFG under the basket, pullup jump shot made",
+"8:12"
+],
+[
+221602,
+14,
+"P3",
+false,
+30,
+134,
+"3pt jump shot missed",
+"7:57"
+],
+[
+200337,
+14,
+"P2",
+true,
+44,
+91,
+"2PtsFG inside left, jump shot made",
+"7:49"
+],
+[
+302000,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:39"
+],
+[
+302000,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:39"
+],
+[
+200337,
+14,
+"P3",
+false,
+60,
+159,
+"3pt jump shot missed",
+"7:32"
+],
+[
+170619,
+14,
+"P2",
+false,
+132,
+78,
+"2PtsFG inside paint, points from fastbreak + after turnover, floating jump shot missed",
+"7:13"
+],
+[
+221602,
+14,
+"P2",
+false,
+97,
+48,
+"layup missed",
+"7:04"
+],
+[
+178705,
+27,
+"P2",
+true,
+225,
+58,
+"2pt pullup jump shot made",
+"6:54"
+],
+[
+163689,
+14,
+"P3",
+false,
+42,
+142,
+"3pt jump shot missed",
+"6:37"
+],
+[
+203242,
+27,
+"P2",
+false,
+175,
+31,
+"2pt floating jump shot missed",
+"6:20"
+],
+[
+200337,
+14,
+"P2",
+true,
+124,
+35,
+"2PtsFG under the basket, fast break, layup made",
+"6:15"
+],
+[
+170619,
+14,
+"P2",
+false,
+193,
+55,
+"2pt turnaround jump shot missed",
+"5:10"
+],
+[
+200337,
+14,
+"P2",
+true,
+130,
+33,
+"2PtsFG under the basket, points from second chance + after turnover, pullup jump shot made",
+"5:06"
+],
+[
+203242,
+27,
+"P2",
+false,
+162,
+52,
+"2pt pullup jump shot missed",
+"4:43"
+],
+[
+203532,
+27,
+"P3",
+false,
+23,
+112,
+"3pt jump shot missed",
+"4:37"
+],
+[
+203532,
+27,
+"P3",
+false,
+19,
+112,
+"3pt jump shot missed",
+"4:31"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"4:30"
+],
+[
+200399,
+27,
+"P2",
+false,
+128,
+35,
+"2PtsFG under the basket, pullup jump shot missed",
+"4:26"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"4:25"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"4:25"
+],
+[
+392716,
+27,
+"P3",
+true,
+65,
+159,
+"3pt jump shot made",
+"4:21"
+],
+[
+170619,
+14,
+"P2",
+true,
+140,
+48,
+"2PtsFG under the basket, turnaround jump shot made",
+"4:02"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:35"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:35"
+],
+[
+170619,
+14,
+"P2",
+false,
+133,
+105,
+"2pt pullup jump shot missed",
+"3:14"
+],
+[
+392716,
+27,
+"P2",
+false,
+148,
+41,
+"2PtsFG under the basket, points after turnover, layup missed",
+"2:44"
+],
+[
+203242,
+27,
+"P2",
+false,
+152,
+42,
+"2PtsFG under the basket, points from second chance + after turnover, layup missed",
+"2:44"
+],
+[
+159332,
+14,
+"P3",
+false,
+264,
+83,
+"3pt jump shot missed",
+"2:15"
+],
+[
+214723,
+14,
+"P2",
+false,
+139,
+24,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup missed",
+"2:02"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"1:59"
+],
+[
+342721,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:50"
+],
+[
+342721,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:50"
+],
+[
+214723,
+14,
+"P3",
+false,
+10,
+73,
+"3pt jump shot missed",
+"1:44"
+],
+[
+302154,
+27,
+"P2",
+false,
+132,
+19,
+"2PtsFG under the basket, turnaround jump shot missed",
+"1:34"
+],
+[
+200337,
+14,
+"P2",
+true,
+148,
+35,
+"2PtsFG under the basket, layup made",
+"1:20"
+],
+[
+200337,
+14,
+"P3",
+false,
+8,
+70,
+"3pt jump shot missed",
+"0:37"
+],
+[
+214723,
+14,
+"P2",
+true,
+124,
+31,
+"2PtsFG under the basket, points from fastbreak + after turnover, pullup jump shot made",
+"0:12"
+],
+[
+215026,
+27,
+"P2",
+true,
+164,
+35,
+"2pt driving layup made",
+"0:01"
+],
+[
+214723,
+14,
+"P2",
+false,
+124,
+105,
+"2pt pullup jump shot missed",
+"9:48"
+],
+[
+302892,
+14,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:02"
+],
+[
+302892,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:02"
+],
+[
+301995,
+27,
+"P2",
+false,
+142,
+49,
+"2PtsFG under the basket, points after turnover, layup missed",
+"8:12"
+],
+[
+200337,
+14,
+"P3",
+false,
+238,
+148,
+"3pt step back jump shot missed",
+"7:50"
+],
+[
+302154,
+27,
+"P3",
+false,
+245,
+121,
+"3pt jump shot missed",
+"7:36"
+],
+[
+221602,
+14,
+"P3",
+true,
+193,
+170,
+"3pt step back jump shot made",
+"7:13"
+],
+[
+302892,
+14,
+"P2",
+true,
+136,
+37,
+"2PtsFG under the basket, points after turnover, alley oop lay-up made",
+"6:20"
+],
+[
+392716,
+27,
+"P3",
+true,
+211,
+162,
+"3pt jump shot made",
+"5:56"
+],
+[
+302892,
+14,
+"P2",
+false,
+159,
+39,
+"2PtsFG under the basket, layup missed",
+"5:33"
+],
+[
+302892,
+14,
+"P2",
+false,
+140,
+41,
+"2PtsFG under the basket, layup missed",
+"5:29"
+],
+[
+302892,
+14,
+"P2",
+false,
+134,
+38,
+"2PtsFG under the basket, layup missed",
+"5:26"
+],
+[
+214723,
+14,
+"P3",
+false,
+253,
+122,
+"3pt jump shot missed",
+"5:24"
+],
+[
+163689,
+14,
+"P2",
+false,
+208,
+87,
+"2PtsFG inside right, jump shot missed",
+"5:10"
+],
+[
+302000,
+27,
+"P3",
+false,
+202,
+170,
+"3pt jump shot missed",
+"4:45"
+],
+[
+221602,
+14,
+"P2",
+false,
+143,
+55,
+"2pt floating jump shot missed",
+"4:23"
+],
+[
+200337,
+14,
+"P2",
+true,
+144,
+40,
+"2PtsFG under the basket, driving layup made",
+"4:08"
+],
+[
+200399,
+27,
+"P2",
+true,
+142,
+26,
+"2PtsFG under the basket, pullup jump shot made",
+"3:51"
+],
+[
+163689,
+14,
+"P2",
+false,
+132,
+38,
+"2PtsFG under the basket, layup missed",
+"3:23"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:08"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:08"
+],
+[
+221602,
+14,
+"P3",
+false,
+9,
+17,
+"3pt jump shot missed",
+"2:59"
+],
+[
+163689,
+14,
+"P2",
+false,
+138,
+127,
+"2PtsFG inside center, points after turnover, jump shot missed",
+"2:36"
+],
+[
+170619,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:35"
+],
+[
+170619,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"2:35"
+],
+[
+392716,
+27,
+"P3",
+false,
+43,
+143,
+"3pt jump shot missed",
+"2:17"
+],
+[
+221602,
+14,
+"P3",
+true,
+225,
+144,
+"3pt jump shot made",
+"2:01"
+],
+[
+215026,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:43"
+],
+[
+215026,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:43"
+],
+[
+159332,
+14,
+"P3",
+false,
+112,
+184,
+"3pt jump shot from center missed",
+"1:24"
+],
+[
+302154,
+27,
+"P3",
+false,
+206,
+176,
+"3pt jump shot missed",
+"0:58"
+],
+[
+221602,
+14,
+"P2",
+false,
+156,
+67,
+"2pt driving layup missed",
+"0:40"
+],
+[
+159332,
+14,
+"P2",
+false,
+135,
+30,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"0:01"
+],
+[
+392716,
+27,
+"P2",
+true,
+119,
+30,
+"2PtsFG under the basket, driving layup made",
+"9:45"
+],
+[
+163689,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"9:17"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:17"
+],
+[
+342721,
+27,
+"P2",
+true,
+121,
+39,
+"2PtsFG under the basket, fast break, pullup jump shot made",
+"9:08"
+],
+[
+163689,
+14,
+"P2",
+true,
+157,
+122,
+"2pt pullup jump shot made",
+"8:42"
+],
+[
+163689,
+14,
+"P2",
+false,
+147,
+122,
+"2pt pullup jump shot missed",
+"8:07"
+],
+[
+302000,
+27,
+"P2",
+false,
+209,
+41,
+"2pt step back jump shot missed",
+"7:43"
+],
+[
+163689,
+14,
+"P2",
+false,
+83,
+71,
+"2pt floating jump shot missed",
+"7:04"
+],
+[
+215026,
+27,
+"P3",
+false,
+42,
+150,
+"3pt jump shot missed",
+"6:41"
+],
+[
+203242,
+27,
+"P2",
+false,
+125,
+37,
+"2PtsFG under the basket, layup missed",
+"6:36"
+],
+[
+159332,
+14,
+"P3",
+false,
+236,
+144,
+"3pt jump shot missed",
+"6:28"
+],
+[
+200337,
+14,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"6:11"
+],
+[
+200337,
+14,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"6:11"
+],
+[
+301664,
+14,
+"P2",
+true,
+121,
+57,
+"2pt jump shot made",
+"5:58"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"5:36"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:36"
+],
+[
+214723,
+14,
+"P3",
+false,
+45,
+137,
+"3pt jump shot missed",
+"5:20"
+],
+[
+163689,
+14,
+"P2",
+true,
+158,
+37,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"5:05"
+],
+[
+302154,
+27,
+"P3",
+false,
+222,
+153,
+"3pt jump shot missed",
+"4:43"
+],
+[
+214723,
+14,
+"P2",
+true,
+154,
+37,
+"2PtsFG under the basket, driving layup made",
+"4:22"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:14"
+],
+[
+302154,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:14"
+],
+[
+163689,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:55"
+],
+[
+163689,
+14,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:55"
+],
+[
+215026,
+27,
+"P3",
+false,
+174,
+179,
+"3pt jump shot from center missed",
+"3:28"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"3:08"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"3:08"
+],
+[
+163689,
+14,
+"P2",
+false,
+166,
+64,
+"2pt pullup jump shot missed",
+"1:54"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 3 free throws made",
+"1:31"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 3 free throws made",
+"1:31"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"1:31"
+],
+[
+214723,
+14,
+"P3",
+false,
+11,
+24,
+"3pt jump shot missed",
+"1:27"
+],
+[
+200337,
+14,
+"P2",
+false,
+245,
+84,
+"2pt step back jump shot missed",
+"1:23"
+],
+[
+163689,
+14,
+"P3",
+false,
+250,
+126,
+"3pt jump shot missed",
+"1:11"
+],
+[
+200337,
+14,
+"P2",
+true,
+133,
+29,
+"2PtsFG under the basket, layup made",
+"1:04"
+],
+[
+163689,
+14,
+"P3",
+false,
+101,
+171,
+"3pt jump shot missed",
+"0:41"
+],
+[
+214723,
+14,
+"P3",
+false,
+180,
+167,
+"3PtsFG outside center, points from fastbreak + after turnover, jump shot missed",
+"0:22"
+],
+[
+203532,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:22"
+],
+[
+203532,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:22"
+],
+[
+163689,
+14,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:17"
+],
+[
+163689,
+14,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:17"
+]
+],
+"135066": [
+[
+206251,
+113,
+"P2",
+false,
+161,
+36,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup missed",
+"9:48"
+],
+[
+374577,
+9716,
+"P3",
+true,
+247,
+144,
+"3pt jump shot made",
+"9:33"
+],
+[
+239275,
+113,
+"P3",
+false,
+251,
+113,
+"3pt jump shot missed",
+"9:13"
+],
+[
+300672,
+9716,
+"P3",
+false,
+217,
+148,
+"3pt jump shot missed",
+"8:56"
+],
+[
+258137,
+113,
+"P2",
+true,
+133,
+32,
+"2PtsFG under the basket, driving layup made",
+"8:45"
+],
+[
+300668,
+9716,
+"P3",
+true,
+49,
+144,
+"3pt jump shot made",
+"8:29"
+],
+[
+206251,
+113,
+"P2",
+false,
+186,
+95,
+"2PtsFG inside right, jump shot missed",
+"8:13"
+],
+[
+217250,
+9716,
+"P3",
+true,
+74,
+170,
+"3pt jump shot made",
+"7:59"
+],
+[
+328255,
+113,
+"P3",
+false,
+185,
+175,
+"3pt jump shot from center missed",
+"7:39"
+],
+[
+239275,
+113,
+"P2",
+false,
+167,
+34,
+"layup missed",
+"7:31"
+],
+[
+217250,
+9716,
+"P3",
+false,
+117,
+175,
+"3pt jump shot from center missed",
+"7:19"
+],
+[
+300673,
+9716,
+"P3",
+false,
+10,
+84,
+"3pt jump shot missed",
+"7:15"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:46"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:46"
+],
+[
+219363,
+113,
+"P3",
+false,
+204,
+159,
+"3pt jump shot missed",
+"6:31"
+],
+[
+300668,
+9716,
+"P2",
+false,
+120,
+41,
+"2PtsFG under the basket, driving layup missed",
+"6:11"
+],
+[
+219363,
+113,
+"P2",
+true,
+131,
+22,
+"2PtsFG under the basket, pullup jump shot made",
+"6:00"
+],
+[
+217250,
+9716,
+"P3",
+false,
+263,
+87,
+"3pt jump shot missed",
+"5:47"
+],
+[
+328255,
+113,
+"P3",
+false,
+229,
+149,
+"3pt jump shot missed",
+"5:34"
+],
+[
+300668,
+9716,
+"P3",
+false,
+91,
+161,
+"3pt jump shot from center missed",
+"5:07"
+],
+[
+317318,
+113,
+"P2",
+true,
+215,
+101,
+"2PtsFG inside right, points after turnover, jump shot made",
+"4:53"
+],
+[
+374577,
+9716,
+"P2",
+false,
+129,
+113,
+"2pt step back jump shot missed",
+"4:37"
+],
+[
+217250,
+9716,
+"P3",
+false,
+181,
+177,
+"3pt jump shot missed",
+"4:27"
+],
+[
+296082,
+113,
+"P2",
+false,
+150,
+34,
+"2PtsFG under the basket, fast break, driving layup missed",
+"4:18"
+],
+[
+261208,
+113,
+"P2",
+false,
+133,
+42,
+"2PtsFG under the basket, turnaround jump shot missed",
+"4:12"
+],
+[
+300672,
+9716,
+"P3",
+true,
+26,
+118,
+"3pt step back jump shot made",
+"4:04"
+],
+[
+373877,
+9716,
+"P2",
+true,
+143,
+39,
+"2PtsFG under the basket, points after turnover, turnaround jump shot made",
+"3:33"
+],
+[
+206251,
+113,
+"P2",
+false,
+152,
+81,
+"layup missed",
+"3:23"
+],
+[
+373877,
+9716,
+"P2",
+true,
+126,
+43,
+"2PtsFG under the basket, layup made",
+"3:06"
+],
+[
+219363,
+113,
+"P3",
+true,
+36,
+131,
+"3pt jump shot made",
+"2:46"
+],
+[
+217250,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:25"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:25"
+],
+[
+328112,
+113,
+"P3",
+false,
+8,
+37,
+"3pt jump shot missed",
+"2:08"
+],
+[
+328112,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:57"
+],
+[
+328112,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:57"
+],
+[
+300672,
+9716,
+"P3",
+false,
+194,
+165,
+"3pt jump shot missed",
+"1:32"
+],
+[
+317318,
+113,
+"P2",
+false,
+129,
+35,
+"2PtsFG under the basket, pullup jump shot missed",
+"1:15"
+],
+[
+300668,
+9716,
+"P2",
+false,
+145,
+39,
+"2PtsFG under the basket, layup missed",
+"0:52"
+],
+[
+300668,
+9716,
+"P2",
+true,
+148,
+33,
+"2PtsFG under the basket, pullup jump shot made",
+"0:48"
+],
+[
+328255,
+113,
+"P2",
+true,
+98,
+118,
+"2pt step back jump shot made",
+"0:37"
+],
+[
+374577,
+9716,
+"P2",
+true,
+140,
+114,
+"2PtsFG inside center, jump shot made",
+"0:21"
+],
+[
+328255,
+113,
+"P2",
+true,
+156,
+32,
+"2PtsFG under the basket, driving layup made",
+"0:11"
+],
+[
+328255,
+113,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"0:11"
+],
+[
+317318,
+113,
+"P2",
+false,
+134,
+43,
+"2PtsFG under the basket, turnaround jump shot missed",
+"0:09"
+],
+[
+328112,
+113,
+"P3",
+false,
+144,
+183,
+"3pt jump shot from center missed",
+"9:56"
+],
+[
+239275,
+113,
+"P2",
+false,
+173,
+57,
+"2pt turnaround jump shot missed",
+"9:50"
+],
+[
+300668,
+9716,
+"P2",
+false,
+123,
+37,
+"2PtsFG under the basket, reverse lay-up missed",
+"9:13"
+],
+[
+317318,
+113,
+"P3",
+false,
+188,
+164,
+"3pt jump shot from center missed",
+"9:01"
+],
+[
+373877,
+9716,
+"P2",
+false,
+151,
+35,
+"2PtsFG under the basket, pullup jump shot missed",
+"8:42"
+],
+[
+239275,
+113,
+"P3",
+false,
+7,
+30,
+"3pt jump shot missed",
+"8:22"
+],
+[
+296082,
+113,
+"P3",
+false,
+213,
+156,
+"3pt jump shot missed",
+"8:18"
+],
+[
+374577,
+9716,
+"P3",
+true,
+35,
+137,
+"3pt jump shot made",
+"8:04"
+],
+[
+328112,
+113,
+"P2",
+true,
+134,
+30,
+"2PtsFG under the basket, reverse lay-up made",
+"7:41"
+],
+[
+328112,
+113,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"7:41"
+],
+[
+217250,
+9716,
+"P2",
+false,
+77,
+105,
+"2PtsFG inside left, jump shot missed",
+"7:37"
+],
+[
+374577,
+9716,
+"P3",
+false,
+53,
+157,
+"3pt jump shot missed",
+"7:30"
+],
+[
+300668,
+9716,
+"P3",
+false,
+20,
+111,
+"3pt jump shot missed",
+"7:15"
+],
+[
+374577,
+9716,
+"P3",
+false,
+46,
+143,
+"3pt step back jump shot missed",
+"6:55"
+],
+[
+217250,
+9716,
+"P3",
+false,
+117,
+176,
+"3pt jump shot missed",
+"6:50"
+],
+[
+300668,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:36"
+],
+[
+300668,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:36"
+],
+[
+219363,
+113,
+"P2",
+true,
+215,
+105,
+"2PtsFG inside right, jump shot made",
+"6:22"
+],
+[
+317318,
+113,
+"P2",
+false,
+164,
+26,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup missed",
+"6:01"
+],
+[
+374577,
+9716,
+"P3",
+false,
+34,
+145,
+"3pt jump shot missed",
+"5:54"
+],
+[
+374577,
+9716,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"5:49"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:49"
+],
+[
+328255,
+113,
+"P3",
+false,
+162,
+173,
+"3pt step back jump shot missed",
+"5:35"
+],
+[
+217250,
+9716,
+"P3",
+false,
+45,
+132,
+"3pt jump shot missed",
+"5:13"
+],
+[
+261208,
+113,
+"P2",
+false,
+149,
+69,
+"2pt pullup jump shot missed",
+"4:52"
+],
+[
+219363,
+113,
+"P3",
+true,
+59,
+153,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot made",
+"4:31"
+],
+[
+377527,
+113,
+"P2",
+true,
+159,
+43,
+"2pt pullup jump shot made",
+"3:54"
+],
+[
+373877,
+9716,
+"P2",
+true,
+120,
+52,
+"layup made",
+"3:40"
+],
+[
+377527,
+113,
+"P2",
+false,
+169,
+113,
+"2PtsFG inside center, jump shot missed",
+"3:33"
+],
+[
+374577,
+9716,
+"P2",
+false,
+144,
+33,
+"2PtsFG under the basket, layup missed",
+"3:23"
+],
+[
+217250,
+9716,
+"P2",
+true,
+126,
+70,
+"2pt driving layup made",
+"3:16"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:54"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:54"
+],
+[
+300672,
+9716,
+"P2",
+true,
+154,
+43,
+"2PtsFG under the basket, driving layup made",
+"2:45"
+],
+[
+296082,
+113,
+"P3",
+true,
+97,
+175,
+"3pt jump shot from center made",
+"2:29"
+],
+[
+374577,
+9716,
+"P3",
+false,
+59,
+154,
+"3pt jump shot missed",
+"2:06"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:35"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:35"
+],
+[
+374577,
+9716,
+"P2",
+true,
+133,
+63,
+"2pt turnaround jump shot made",
+"1:14"
+],
+[
+217250,
+9716,
+"P2",
+true,
+134,
+56,
+"2pt hook shot made",
+"0:45"
+],
+[
+296082,
+113,
+"P3",
+true,
+124,
+176,
+"3pt jump shot from center made",
+"0:28"
+],
+[
+217250,
+9716,
+"P2",
+false,
+137,
+70,
+"2pt driving layup missed",
+"0:09"
+],
+[
+373877,
+9716,
+"P2",
+true,
+147,
+54,
+"layup made",
+"9:47"
+],
+[
+258137,
+113,
+"P3",
+true,
+22,
+120,
+"3pt step back jump shot made",
+"9:23"
+],
+[
+300673,
+9716,
+"P3",
+false,
+33,
+138,
+"3pt jump shot missed",
+"9:02"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:55"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:55"
+],
+[
+300668,
+9716,
+"P2",
+false,
+204,
+83,
+"2PtsFG inside right, jump shot missed",
+"8:35"
+],
+[
+328255,
+113,
+"P2",
+true,
+148,
+65,
+"2pt fadeaway jump shot made",
+"8:28"
+],
+[
+374577,
+9716,
+"P2",
+false,
+140,
+81,
+"2pt floating jump shot missed",
+"8:14"
+],
+[
+258137,
+113,
+"P2",
+true,
+127,
+30,
+"2PtsFG under the basket, fast break, layup made",
+"8:08"
+],
+[
+300673,
+9716,
+"P3",
+false,
+11,
+24,
+"3pt jump shot missed",
+"7:44"
+],
+[
+258137,
+113,
+"P3",
+false,
+229,
+153,
+"3pt jump shot missed",
+"7:36"
+],
+[
+373877,
+9716,
+"P2",
+true,
+155,
+39,
+"2PtsFG under the basket, pullup jump shot made",
+"7:17"
+],
+[
+258137,
+113,
+"P2",
+false,
+133,
+32,
+"2PtsFG under the basket, driving layup missed",
+"6:59"
+],
+[
+296082,
+113,
+"P3",
+true,
+177,
+185,
+"3pt jump shot made",
+"6:22"
+],
+[
+217250,
+9716,
+"P2",
+true,
+90,
+71,
+"2pt turnaround jump shot made",
+"5:59"
+],
+[
+217250,
+9716,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"5:59"
+],
+[
+239275,
+113,
+"P3",
+false,
+124,
+178,
+"3pt jump shot from center missed",
+"5:50"
+],
+[
+206251,
+113,
+"P2",
+true,
+143,
+37,
+"2PtsFG under the basket, layup made",
+"5:44"
+],
+[
+217250,
+9716,
+"P3",
+true,
+249,
+140,
+"3pt jump shot made",
+"5:31"
+],
+[
+258137,
+113,
+"P2",
+false,
+143,
+38,
+"2PtsFG under the basket, driving layup missed",
+"5:12"
+],
+[
+374577,
+9716,
+"P2",
+true,
+144,
+119,
+"2PtsFG inside center, jump shot made",
+"4:49"
+],
+[
+317318,
+113,
+"P2",
+false,
+139,
+36,
+"2PtsFG under the basket, turnaround jump shot missed",
+"4:37"
+],
+[
+206251,
+113,
+"P2",
+true,
+134,
+31,
+"2PtsFG under the basket, pullup jump shot made",
+"4:31"
+],
+[
+217250,
+9716,
+"P3",
+true,
+73,
+165,
+"3pt jump shot made",
+"4:21"
+],
+[
+206251,
+113,
+"P2",
+true,
+135,
+39,
+"2PtsFG under the basket, layup made",
+"4:04"
+],
+[
+217250,
+9716,
+"P3",
+false,
+60,
+151,
+"3pt jump shot missed",
+"3:45"
+],
+[
+373877,
+9716,
+"P2",
+false,
+152,
+33,
+"2PtsFG under the basket, pullup jump shot missed",
+"3:41"
+],
+[
+374577,
+9716,
+"P2",
+false,
+160,
+71,
+"layup missed",
+"3:24"
+],
+[
+328112,
+113,
+"P2",
+false,
+124,
+38,
+"2PtsFG under the basket, driving layup missed",
+"3:00"
+],
+[
+300668,
+9716,
+"P3",
+false,
+216,
+166,
+"3pt jump shot missed",
+"2:46"
+],
+[
+328112,
+113,
+"P3",
+false,
+15,
+98,
+"3pt jump shot missed",
+"2:34"
+],
+[
+328112,
+113,
+"P3",
+false,
+30,
+131,
+"3pt jump shot missed",
+"2:25"
+],
+[
+300656,
+9716,
+"P3",
+false,
+53,
+147,
+"3pt jump shot missed",
+"2:05"
+],
+[
+259170,
+9716,
+"P2",
+false,
+170,
+61,
+"layup missed",
+"2:01"
+],
+[
+317318,
+113,
+"P3",
+false,
+71,
+158,
+"3pt jump shot missed",
+"1:52"
+],
+[
+317318,
+113,
+"P3",
+true,
+51,
+151,
+"3pt jump shot made",
+"1:46"
+],
+[
+374577,
+9716,
+"P2",
+false,
+125,
+42,
+"2PtsFG under the basket, driving layup missed",
+"1:38"
+],
+[
+258137,
+113,
+"P2",
+false,
+126,
+41,
+"2PtsFG under the basket, layup missed",
+"1:22"
+],
+[
+219363,
+113,
+"P2",
+false,
+238,
+66,
+"2PtsFG inside right, points after turnover, jump shot missed",
+"1:02"
+],
+[
+258137,
+113,
+"P2",
+true,
+136,
+73,
+"2pt jump shot inside the paint made",
+"0:56"
+],
+[
+374577,
+9716,
+"P2",
+true,
+76,
+106,
+"2PtsFG inside left, jump shot made",
+"0:28"
+],
+[
+328255,
+113,
+"P2",
+false,
+113,
+31,
+"2PtsFG inside paint, reverse lay-up missed",
+"0:13"
+],
+[
+328255,
+113,
+"P2",
+false,
+114,
+52,
+"layup missed",
+"0:07"
+],
+[
+373877,
+9716,
+"P2",
+true,
+158,
+33,
+"2PtsFG under the basket, layup made",
+"0:00"
+],
+[
+300672,
+9716,
+"P2",
+false,
+136,
+40,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"9:33"
+],
+[
+258137,
+113,
+"P2",
+true,
+126,
+35,
+"2PtsFG under the basket, fast break, driving layup made",
+"9:26"
+],
+[
+217250,
+9716,
+"P3",
+true,
+176,
+188,
+"3pt jump shot from center made",
+"9:09"
+],
+[
+317318,
+113,
+"P2",
+true,
+127,
+35,
+"2PtsFG under the basket, driving layup made",
+"8:55"
+],
+[
+374577,
+9716,
+"P3",
+false,
+72,
+153,
+"3pt jump shot missed",
+"8:47"
+],
+[
+217250,
+9716,
+"FT",
+true,
+0,
+0,
+"free throw made",
+"8:47"
+],
+[
+217250,
+9716,
+"P3",
+true,
+259,
+118,
+"3pt jump shot made",
+"8:33"
+],
+[
+239275,
+113,
+"P2",
+true,
+145,
+31,
+"2PtsFG under the basket, layup made",
+"8:11"
+],
+[
+300668,
+9716,
+"P2",
+true,
+161,
+37,
+"2PtsFG under the basket, layup made",
+"7:56"
+],
+[
+258137,
+113,
+"P2",
+true,
+146,
+35,
+"2PtsFG under the basket, reverse lay-up made",
+"7:38"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"7:38"
+],
+[
+300668,
+9716,
+"P2",
+false,
+148,
+70,
+"2pt floating jump shot missed",
+"7:16"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:05"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:05"
+],
+[
+258137,
+113,
+"P3",
+false,
+9,
+76,
+"3pt jump shot missed",
+"6:29"
+],
+[
+258137,
+113,
+"P2",
+false,
+123,
+42,
+"2PtsFG under the basket, points from second chance + after turnover, layup missed",
+"6:19"
+],
+[
+374577,
+9716,
+"P3",
+false,
+158,
+171,
+"3pt step back jump shot missed",
+"6:12"
+],
+[
+261208,
+113,
+"P3",
+false,
+8,
+72,
+"3pt jump shot missed",
+"5:50"
+],
+[
+300668,
+9716,
+"P2",
+true,
+130,
+35,
+"2PtsFG under the basket, fast break, layup made",
+"5:43"
+],
+[
+219363,
+113,
+"P2",
+false,
+121,
+35,
+"2PtsFG under the basket, layup missed",
+"5:29"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:02"
+],
+[
+374577,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:02"
+],
+[
+328255,
+113,
+"P3",
+false,
+124,
+182,
+"3pt jump shot from center missed",
+"4:45"
+],
+[
+300668,
+9716,
+"P2",
+false,
+149,
+58,
+"2pt driving layup missed",
+"4:28"
+],
+[
+373877,
+9716,
+"P2",
+false,
+152,
+35,
+"2PtsFG under the basket, layup missed",
+"4:24"
+],
+[
+206251,
+113,
+"P2",
+false,
+147,
+69,
+"2pt floating jump shot missed",
+"4:15"
+],
+[
+258137,
+113,
+"P3",
+true,
+13,
+101,
+"3pt step back jump shot made",
+"3:59"
+],
+[
+374577,
+9716,
+"P3",
+false,
+33,
+139,
+"3pt jump shot missed",
+"3:44"
+],
+[
+206251,
+113,
+"P2",
+false,
+146,
+35,
+"2PtsFG under the basket, fast break, layup missed",
+"3:36"
+],
+[
+317318,
+113,
+"P2",
+false,
+137,
+48,
+"2PtsFG under the basket, layup missed",
+"3:29"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 3 free throws made",
+"3:29"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 3 free throws made",
+"3:29"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"3:29"
+],
+[
+300656,
+9716,
+"P2",
+false,
+167,
+43,
+"2pt turnaround jump shot missed",
+"3:13"
+],
+[
+373877,
+9716,
+"P2",
+false,
+151,
+36,
+"2PtsFG under the basket, pullup jump shot missed",
+"3:08"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:48"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:48"
+],
+[
+374577,
+9716,
+"P2",
+false,
+143,
+44,
+"2PtsFG under the basket, points after turnover, layup missed",
+"2:25"
+],
+[
+259170,
+9716,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:24"
+],
+[
+259170,
+9716,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:24"
+],
+[
+258137,
+113,
+"P2",
+false,
+127,
+35,
+"2PtsFG under the basket, driving layup missed",
+"2:06"
+],
+[
+259170,
+9716,
+"P2",
+false,
+144,
+47,
+"2PtsFG under the basket, driving layup missed",
+"1:51"
+],
+[
+239275,
+113,
+"P3",
+true,
+52,
+158,
+"3pt jump shot made",
+"1:34"
+],
+[
+300668,
+9716,
+"P3",
+false,
+92,
+170,
+"3pt step back jump shot missed",
+"1:15"
+],
+[
+317318,
+113,
+"P3",
+false,
+36,
+134,
+"3pt jump shot missed",
+"0:57"
+],
+[
+317318,
+113,
+"P2",
+false,
+117,
+91,
+"2pt floating jump shot missed",
+"0:51"
+],
+[
+239275,
+113,
+"P3",
+true,
+28,
+153,
+"3pt jump shot made",
+"0:32"
+],
+[
+300668,
+9716,
+"P3",
+false,
+189,
+174,
+"3pt jump shot from center missed",
+"0:27"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:19"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:19"
+],
+[
+300668,
+9716,
+"P2",
+true,
+136,
+30,
+"2PtsFG under the basket, driving layup made",
+"0:04"
+]
+],
+"135067": [
+[
+273042,
+134,
+"P2",
+false,
+49,
+98,
+"2pt step back jump shot missed",
+"9:42"
+],
+[
+161433,
+34,
+"P2",
+false,
+110,
+34,
+"2pt turnaround jump shot missed",
+"9:21"
+],
+[
+290089,
+134,
+"P3",
+false,
+174,
+159,
+"3pt jump shot from center missed",
+"9:01"
+],
+[
+274485,
+134,
+"P2",
+true,
+65,
+32,
+"2pt floating jump shot made",
+"8:26"
+],
+[
+274485,
+134,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"8:26"
+],
+[
+318775,
+34,
+"P3",
+false,
+7,
+25,
+"3pt jump shot missed",
+"8:10"
+],
+[
+188714,
+34,
+"P3",
+true,
+235,
+130,
+"3pt jump shot made",
+"8:03"
+],
+[
+290089,
+134,
+"P2",
+false,
+78,
+74,
+"2PtsFG inside left, jump shot missed",
+"7:38"
+],
+[
+273042,
+134,
+"P3",
+true,
+27,
+116,
+"3pt jump shot made",
+"7:27"
+],
+[
+369879,
+34,
+"P3",
+false,
+7,
+34,
+"3pt jump shot missed",
+"6:56"
+],
+[
+273042,
+134,
+"P2",
+false,
+121,
+30,
+"2PtsFG under the basket, driving layup missed",
+"6:45"
+],
+[
+161433,
+34,
+"P2",
+true,
+147,
+92,
+"2pt jump shot made",
+"6:34"
+],
+[
+290089,
+134,
+"P2",
+false,
+198,
+96,
+"2PtsFG inside right, jump shot missed",
+"6:13"
+],
+[
+161433,
+34,
+"P2",
+true,
+94,
+104,
+"2pt jump shot made",
+"5:56"
+],
+[
+186583,
+134,
+"P3",
+false,
+270,
+35,
+"3pt jump shot missed",
+"5:32"
+],
+[
+273042,
+134,
+"P2",
+false,
+100,
+113,
+"2PtsFG inside center, jump shot missed",
+"5:24"
+],
+[
+369879,
+34,
+"P2",
+false,
+209,
+49,
+"2PtsFG inside right, jump shot missed",
+"5:05"
+],
+[
+320676,
+34,
+"P3",
+true,
+11,
+48,
+"3pt jump shot made",
+"4:59"
+],
+[
+287408,
+134,
+"P2",
+false,
+99,
+57,
+"2pt driving layup missed",
+"4:41"
+],
+[
+369879,
+34,
+"P2",
+true,
+158,
+43,
+"2PtsFG under the basket, fast break, driving layup made",
+"4:34"
+],
+[
+231012,
+134,
+"P2",
+true,
+174,
+92,
+"2pt jump shot made",
+"4:14"
+],
+[
+320676,
+34,
+"P3",
+true,
+267,
+57,
+"3pt jump shot made",
+"3:56"
+],
+[
+231012,
+134,
+"P2",
+false,
+84,
+24,
+"2pt jump shot missed",
+"3:34"
+],
+[
+250669,
+34,
+"P2",
+true,
+118,
+116,
+"2PtsFG inside center, jump shot made",
+"3:25"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:00"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:00"
+],
+[
+342479,
+34,
+"P3",
+false,
+111,
+168,
+"3pt jump shot from center missed",
+"2:49"
+],
+[
+342479,
+34,
+"P3",
+false,
+10,
+26,
+"3pt jump shot missed",
+"1:45"
+],
+[
+297698,
+34,
+"P2",
+true,
+135,
+30,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"1:34"
+],
+[
+273042,
+134,
+"P3",
+false,
+18,
+98,
+"3pt jump shot missed",
+"1:20"
+],
+[
+318775,
+34,
+"P2",
+false,
+177,
+70,
+"2pt jump shot missed",
+"0:47"
+],
+[
+250669,
+34,
+"P2",
+false,
+181,
+88,
+"2pt jump shot inside the paint missed",
+"0:43"
+],
+[
+287408,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:38"
+],
+[
+287408,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:38"
+],
+[
+320676,
+34,
+"P3",
+true,
+7,
+26,
+"3pt jump shot made",
+"0:32"
+],
+[
+273042,
+134,
+"P3",
+true,
+226,
+131,
+"3pt jump shot made",
+"0:14"
+],
+[
+318775,
+34,
+"P3",
+false,
+158,
+184,
+"3pt jump shot from center missed",
+"0:01"
+],
+[
+297698,
+34,
+"P3",
+true,
+74,
+148,
+"3pt jump shot made",
+"9:41"
+],
+[
+287408,
+134,
+"P2",
+false,
+102,
+83,
+"2pt driving layup missed",
+"9:29"
+],
+[
+161433,
+34,
+"P2",
+true,
+114,
+111,
+"2PtsFG inside center, jump shot made",
+"9:20"
+],
+[
+320676,
+34,
+"P3",
+false,
+166,
+170,
+"3pt jump shot missed",
+"8:56"
+],
+[
+273042,
+134,
+"P2",
+true,
+189,
+35,
+"2PtsFG inside right wing, jump shot made",
+"8:45"
+],
+[
+161433,
+34,
+"P2",
+true,
+143,
+35,
+"2PtsFG under the basket, layup made",
+"8:30"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:14"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:14"
+],
+[
+368225,
+34,
+"P3",
+false,
+270,
+37,
+"3pt jump shot missed",
+"8:05"
+],
+[
+290189,
+134,
+"P2",
+false,
+171,
+43,
+"2pt turnaround jump shot missed",
+"7:54"
+],
+[
+161433,
+34,
+"P2",
+true,
+176,
+53,
+"2pt jump shot made",
+"7:33"
+],
+[
+273042,
+134,
+"P2",
+true,
+68,
+102,
+"2pt step back jump shot made",
+"7:10"
+],
+[
+161433,
+34,
+"P2",
+false,
+200,
+70,
+"2PtsFG inside right, jump shot missed",
+"6:52"
+],
+[
+287408,
+134,
+"P2",
+true,
+156,
+37,
+"2PtsFG under the basket, driving layup made",
+"6:41"
+],
+[
+172742,
+34,
+"P2",
+true,
+149,
+30,
+"2PtsFG under the basket, reverse lay-up made",
+"6:29"
+],
+[
+273042,
+134,
+"P3",
+true,
+10,
+53,
+"3pt jump shot made",
+"5:56"
+],
+[
+368225,
+34,
+"P3",
+true,
+226,
+140,
+"3pt jump shot made",
+"5:56"
+],
+[
+303627,
+134,
+"P2",
+false,
+238,
+40,
+"2pt step back jump shot missed",
+"5:27"
+],
+[
+368225,
+34,
+"P3",
+false,
+267,
+93,
+"3pt jump shot missed",
+"5:19"
+],
+[
+217051,
+34,
+"P2",
+false,
+177,
+96,
+"2pt fadeaway jump shot missed",
+"4:50"
+],
+[
+272478,
+134,
+"P2",
+false,
+98,
+41,
+"layup missed",
+"4:08"
+],
+[
+290189,
+134,
+"P2",
+true,
+140,
+43,
+"2PtsFG under the basket, points from second chance + after turnover, layup made",
+"4:03"
+],
+[
+217051,
+34,
+"P2",
+false,
+32,
+88,
+"2pt step back jump shot missed",
+"3:37"
+],
+[
+278227,
+134,
+"P2",
+false,
+170,
+36,
+"2pt driving layup missed",
+"3:23"
+],
+[
+368225,
+34,
+"P3",
+false,
+7,
+23,
+"3pt jump shot missed",
+"3:07"
+],
+[
+420942,
+134,
+"P2",
+false,
+102,
+27,
+"layup missed",
+"2:47"
+],
+[
+274485,
+134,
+"P3",
+false,
+11,
+42,
+"3pt jump shot missed",
+"2:43"
+],
+[
+320676,
+34,
+"P2",
+false,
+119,
+24,
+"2PtsFG under the basket, jump shot missed",
+"2:19"
+],
+[
+320676,
+34,
+"P2",
+true,
+140,
+31,
+"2PtsFG under the basket made",
+"2:14"
+],
+[
+420942,
+134,
+"P3",
+true,
+249,
+113,
+"3pt step back jump shot made",
+"1:56"
+],
+[
+368225,
+34,
+"P3",
+false,
+247,
+129,
+"3pt jump shot missed",
+"1:42"
+],
+[
+278227,
+134,
+"P2",
+false,
+128,
+56,
+"layup missed",
+"1:21"
+],
+[
+290089,
+134,
+"P2",
+false,
+145,
+52,
+"layup missed",
+"1:15"
+],
+[
+368225,
+34,
+"P3",
+false,
+195,
+155,
+"3pt jump shot missed",
+"1:09"
+],
+[
+420942,
+134,
+"P3",
+true,
+238,
+127,
+"3pt jump shot made",
+"0:56"
+],
+[
+274485,
+134,
+"P2",
+false,
+56,
+48,
+"2PtsFG inside left, points after turnover, jump shot missed",
+"0:28"
+],
+[
+318775,
+34,
+"P3",
+true,
+5,
+34,
+"3pt jump shot made",
+"0:11"
+],
+[
+273042,
+134,
+"P3",
+false,
+95,
+155,
+"3pt jump shot from center missed",
+"0:05"
+],
+[
+369879,
+34,
+"P3",
+false,
+152,
+254,
+"3PtsFG back court, jump shot missed",
+"0:00"
+],
+[
+290089,
+134,
+"P2",
+false,
+176,
+26,
+"layup missed",
+"9:44"
+],
+[
+290089,
+134,
+"P2",
+true,
+160,
+39,
+"2PtsFG under the basket, layup made",
+"9:38"
+],
+[
+161433,
+34,
+"P2",
+false,
+128,
+53,
+"2pt jump shot missed",
+"9:21"
+],
+[
+273042,
+134,
+"P3",
+true,
+73,
+159,
+"3pt jump shot made",
+"9:10"
+],
+[
+320676,
+34,
+"P3",
+false,
+38,
+130,
+"3pt jump shot missed",
+"8:52"
+],
+[
+161433,
+34,
+"P2",
+true,
+147,
+32,
+"2PtsFG under the basket, layup made",
+"8:52"
+],
+[
+287408,
+134,
+"P2",
+true,
+139,
+41,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"8:13"
+],
+[
+161433,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:45"
+],
+[
+161433,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:45"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"7:26"
+],
+[
+287408,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:26"
+],
+[
+318775,
+34,
+"P3",
+true,
+93,
+158,
+"3pt jump shot from center made",
+"7:11"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 3 free throws missed",
+"6:45"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"2nd of 3 free throws missed",
+"6:45"
+],
+[
+287408,
+134,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"6:45"
+],
+[
+318775,
+34,
+"P3",
+false,
+269,
+15,
+"3pt jump shot missed",
+"6:17"
+],
+[
+287408,
+134,
+"P3",
+true,
+18,
+92,
+"3pt jump shot made",
+"5:43"
+],
+[
+278227,
+134,
+"P2",
+true,
+156,
+29,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"5:18"
+],
+[
+297698,
+34,
+"P3",
+true,
+246,
+110,
+"3pt jump shot made",
+"5:00"
+],
+[
+273042,
+134,
+"P3",
+false,
+74,
+148,
+"3pt jump shot missed",
+"4:44"
+],
+[
+290089,
+134,
+"P2",
+false,
+170,
+33,
+"2pt jump shot missed",
+"4:24"
+],
+[
+369879,
+34,
+"P2",
+true,
+128,
+35,
+"2PtsFG under the basket, jump shot made",
+"4:10"
+],
+[
+290089,
+134,
+"P2",
+false,
+162,
+29,
+"2PtsFG under the basket, layup missed",
+"3:50"
+],
+[
+217051,
+34,
+"P2",
+true,
+157,
+32,
+"2PtsFG under the basket, driving layup made",
+"3:41"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"3:41"
+],
+[
+273042,
+134,
+"P2",
+false,
+131,
+31,
+"2PtsFG under the basket, layup missed",
+"3:23"
+],
+[
+278227,
+134,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"3:00"
+],
+[
+278227,
+134,
+"FT",
+false,
+0,
+0,
+"Free throw missed 2 of 2",
+"3:00"
+],
+[
+320676,
+34,
+"P2",
+false,
+117,
+38,
+"2PtsFG under the basket, driving layup missed",
+"2:39"
+],
+[
+250669,
+34,
+"P2",
+true,
+150,
+32,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"2:24"
+],
+[
+278227,
+134,
+"P2",
+false,
+135,
+25,
+"2PtsFG under the basket, layup missed",
+"2:06"
+],
+[
+290189,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:04"
+],
+[
+290189,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:03"
+],
+[
+320676,
+34,
+"P3",
+false,
+34,
+130,
+"3pt jump shot missed",
+"1:58"
+],
+[
+273042,
+134,
+"P3",
+false,
+38,
+120,
+"3pt jump shot missed",
+"1:40"
+],
+[
+320676,
+34,
+"P3",
+false,
+78,
+154,
+"3pt jump shot missed",
+"0:00"
+],
+[
+320676,
+34,
+"P3",
+false,
+269,
+31,
+"3pt jump shot missed",
+"9:40"
+],
+[
+287408,
+134,
+"P3",
+false,
+222,
+143,
+"3pt jump shot missed",
+"9:19"
+],
+[
+318775,
+34,
+"P3",
+true,
+26,
+115,
+"3pt jump shot made",
+"9:02"
+],
+[
+188714,
+34,
+"P3",
+false,
+56,
+140,
+"3pt jump shot missed",
+"8:23"
+],
+[
+320676,
+34,
+"P3",
+false,
+34,
+124,
+"3pt jump shot missed",
+"8:14"
+],
+[
+278227,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:06"
+],
+[
+278227,
+134,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"8:06"
+],
+[
+188714,
+34,
+"P3",
+false,
+272,
+48,
+"3pt jump shot missed",
+"8:00"
+],
+[
+318775,
+34,
+"P3",
+false,
+218,
+140,
+"3pt jump shot missed",
+"7:54"
+],
+[
+188714,
+34,
+"P2",
+false,
+93,
+104,
+"2PtsFG inside left, jump shot missed",
+"7:46"
+],
+[
+188714,
+34,
+"P3",
+false,
+44,
+133,
+"3pt jump shot missed",
+"7:34"
+],
+[
+278227,
+134,
+"P2",
+true,
+133,
+105,
+"2PtsFG inside center, jump shot made",
+"7:16"
+],
+[
+188714,
+34,
+"P2",
+false,
+130,
+30,
+"2PtsFG under the basket, layup missed",
+"7:00"
+],
+[
+188714,
+34,
+"P2",
+false,
+117,
+40,
+"layup missed",
+"6:55"
+],
+[
+161433,
+34,
+"P2",
+true,
+149,
+30,
+"2PtsFG under the basket, points after turnover, layup made",
+"6:25"
+],
+[
+368225,
+34,
+"P3",
+false,
+268,
+25,
+"3pt jump shot missed",
+"5:53"
+],
+[
+217051,
+34,
+"P2",
+false,
+115,
+43,
+"2pt driving layup missed",
+"5:44"
+],
+[
+368225,
+34,
+"P3",
+false,
+9,
+43,
+"3pt jump shot missed",
+"5:27"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:10"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:10"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:54"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:54"
+],
+[
+217051,
+34,
+"P2",
+false,
+155,
+28,
+"2PtsFG under the basket, reverse lay-up missed",
+"4:32"
+],
+[
+297698,
+34,
+"P3",
+true,
+94,
+158,
+"3pt jump shot made",
+"3:54"
+],
+[
+420942,
+134,
+"P2",
+false,
+116,
+29,
+"2PtsFG under the basket, driving layup missed",
+"3:28"
+],
+[
+320676,
+34,
+"P2",
+true,
+155,
+114,
+"2pt pullup jump shot made",
+"3:19"
+],
+[
+297698,
+34,
+"P3",
+false,
+22,
+96,
+"3pt jump shot missed",
+"2:50"
+],
+[
+217051,
+34,
+"P2",
+false,
+109,
+30,
+"2pt driving layup missed",
+"2:40"
+],
+[
+290089,
+134,
+"P2",
+false,
+63,
+68,
+"2PtsFG inside left, jump shot missed",
+"2:21"
+],
+[
+290089,
+134,
+"P2",
+false,
+121,
+37,
+"2PtsFG under the basket, points after turnover, jump shot missed",
+"1:42"
+],
+[
+297698,
+34,
+"P2",
+false,
+34,
+48,
+"2pt jump shot missed",
+"1:35"
+],
+[
+297698,
+34,
+"P3",
+false,
+233,
+127,
+"3pt jump shot missed",
+"1:27"
+],
+[
+287408,
+134,
+"P2",
+false,
+172,
+114,
+"2pt floating jump shot missed",
+"0:59"
+],
+[
+217051,
+34,
+"P3",
+false,
+147,
+165,
+"3pt jump shot from center missed",
+"0:34"
+],
+[
+287408,
+134,
+"P2",
+true,
+151,
+35,
+"2PtsFG under the basket, fast break, layup made",
+"0:34"
+],
+[
+266912,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:24"
+],
+[
+266912,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:24"
+],
+[
+273042,
+134,
+"P2",
+false,
+219,
+105,
+"2pt step back jump shot missed",
+"0:10"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:07"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:07"
+]
+],
+"135068": [
+[
+215141,
+104,
+"P2",
+true,
+121,
+100,
+"2pt floating jump shot made",
+"9:45"
+],
+[
+339158,
+122,
+"P3",
+true,
+230,
+132,
+"3pt jump shot made",
+"9:03"
+],
+[
+319031,
+104,
+"P2",
+true,
+169,
+29,
+"2pt driving layup made",
+"8:36"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"8:26"
+],
+[
+220090,
+122,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:26"
+],
+[
+268451,
+104,
+"P3",
+false,
+90,
+162,
+"3pt jump shot from center missed",
+"8:15"
+],
+[
+213361,
+104,
+"P2",
+false,
+121,
+47,
+"2pt driving layup missed",
+"8:04"
+],
+[
+342735,
+122,
+"P2",
+false,
+135,
+92,
+"2pt floating jump shot missed",
+"7:54"
+],
+[
+268370,
+104,
+"P3",
+false,
+228,
+151,
+"3pt jump shot missed",
+"7:45"
+],
+[
+319031,
+104,
+"P2",
+true,
+152,
+31,
+"2PtsFG under the basket, reverse lay-up made",
+"7:39"
+],
+[
+220090,
+122,
+"P2",
+true,
+124,
+38,
+"2PtsFG under the basket, turnaround jump shot made",
+"7:14"
+],
+[
+319031,
+104,
+"P2",
+false,
+136,
+39,
+"2PtsFG under the basket, eurostep missed",
+"7:00"
+],
+[
+339158,
+122,
+"P3",
+false,
+83,
+154,
+"3pt pullup jump shot missed",
+"6:49"
+],
+[
+319031,
+104,
+"P2",
+true,
+156,
+28,
+"2PtsFG under the basket, driving layup made",
+"6:36"
+],
+[
+342735,
+122,
+"P2",
+true,
+193,
+105,
+"2pt pullup jump shot made",
+"6:19"
+],
+[
+323169,
+122,
+"P2",
+false,
+149,
+42,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"6:03"
+],
+[
+319031,
+104,
+"P3",
+false,
+158,
+167,
+"3pt jump shot from center missed",
+"5:54"
+],
+[
+220090,
+122,
+"P2",
+true,
+125,
+38,
+"2PtsFG under the basket, reverse lay-up made",
+"5:22"
+],
+[
+268370,
+104,
+"P3",
+false,
+246,
+127,
+"3pt jump shot missed",
+"5:18"
+],
+[
+339158,
+122,
+"P3",
+false,
+271,
+30,
+"3pt jump shot missed",
+"4:46"
+],
+[
+317694,
+104,
+"P3",
+false,
+258,
+104,
+"3pt jump shot missed",
+"4:38"
+],
+[
+268370,
+104,
+"P2",
+true,
+163,
+30,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"4:23"
+],
+[
+342735,
+122,
+"P2",
+false,
+184,
+70,
+"2pt pullup jump shot missed",
+"4:08"
+],
+[
+268370,
+104,
+"P2",
+false,
+143,
+50,
+"2pt driving layup missed",
+"3:50"
+],
+[
+398175,
+122,
+"P2",
+true,
+52,
+48,
+"2pt fadeaway jump shot made",
+"3:38"
+],
+[
+317694,
+104,
+"P3",
+true,
+199,
+148,
+"3pt jump shot made",
+"3:18"
+],
+[
+342735,
+122,
+"P2",
+true,
+102,
+30,
+"2pt driving layup made",
+"2:58"
+],
+[
+342735,
+122,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"2:57"
+],
+[
+317694,
+104,
+"P3",
+true,
+34,
+121,
+"3pt jump shot made",
+"2:39"
+],
+[
+323169,
+122,
+"P2",
+true,
+156,
+37,
+"2PtsFG under the basket, jump shot made",
+"2:17"
+],
+[
+268451,
+104,
+"P2",
+false,
+168,
+32,
+"layup missed",
+"2:00"
+],
+[
+323169,
+122,
+"P3",
+false,
+67,
+150,
+"3pt jump shot missed",
+"1:50"
+],
+[
+342735,
+122,
+"P3",
+true,
+173,
+161,
+"3pt pullup jump shot made",
+"1:39"
+],
+[
+220090,
+122,
+"P2",
+true,
+153,
+30,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"1:05"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"1:05"
+],
+[
+394258,
+122,
+"P3",
+false,
+34,
+116,
+"3pt jump shot missed",
+"0:40"
+],
+[
+213361,
+104,
+"P2",
+false,
+165,
+43,
+"2pt driving layup missed",
+"0:29"
+],
+[
+398175,
+122,
+"P2",
+false,
+129,
+150,
+"2PtsFG inside center, jump shot missed",
+"0:15"
+],
+[
+213361,
+104,
+"P2",
+false,
+220,
+34,
+"2PtsFG inside right wing, jump shot missed",
+"0:06"
+],
+[
+235869,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"9:39"
+],
+[
+235869,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"9:39"
+],
+[
+220090,
+122,
+"P2",
+true,
+154,
+35,
+"2PtsFG under the basket, fast break, layup made",
+"9:32"
+],
+[
+215141,
+104,
+"P2",
+false,
+84,
+38,
+"2pt floating jump shot missed",
+"9:11"
+],
+[
+220085,
+122,
+"P2",
+true,
+121,
+34,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"8:48"
+],
+[
+323169,
+122,
+"P2",
+true,
+155,
+34,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"8:34"
+],
+[
+268451,
+104,
+"P3",
+false,
+36,
+122,
+"3pt jump shot missed",
+"8:15"
+],
+[
+339158,
+122,
+"P2",
+false,
+198,
+35,
+"2pt pullup jump shot missed",
+"7:53"
+],
+[
+319031,
+104,
+"P2",
+true,
+143,
+115,
+"2pt step back jump shot made",
+"7:38"
+],
+[
+303016,
+122,
+"P2",
+true,
+118,
+39,
+"2PtsFG under the basket, driving layup made",
+"7:22"
+],
+[
+319031,
+104,
+"P2",
+false,
+168,
+35,
+"2pt jump shot missed",
+"6:56"
+],
+[
+339158,
+122,
+"P3",
+false,
+57,
+151,
+"3pt jump shot missed",
+"6:38"
+],
+[
+213361,
+104,
+"P2",
+true,
+71,
+125,
+"2pt pullup jump shot made",
+"6:03"
+],
+[
+215141,
+104,
+"P3",
+false,
+245,
+121,
+"3pt jump shot missed",
+"5:27"
+],
+[
+323169,
+122,
+"P3",
+false,
+43,
+131,
+"3pt jump shot missed",
+"5:13"
+],
+[
+268451,
+104,
+"P2",
+false,
+165,
+29,
+"2pt driving layup missed",
+"4:55"
+],
+[
+323169,
+122,
+"P2",
+false,
+144,
+55,
+"2pt turnaround jump shot missed",
+"4:38"
+],
+[
+213361,
+104,
+"P3",
+false,
+223,
+140,
+"3pt step back jump shot missed",
+"4:20"
+],
+[
+268375,
+104,
+"P2",
+false,
+163,
+37,
+"layup missed",
+"4:07"
+],
+[
+342735,
+122,
+"P3",
+true,
+51,
+133,
+"3pt jump shot made",
+"3:44"
+],
+[
+342735,
+122,
+"P2",
+true,
+106,
+29,
+"2PtsFG inside paint, points from fastbreak + after turnover, layup made",
+"3:24"
+],
+[
+317694,
+104,
+"P2",
+true,
+129,
+36,
+"2PtsFG under the basket, driving layup made",
+"3:08"
+],
+[
+339158,
+122,
+"P2",
+false,
+118,
+45,
+"2pt driving layup missed",
+"2:45"
+],
+[
+227780,
+104,
+"P2",
+false,
+173,
+39,
+"2pt turnaround jump shot missed",
+"2:34"
+],
+[
+339158,
+122,
+"P3",
+false,
+257,
+104,
+"3pt jump shot missed",
+"2:27"
+],
+[
+342735,
+122,
+"P3",
+false,
+64,
+146,
+"3pt step back jump shot missed",
+"2:02"
+],
+[
+317694,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:47"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:47"
+],
+[
+303016,
+122,
+"P3",
+false,
+64,
+150,
+"3pt jump shot missed",
+"1:33"
+],
+[
+227780,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:22"
+],
+[
+227780,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:22"
+],
+[
+268451,
+104,
+"P2",
+true,
+177,
+77,
+"2pt floating jump shot made",
+"1:08"
+],
+[
+323169,
+122,
+"P2",
+false,
+100,
+38,
+"2pt jump shot missed",
+"0:47"
+],
+[
+323169,
+122,
+"P3",
+false,
+14,
+76,
+"3pt jump shot missed",
+"0:26"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:24"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:24"
+],
+[
+323169,
+122,
+"P2",
+true,
+137,
+67,
+"2pt turnaround jump shot made",
+"0:01"
+],
+[
+323169,
+122,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"0:01"
+],
+[
+213361,
+104,
+"P2",
+true,
+176,
+85,
+"2pt step back jump shot made",
+"9:25"
+],
+[
+213361,
+104,
+"P3",
+true,
+30,
+123,
+"3pt step back jump shot made",
+"8:54"
+],
+[
+339158,
+122,
+"P3",
+false,
+230,
+137,
+"3pt jump shot missed",
+"8:39"
+],
+[
+268370,
+104,
+"P3",
+false,
+208,
+146,
+"3pt jump shot missed",
+"8:29"
+],
+[
+268370,
+104,
+"P2",
+false,
+120,
+29,
+"2PtsFG under the basket, points after turnover, layup missed",
+"8:10"
+],
+[
+323171,
+122,
+"P2",
+true,
+139,
+42,
+"2PtsFG under the basket, driving layup made",
+"7:45"
+],
+[
+319031,
+104,
+"P3",
+false,
+151,
+169,
+"3pt jump shot from center missed",
+"7:15"
+],
+[
+323171,
+122,
+"P3",
+false,
+6,
+22,
+"3pt jump shot missed",
+"6:56"
+],
+[
+268451,
+104,
+"P2",
+false,
+102,
+30,
+"layup missed",
+"6:32"
+],
+[
+323171,
+122,
+"P3",
+true,
+252,
+113,
+"3pt jump shot made",
+"6:11"
+],
+[
+302969,
+104,
+"P2",
+false,
+151,
+37,
+"2PtsFG under the basket, driving layup missed",
+"5:50"
+],
+[
+323171,
+122,
+"P3",
+false,
+242,
+124,
+"3pt jump shot missed",
+"5:44"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:27"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:27"
+],
+[
+268370,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"4:57"
+],
+[
+268370,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:57"
+],
+[
+342735,
+122,
+"P2",
+false,
+117,
+38,
+"2pt floating jump shot missed",
+"4:35"
+],
+[
+317694,
+104,
+"P3",
+false,
+50,
+137,
+"3pt jump shot missed",
+"4:29"
+],
+[
+394258,
+122,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"4:17"
+],
+[
+394258,
+122,
+"FT",
+false,
+0,
+0,
+"Free throw missed 2 of 2",
+"4:17"
+],
+[
+268370,
+104,
+"P3",
+false,
+191,
+158,
+"3pt jump shot missed",
+"4:06"
+],
+[
+323169,
+122,
+"P2",
+false,
+86,
+30,
+"2pt fadeaway jump shot missed",
+"3:51"
+],
+[
+220090,
+122,
+"P2",
+false,
+145,
+37,
+"2PtsFG under the basket, layup missed",
+"3:46"
+],
+[
+268370,
+104,
+"P2",
+false,
+133,
+39,
+"2PtsFG under the basket, turnaround jump shot missed",
+"3:25"
+],
+[
+319031,
+104,
+"P2",
+true,
+133,
+34,
+"2PtsFG under the basket, fadeaway jump shot made",
+"3:19"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:05"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"3:05"
+],
+[
+319031,
+104,
+"P2",
+true,
+145,
+30,
+"2PtsFG under the basket, jump shot made",
+"2:50"
+],
+[
+339158,
+122,
+"P3",
+false,
+21,
+96,
+"3pt jump shot missed",
+"2:29"
+],
+[
+319031,
+104,
+"P3",
+false,
+136,
+167,
+"3pt jump shot from center missed",
+"2:11"
+],
+[
+215141,
+104,
+"P2",
+true,
+109,
+39,
+"2pt jump shot made",
+"2:07"
+],
+[
+213361,
+104,
+"P2",
+false,
+101,
+58,
+"layup missed",
+"1:36"
+],
+[
+339158,
+122,
+"P2",
+true,
+151,
+36,
+"2PtsFG under the basket, fast break, layup made",
+"1:27"
+],
+[
+317694,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:18"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:18"
+],
+[
+220090,
+122,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:04"
+],
+[
+220090,
+122,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:04"
+],
+[
+323171,
+122,
+"P2",
+false,
+121,
+32,
+"2PtsFG under the basket, points after turnover, reverse lay-up missed",
+"0:49"
+],
+[
+317694,
+104,
+"P3",
+false,
+39,
+130,
+"3pt step back jump shot missed",
+"0:35"
+],
+[
+339158,
+122,
+"P3",
+false,
+204,
+153,
+"3pt pullup jump shot missed",
+"0:27"
+],
+[
+215141,
+104,
+"P3",
+false,
+245,
+112,
+"3pt jump shot missed",
+"0:20"
+],
+[
+339158,
+122,
+"P2",
+false,
+148,
+46,
+"2PtsFG under the basket, layup missed",
+"0:02"
+],
+[
+342735,
+122,
+"P2",
+false,
+121,
+111,
+"2pt pullup jump shot missed",
+"9:47"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:42"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:42"
+],
+[
+268370,
+104,
+"P3",
+false,
+248,
+105,
+"3pt jump shot missed",
+"9:24"
+],
+[
+319031,
+104,
+"P2",
+false,
+169,
+38,
+"2pt jump shot inside the paint missed",
+"9:20"
+],
+[
+398175,
+122,
+"P3",
+true,
+219,
+144,
+"3pt jump shot made",
+"9:10"
+],
+[
+317694,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"8:53"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:53"
+],
+[
+323169,
+122,
+"P2",
+false,
+164,
+26,
+"2PtsFG under the basket, layup missed",
+"8:43"
+],
+[
+317694,
+104,
+"P3",
+false,
+129,
+171,
+"3pt jump shot from center missed",
+"8:36"
+],
+[
+342735,
+122,
+"P3",
+false,
+53,
+144,
+"3pt jump shot missed",
+"8:28"
+],
+[
+268370,
+104,
+"P2",
+true,
+128,
+35,
+"2PtsFG under the basket, layup made",
+"8:19"
+],
+[
+398175,
+122,
+"P3",
+true,
+272,
+48,
+"3pt jump shot made",
+"8:03"
+],
+[
+213361,
+104,
+"P2",
+false,
+204,
+37,
+"2pt turnaround jump shot missed",
+"7:16"
+],
+[
+268370,
+104,
+"P2",
+true,
+139,
+38,
+"2PtsFG under the basket, layup made",
+"7:09"
+],
+[
+317694,
+104,
+"P2",
+false,
+78,
+34,
+"2pt fadeaway jump shot missed",
+"6:51"
+],
+[
+342735,
+122,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:44"
+],
+[
+342735,
+122,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:44"
+],
+[
+342735,
+122,
+"P3",
+false,
+177,
+166,
+"3pt pullup jump shot missed",
+"6:29"
+],
+[
+220090,
+122,
+"P2",
+true,
+117,
+25,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"6:09"
+],
+[
+268451,
+104,
+"P3",
+true,
+85,
+159,
+"3pt jump shot made",
+"5:50"
+],
+[
+268451,
+104,
+"P3",
+false,
+267,
+56,
+"3pt jump shot missed",
+"5:19"
+],
+[
+303016,
+122,
+"P3",
+false,
+76,
+148,
+"3pt jump shot missed",
+"4:50"
+],
+[
+342735,
+122,
+"P2",
+false,
+90,
+30,
+"2pt floating jump shot missed",
+"4:35"
+],
+[
+268370,
+104,
+"P3",
+false,
+60,
+155,
+"3pt jump shot missed",
+"4:28"
+],
+[
+303016,
+122,
+"P2",
+false,
+28,
+44,
+"2pt jump shot missed",
+"4:05"
+],
+[
+215141,
+104,
+"P2",
+true,
+166,
+43,
+"2pt jump shot made",
+"3:50"
+],
+[
+342735,
+122,
+"P2",
+false,
+106,
+36,
+"layup missed",
+"3:32"
+],
+[
+220090,
+122,
+"P2",
+false,
+127,
+31,
+"2PtsFG under the basket, points after turnover, layup missed",
+"3:17"
+],
+[
+213361,
+104,
+"P2",
+true,
+200,
+127,
+"2PtsFG inside right, jump shot made",
+"2:53"
+],
+[
+213361,
+104,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"2:53"
+],
+[
+323169,
+122,
+"P2",
+false,
+117,
+48,
+"2pt driving layup missed",
+"2:43"
+],
+[
+213361,
+104,
+"P2",
+false,
+159,
+35,
+"2PtsFG under the basket, driving layup missed",
+"2:35"
+],
+[
+268451,
+104,
+"P2",
+true,
+156,
+39,
+"2PtsFG under the basket, points after turnover, layup made",
+"2:11"
+],
+[
+303016,
+122,
+"P3",
+false,
+65,
+148,
+"3pt jump shot missed",
+"1:46"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"1:33"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:33"
+],
+[
+323171,
+122,
+"P2",
+false,
+166,
+35,
+"2pt driving layup missed",
+"1:14"
+],
+[
+213361,
+104,
+"P2",
+true,
+57,
+71,
+"2PtsFG inside left, fast break, jump shot made",
+"1:09"
+],
+[
+220085,
+122,
+"P2",
+false,
+171,
+30,
+"layup missed",
+"0:53"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:21"
+],
+[
+220090,
+122,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:21"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:03"
+],
+[
+317694,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:03"
+],
+[
+319031,
+104,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"0:00"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"0:00"
+]
+],
+"135069": [
+[
+220090,
+122,
+"P2",
+false,
+128,
+38,
+"2PtsFG under the basket, layup missed",
+"9:47"
+],
+[
+161433,
+34,
+"P2",
+false,
+179,
+110,
+"2PtsFG inside center, jump shot missed",
+"9:31"
+],
+[
+188714,
+34,
+"P2",
+true,
+144,
+42,
+"2PtsFG under the basket, layup made",
+"9:26"
+],
+[
+342735,
+122,
+"P3",
+false,
+9,
+26,
+"3pt jump shot missed",
+"9:04"
+],
+[
+320676,
+34,
+"P2",
+false,
+124,
+30,
+"2PtsFG under the basket, points after turnover, pullup jump shot missed",
+"8:33"
+],
+[
+318775,
+34,
+"P2",
+true,
+124,
+34,
+"2PtsFG under the basket, points from second chance + after turnover, layup made",
+"8:23"
+],
+[
+161433,
+34,
+"P2",
+false,
+140,
+50,
+"2pt turnaround jump shot missed",
+"8:01"
+],
+[
+323171,
+122,
+"P3",
+false,
+263,
+107,
+"3pt jump shot missed",
+"7:48"
+],
+[
+320676,
+34,
+"P3",
+true,
+15,
+111,
+"3pt jump shot made",
+"7:35"
+],
+[
+320676,
+34,
+"P2",
+false,
+90,
+58,
+"2PtsFG inside left, points after turnover, jump shot missed",
+"6:59"
+],
+[
+318775,
+34,
+"P2",
+true,
+146,
+39,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:38"
+],
+[
+172742,
+34,
+"P2",
+false,
+132,
+49,
+"2PtsFG under the basket, points after turnover, layup missed",
+"6:25"
+],
+[
+220090,
+122,
+"P2",
+false,
+157,
+25,
+"2PtsFG under the basket, pullup jump shot missed",
+"6:14"
+],
+[
+320676,
+34,
+"P3",
+false,
+14,
+89,
+"3pt jump shot missed",
+"5:59"
+],
+[
+342735,
+122,
+"P2",
+false,
+165,
+74,
+"2pt floating jump shot missed",
+"5:52"
+],
+[
+220090,
+122,
+"P2",
+false,
+194,
+101,
+"2pt turnaround jump shot missed",
+"5:45"
+],
+[
+318775,
+34,
+"P2",
+false,
+113,
+28,
+"2PtsFG inside paint, reverse lay-up missed",
+"5:35"
+],
+[
+323169,
+122,
+"P3",
+false,
+228,
+147,
+"3pt jump shot missed",
+"5:19"
+],
+[
+172742,
+34,
+"P2",
+false,
+143,
+23,
+"2PtsFG under the basket, jump shot missed",
+"5:11"
+],
+[
+323169,
+122,
+"P2",
+true,
+151,
+37,
+"2PtsFG under the basket, layup made",
+"4:55"
+],
+[
+323171,
+122,
+"P2",
+false,
+143,
+78,
+"2pt jump shot missed",
+"4:07"
+],
+[
+250669,
+34,
+"P2",
+true,
+145,
+36,
+"2PtsFG under the basket, layup made",
+"3:48"
+],
+[
+250669,
+34,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"3:48"
+],
+[
+220090,
+122,
+"P2",
+true,
+153,
+37,
+"2PtsFG under the basket, fast break, layup made",
+"3:43"
+],
+[
+250669,
+34,
+"P2",
+true,
+143,
+33,
+"2PtsFG under the basket, layup made",
+"3:20"
+],
+[
+250669,
+34,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"3:20"
+],
+[
+342735,
+122,
+"P2",
+false,
+134,
+40,
+"2PtsFG under the basket, driving layup missed",
+"3:02"
+],
+[
+217051,
+34,
+"P2",
+false,
+118,
+83,
+"2pt jump shot missed",
+"2:45"
+],
+[
+266912,
+34,
+"P2",
+false,
+109,
+47,
+"2pt pullup jump shot missed",
+"2:39"
+],
+[
+250669,
+34,
+"P2",
+true,
+148,
+39,
+"2PtsFG under the basket, layup made",
+"2:35"
+],
+[
+220090,
+122,
+"P2",
+false,
+175,
+106,
+"2PtsFG inside center, jump shot missed",
+"2:25"
+],
+[
+297698,
+34,
+"P3",
+false,
+210,
+154,
+"3pt jump shot missed",
+"2:08"
+],
+[
+297698,
+34,
+"P3",
+false,
+59,
+162,
+"3pt jump shot missed",
+"1:45"
+],
+[
+266912,
+34,
+"P2",
+true,
+121,
+48,
+"layup made",
+"1:45"
+],
+[
+323169,
+122,
+"P3",
+false,
+211,
+153,
+"3pt jump shot missed",
+"1:25"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:55"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:55"
+],
+[
+323169,
+122,
+"P2",
+false,
+156,
+64,
+"layup missed",
+"0:53"
+],
+[
+369879,
+34,
+"P2",
+false,
+136,
+69,
+"2pt jump shot missed",
+"0:48"
+],
+[
+297698,
+34,
+"P2",
+false,
+140,
+88,
+"2pt floating jump shot missed",
+"0:32"
+],
+[
+297698,
+34,
+"P3",
+false,
+168,
+161,
+"3pt jump shot missed",
+"0:27"
+],
+[
+369879,
+34,
+"P3",
+true,
+34,
+138,
+"3pt jump shot made",
+"0:26"
+],
+[
+220085,
+122,
+"P2",
+false,
+161,
+60,
+"2pt jump shot missed",
+"0:05"
+],
+[
+297698,
+34,
+"P3",
+false,
+268,
+33,
+"3pt jump shot missed",
+"9:37"
+],
+[
+220090,
+122,
+"P2",
+true,
+157,
+30,
+"2PtsFG under the basket, fast break, driving layup made",
+"9:28"
+],
+[
+172742,
+34,
+"P2",
+true,
+127,
+26,
+"2PtsFG under the basket, points after turnover, layup made",
+"8:49"
+],
+[
+161433,
+34,
+"P2",
+true,
+132,
+32,
+"2PtsFG under the basket, points after turnover, layup made",
+"8:21"
+],
+[
+220090,
+122,
+"P2",
+false,
+153,
+34,
+"2PtsFG under the basket, driving layup missed",
+"8:08"
+],
+[
+161433,
+34,
+"P2",
+true,
+142,
+35,
+"2PtsFG under the basket, layup made",
+"7:57"
+],
+[
+320676,
+34,
+"P3",
+true,
+27,
+140,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot made",
+"7:28"
+],
+[
+318775,
+34,
+"P2",
+false,
+158,
+66,
+"2PtsFG inside paint, points from fastbreak + after turnover, jump shot missed",
+"7:11"
+],
+[
+318775,
+34,
+"P3",
+false,
+261,
+100,
+"3pt jump shot missed",
+"6:42"
+],
+[
+342735,
+122,
+"P2",
+false,
+133,
+37,
+"2PtsFG under the basket, floating jump shot missed",
+"6:28"
+],
+[
+320676,
+34,
+"P3",
+true,
+239,
+135,
+"3pt jump shot made",
+"6:19"
+],
+[
+323171,
+122,
+"P2",
+true,
+107,
+30,
+"2pt floating jump shot made",
+"5:58"
+],
+[
+172742,
+34,
+"P2",
+false,
+122,
+48,
+"2pt jump shot missed",
+"5:38"
+],
+[
+172742,
+34,
+"P2",
+true,
+123,
+30,
+"2PtsFG under the basket, layup made",
+"5:34"
+],
+[
+220090,
+122,
+"P2",
+true,
+158,
+33,
+"2PtsFG under the basket, turnaround jump shot made",
+"5:14"
+],
+[
+339158,
+122,
+"P3",
+false,
+238,
+152,
+"3pt jump shot missed",
+"4:37"
+],
+[
+250669,
+34,
+"P2",
+false,
+145,
+47,
+"2PtsFG under the basket, alley oop lay-up missed",
+"4:21"
+],
+[
+323171,
+122,
+"P3",
+false,
+274,
+49,
+"3pt jump shot missed",
+"4:00"
+],
+[
+320676,
+34,
+"P3",
+true,
+11,
+81,
+"3pt jump shot made",
+"3:51"
+],
+[
+323169,
+122,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:34"
+],
+[
+323169,
+122,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:34"
+],
+[
+323169,
+122,
+"P2",
+false,
+193,
+107,
+"2PtsFG inside right, points after turnover, jump shot missed",
+"3:08"
+],
+[
+250669,
+34,
+"P2",
+false,
+209,
+50,
+"2PtsFG inside right, jump shot missed",
+"2:55"
+],
+[
+217051,
+34,
+"P2",
+false,
+40,
+55,
+"2PtsFG inside left, jump shot missed",
+"2:48"
+],
+[
+217051,
+34,
+"P2",
+true,
+109,
+55,
+"2PtsFG inside paint, points from fastbreak + after turnover, driving layup made",
+"2:34"
+],
+[
+339158,
+122,
+"P3",
+false,
+203,
+155,
+"3pt jump shot missed",
+"2:21"
+],
+[
+297698,
+34,
+"P2",
+false,
+68,
+100,
+"2PtsFG inside left, jump shot missed",
+"2:14"
+],
+[
+342479,
+34,
+"P2",
+true,
+125,
+41,
+"2PtsFG under the basket, layup made",
+"2:09"
+],
+[
+217051,
+34,
+"P2",
+true,
+117,
+25,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"1:48"
+],
+[
+342735,
+122,
+"P2",
+false,
+112,
+46,
+"2pt jump shot missed",
+"1:26"
+],
+[
+297698,
+34,
+"P3",
+false,
+49,
+151,
+"3pt jump shot missed",
+"1:14"
+],
+[
+320676,
+34,
+"P3",
+false,
+245,
+129,
+"3pt jump shot missed",
+"0:52"
+],
+[
+217051,
+34,
+"P3",
+false,
+23,
+118,
+"3pt jump shot missed",
+"0:39"
+],
+[
+323169,
+122,
+"P3",
+false,
+189,
+163,
+"3pt jump shot from center missed",
+"0:20"
+],
+[
+342479,
+34,
+"P3",
+false,
+149,
+172,
+"3pt jump shot from center missed",
+"0:00"
+],
+[
+320676,
+34,
+"P3",
+false,
+145,
+179,
+"3pt jump shot from center missed",
+"9:49"
+],
+[
+339158,
+122,
+"P3",
+false,
+271,
+24,
+"3pt jump shot missed",
+"9:32"
+],
+[
+342735,
+122,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:28"
+],
+[
+342735,
+122,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"9:28"
+],
+[
+323169,
+122,
+"P2",
+false,
+169,
+100,
+"2pt pullup jump shot missed",
+"9:17"
+],
+[
+323169,
+122,
+"P2",
+true,
+193,
+98,
+"2PtsFG inside right, jump shot made",
+"9:03"
+],
+[
+318775,
+34,
+"P3",
+true,
+140,
+179,
+"3pt jump shot from center made",
+"8:44"
+],
+[
+342735,
+122,
+"P2",
+true,
+149,
+31,
+"2PtsFG under the basket, driving layup made",
+"8:29"
+],
+[
+342735,
+122,
+"P3",
+false,
+55,
+157,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot missed",
+"8:08"
+],
+[
+161433,
+34,
+"P2",
+true,
+134,
+35,
+"2PtsFG under the basket, layup made",
+"7:56"
+],
+[
+220090,
+122,
+"P2",
+true,
+126,
+39,
+"2PtsFG under the basket, layup made",
+"7:42"
+],
+[
+188714,
+34,
+"P3",
+false,
+269,
+47,
+"3pt jump shot missed",
+"7:32"
+],
+[
+318775,
+34,
+"P2",
+false,
+140,
+90,
+"2pt floating jump shot missed",
+"7:18"
+],
+[
+236628,
+122,
+"P3",
+false,
+32,
+159,
+"3pt jump shot missed",
+"6:55"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:40"
+],
+[
+217051,
+34,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:40"
+],
+[
+236628,
+122,
+"P3",
+false,
+8,
+75,
+"3pt jump shot missed",
+"6:32"
+],
+[
+369879,
+34,
+"P2",
+true,
+158,
+31,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:10"
+],
+[
+172742,
+34,
+"P2",
+true,
+132,
+26,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"5:49"
+],
+[
+323171,
+122,
+"P3",
+true,
+14,
+100,
+"3pt jump shot made",
+"5:32"
+],
+[
+172742,
+34,
+"P3",
+false,
+237,
+141,
+"3pt jump shot missed",
+"5:15"
+],
+[
+320676,
+34,
+"P2",
+false,
+122,
+43,
+"2PtsFG under the basket, jump shot missed",
+"4:58"
+],
+[
+220085,
+122,
+"P2",
+false,
+115,
+48,
+"2pt driving layup missed",
+"4:50"
+],
+[
+369879,
+34,
+"P3",
+false,
+223,
+149,
+"3pt jump shot missed",
+"4:42"
+],
+[
+220090,
+122,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:10"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"4:10"
+],
+[
+220090,
+122,
+"P2",
+true,
+115,
+109,
+"2PtsFG inside center, points after turnover, jump shot made",
+"3:37"
+],
+[
+323171,
+122,
+"P3",
+false,
+16,
+88,
+"3pt jump shot missed",
+"3:17"
+],
+[
+342735,
+122,
+"P3",
+true,
+118,
+179,
+"3pt jump shot made",
+"2:49"
+],
+[
+297698,
+34,
+"P2",
+false,
+158,
+78,
+"2pt jump shot missed",
+"2:35"
+],
+[
+297698,
+34,
+"P3",
+false,
+247,
+123,
+"3pt jump shot missed",
+"2:26"
+],
+[
+236628,
+122,
+"P3",
+false,
+18,
+99,
+"3pt jump shot missed",
+"2:03"
+],
+[
+236628,
+122,
+"P2",
+true,
+188,
+122,
+"2PtsFG inside center, points after turnover, jump shot made",
+"1:30"
+],
+[
+318775,
+34,
+"P3",
+true,
+26,
+116,
+"3pt jump shot made",
+"1:11"
+],
+[
+398175,
+122,
+"P3",
+false,
+198,
+168,
+"3pt jump shot missed",
+"0:56"
+],
+[
+236628,
+122,
+"P3",
+false,
+238,
+141,
+"3pt jump shot missed",
+"0:29"
+],
+[
+320676,
+34,
+"P3",
+true,
+234,
+155,
+"3pt jump shot made",
+"0:01"
+],
+[
+188714,
+34,
+"P3",
+false,
+11,
+24,
+"3pt jump shot missed",
+"9:52"
+],
+[
+323169,
+122,
+"P3",
+false,
+208,
+162,
+"3pt jump shot missed",
+"9:36"
+],
+[
+320676,
+34,
+"P2",
+false,
+175,
+29,
+"2pt jump shot missed",
+"9:29"
+],
+[
+303016,
+122,
+"P3",
+false,
+237,
+135,
+"3pt jump shot missed",
+"9:17"
+],
+[
+172742,
+34,
+"P2",
+true,
+133,
+27,
+"2PtsFG under the basket, layup made",
+"9:05"
+],
+[
+323169,
+122,
+"P3",
+false,
+219,
+141,
+"3pt jump shot missed",
+"8:44"
+],
+[
+236628,
+122,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"8:31"
+],
+[
+236628,
+122,
+"FT",
+false,
+0,
+0,
+"Free throw missed 2 of 2",
+"8:31"
+],
+[
+297698,
+34,
+"P3",
+true,
+227,
+160,
+"3pt jump shot made",
+"8:11"
+],
+[
+303016,
+122,
+"P3",
+true,
+189,
+159,
+"3pt jump shot made",
+"7:50"
+],
+[
+188714,
+34,
+"P3",
+false,
+185,
+176,
+"3pt jump shot from center missed",
+"7:30"
+],
+[
+297698,
+34,
+"P3",
+false,
+272,
+57,
+"3pt jump shot missed",
+"7:24"
+],
+[
+172742,
+34,
+"P3",
+false,
+214,
+156,
+"3pt jump shot missed",
+"7:11"
+],
+[
+369879,
+34,
+"P2",
+true,
+186,
+47,
+"2PtsFG inside right, points from fastbreak + after turnover, floating jump shot made",
+"6:50"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:35"
+],
+[
+220090,
+122,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"6:35"
+],
+[
+369879,
+34,
+"P2",
+true,
+151,
+41,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:04"
+],
+[
+297698,
+34,
+"P3",
+false,
+71,
+163,
+"3pt jump shot missed",
+"5:51"
+],
+[
+220090,
+122,
+"P2",
+false,
+160,
+48,
+"2pt jump shot missed",
+"5:29"
+],
+[
+369879,
+34,
+"P2",
+false,
+132,
+39,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"4:40"
+],
+[
+369879,
+34,
+"P3",
+false,
+37,
+127,
+"3pt jump shot missed",
+"4:16"
+],
+[
+369879,
+34,
+"P2",
+false,
+203,
+40,
+"2PtsFG inside right, points from second chance + after turnover, jump shot missed",
+"4:11"
+],
+[
+323169,
+122,
+"P2",
+false,
+91,
+113,
+"2PtsFG inside center, jump shot missed",
+"3:57"
+],
+[
+368225,
+34,
+"P2",
+true,
+127,
+30,
+"2PtsFG under the basket, driving layup made",
+"3:34"
+],
+[
+369879,
+34,
+"P2",
+false,
+134,
+70,
+"2pt jump shot missed",
+"3:18"
+],
+[
+266912,
+34,
+"P2",
+false,
+152,
+41,
+"2PtsFG under the basket, points from second chance + after turnover, pullup jump shot missed",
+"3:14"
+],
+[
+266912,
+34,
+"P2",
+false,
+158,
+36,
+"2PtsFG under the basket, points from second chance + after turnover, pullup jump shot missed",
+"3:08"
+],
+[
+297698,
+34,
+"P3",
+false,
+107,
+169,
+"3pt jump shot missed",
+"2:53"
+],
+[
+297698,
+34,
+"P2",
+false,
+130,
+38,
+"2PtsFG under the basket, points from second chance + after turnover, layup missed",
+"2:47"
+],
+[
+342479,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:47"
+],
+[
+342479,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:47"
+],
+[
+342735,
+122,
+"P3",
+true,
+45,
+140,
+"3pt jump shot made",
+"2:39"
+],
+[
+342479,
+34,
+"P3",
+true,
+147,
+175,
+"3pt jump shot from center made",
+"2:14"
+],
+[
+342751,
+122,
+"P3",
+false,
+9,
+99,
+"3pt jump shot missed",
+"1:54"
+],
+[
+369879,
+34,
+"P2",
+false,
+152,
+66,
+"2pt driving layup missed",
+"1:33"
+],
+[
+368225,
+34,
+"P3",
+true,
+253,
+129,
+"3pt jump shot made",
+"1:26"
+],
+[
+323169,
+122,
+"P3",
+true,
+27,
+127,
+"3pt jump shot made",
+"1:11"
+],
+[
+342479,
+34,
+"P3",
+true,
+86,
+170,
+"3pt jump shot from center made",
+"0:55"
+],
+[
+398175,
+122,
+"P2",
+false,
+105,
+74,
+"layup missed",
+"0:45"
+],
+[
+266912,
+34,
+"P2",
+false,
+205,
+118,
+"2PtsFG inside right, jump shot missed",
+"0:33"
+],
+[
+217051,
+34,
+"P2",
+true,
+128,
+40,
+"2PtsFG under the basket, pullup jump shot made",
+"0:16"
+],
+[
+323169,
+122,
+"P3",
+false,
+49,
+150,
+"3pt jump shot missed",
+"0:01"
+]
+],
+"135070": [
+[
+290089,
+134,
+"P2",
+true,
+141,
+26,
+"2PtsFG under the basket, fast break, jump shot made",
+"9:54"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"9:54"
+],
+[
+215141,
+104,
+"P2",
+false,
+121,
+61,
+"layup missed",
+"9:27"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"9:14"
+],
+[
+287408,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:14"
+],
+[
+273042,
+134,
+"P3",
+false,
+191,
+166,
+"3pt jump shot missed",
+"8:49"
+],
+[
+287408,
+134,
+"P3",
+false,
+214,
+147,
+"3pt jump shot missed",
+"8:41"
+],
+[
+268451,
+104,
+"P3",
+true,
+207,
+149,
+"3pt jump shot made",
+"8:19"
+],
+[
+186583,
+134,
+"P2",
+false,
+30,
+36,
+"2pt jump shot missed",
+"7:56"
+],
+[
+213361,
+104,
+"P2",
+false,
+157,
+42,
+"2PtsFG under the basket, driving layup missed",
+"7:47"
+],
+[
+268451,
+104,
+"P3",
+false,
+98,
+166,
+"3pt jump shot missed",
+"7:40"
+],
+[
+268370,
+104,
+"P2",
+true,
+79,
+54,
+"2pt fadeaway jump shot made",
+"7:32"
+],
+[
+278227,
+134,
+"P2",
+false,
+85,
+32,
+"2pt floating jump shot missed",
+"7:07"
+],
+[
+213361,
+104,
+"P3",
+false,
+140,
+171,
+"3pt pullup jump shot missed",
+"6:54"
+],
+[
+268370,
+104,
+"P3",
+false,
+39,
+129,
+"3pt jump shot missed",
+"6:48"
+],
+[
+319031,
+104,
+"P2",
+true,
+120,
+36,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"6:36"
+],
+[
+290089,
+134,
+"P2",
+true,
+167,
+36,
+"layup made",
+"6:15"
+],
+[
+268370,
+104,
+"P3",
+true,
+50,
+138,
+"3pt jump shot made",
+"5:54"
+],
+[
+273042,
+134,
+"P3",
+false,
+138,
+166,
+"3pt jump shot from center missed",
+"5:35"
+],
+[
+268370,
+104,
+"P3",
+true,
+58,
+142,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot made",
+"5:21"
+],
+[
+268370,
+104,
+"P3",
+false,
+83,
+157,
+"3pt jump shot missed",
+"4:52"
+],
+[
+272478,
+134,
+"P2",
+false,
+126,
+27,
+"2PtsFG under the basket, turnaround jump shot missed",
+"4:39"
+],
+[
+290089,
+134,
+"P2",
+false,
+136,
+32,
+"2PtsFG under the basket, jump shot missed",
+"4:35"
+],
+[
+272478,
+134,
+"P2",
+false,
+150,
+26,
+"2PtsFG under the basket, jump shot missed",
+"4:32"
+],
+[
+268451,
+104,
+"P3",
+false,
+8,
+42,
+"3pt jump shot missed",
+"4:18"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:57"
+],
+[
+290089,
+134,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"3:57"
+],
+[
+235869,
+104,
+"P2",
+false,
+136,
+43,
+"2PtsFG under the basket, jump shot missed",
+"3:32"
+],
+[
+274485,
+134,
+"P3",
+false,
+144,
+170,
+"3pt jump shot from center missed",
+"3:28"
+],
+[
+319031,
+104,
+"P2",
+false,
+136,
+35,
+"2PtsFG under the basket, layup missed",
+"3:20"
+],
+[
+273042,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:01"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:01"
+],
+[
+268375,
+104,
+"P3",
+true,
+8,
+37,
+"3pt jump shot made",
+"2:39"
+],
+[
+273042,
+134,
+"P3",
+true,
+105,
+167,
+"3pt step back jump shot made",
+"2:19"
+],
+[
+227782,
+104,
+"P2",
+true,
+135,
+62,
+"2PtsFG inside paint, eurostep made",
+"2:00"
+],
+[
+274485,
+134,
+"P2",
+false,
+201,
+36,
+"2pt turnaround jump shot missed",
+"1:39"
+],
+[
+302969,
+104,
+"P3",
+true,
+22,
+122,
+"3pt pullup jump shot made",
+"1:33"
+],
+[
+272478,
+134,
+"P3",
+false,
+272,
+60,
+"3pt jump shot missed",
+"1:11"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 3 free throws made",
+"1:03"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 3 free throws made",
+"1:03"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"3rd of 3 free throws made",
+"1:03"
+],
+[
+317694,
+104,
+"P3",
+false,
+246,
+123,
+"3pt jump shot missed",
+"0:36"
+],
+[
+273042,
+134,
+"P3",
+false,
+61,
+143,
+"3pt jump shot missed",
+"0:28"
+],
+[
+317694,
+104,
+"P3",
+true,
+266,
+78,
+"3pt jump shot made",
+"0:13"
+],
+[
+231012,
+134,
+"P2",
+true,
+153,
+30,
+"2PtsFG under the basket, points after turnover, turnaround jump shot made",
+"9:26"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"9:26"
+],
+[
+235869,
+104,
+"P2",
+false,
+124,
+37,
+"2PtsFG under the basket, driving layup missed",
+"9:08"
+],
+[
+227782,
+104,
+"P3",
+false,
+37,
+153,
+"3pt jump shot missed",
+"9:00"
+],
+[
+287408,
+134,
+"P2",
+false,
+171,
+43,
+"2pt turnaround jump shot missed",
+"8:43"
+],
+[
+268370,
+104,
+"P2",
+false,
+136,
+53,
+"2pt turnaround jump shot missed",
+"8:16"
+],
+[
+317694,
+104,
+"P3",
+true,
+267,
+83,
+"3PtsFG outside right, points from fastbreak + after turnover, jump shot made",
+"8:00"
+],
+[
+273042,
+134,
+"P2",
+false,
+145,
+32,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"7:46"
+],
+[
+317694,
+104,
+"P3",
+false,
+25,
+118,
+"3pt pullup jump shot missed",
+"7:40"
+],
+[
+287408,
+134,
+"P3",
+false,
+171,
+166,
+"3pt pullup jump shot missed",
+"7:16"
+],
+[
+268375,
+104,
+"P2",
+true,
+155,
+35,
+"2PtsFG under the basket, driving layup made",
+"6:58"
+],
+[
+273042,
+134,
+"P3",
+true,
+147,
+165,
+"3pt jump shot from center made",
+"6:38"
+],
+[
+213361,
+104,
+"P2",
+false,
+83,
+28,
+"2pt floating jump shot missed",
+"6:17"
+],
+[
+213361,
+104,
+"P2",
+false,
+84,
+44,
+"2pt floating jump shot missed",
+"6:08"
+],
+[
+290189,
+134,
+"P2",
+false,
+59,
+33,
+"2pt jump shot missed",
+"5:59"
+],
+[
+268451,
+104,
+"P3",
+false,
+31,
+145,
+"3pt jump shot missed",
+"5:35"
+],
+[
+287408,
+134,
+"P2",
+true,
+232,
+36,
+"2pt floating jump shot made",
+"5:11"
+],
+[
+268375,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:52"
+],
+[
+268375,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"4:52"
+],
+[
+290089,
+134,
+"P2",
+true,
+163,
+32,
+"2PtsFG under the basket, jump shot made",
+"4:45"
+],
+[
+273042,
+134,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"4:28"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"4:28"
+],
+[
+290089,
+134,
+"P2",
+true,
+164,
+40,
+"layup made",
+"4:16"
+],
+[
+268370,
+104,
+"P2",
+false,
+130,
+32,
+"2PtsFG under the basket, reverse lay-up missed",
+"3:53"
+],
+[
+268451,
+104,
+"P2",
+false,
+121,
+39,
+"2PtsFG under the basket, driving layup missed",
+"3:36"
+],
+[
+319031,
+104,
+"P3",
+false,
+208,
+143,
+"3pt jump shot missed",
+"3:32"
+],
+[
+268370,
+104,
+"P3",
+true,
+44,
+141,
+"3pt jump shot made",
+"3:21"
+],
+[
+215141,
+104,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"2:51"
+],
+[
+215141,
+104,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"2:51"
+],
+[
+290089,
+134,
+"P2",
+true,
+153,
+27,
+"2PtsFG under the basket, layup made",
+"2:41"
+],
+[
+278227,
+134,
+"P2",
+false,
+132,
+69,
+"2pt turnaround jump shot missed",
+"1:59"
+],
+[
+268451,
+104,
+"P3",
+true,
+188,
+167,
+"3pt jump shot made",
+"1:30"
+],
+[
+273042,
+134,
+"P2",
+true,
+136,
+42,
+"2PtsFG under the basket, driving layup made",
+"1:03"
+],
+[
+319031,
+104,
+"P2",
+false,
+143,
+66,
+"2pt driving layup missed",
+"0:39"
+],
+[
+319031,
+104,
+"P2",
+false,
+148,
+39,
+"2PtsFG under the basket, points after turnover, layup missed",
+"0:26"
+],
+[
+268370,
+104,
+"P2",
+false,
+136,
+43,
+"2PtsFG under the basket, points from second chance + after turnover, layup missed",
+"0:26"
+],
+[
+273042,
+134,
+"P3",
+false,
+31,
+120,
+"3pt pullup jump shot missed",
+"0:08"
+],
+[
+268451,
+104,
+"P3",
+false,
+42,
+140,
+"3pt jump shot missed",
+"0:00"
+],
+[
+273042,
+134,
+"P2",
+false,
+106,
+40,
+"2pt driving layup missed",
+"9:43"
+],
+[
+273042,
+134,
+"P2",
+true,
+109,
+43,
+"2pt jump shot made",
+"9:37"
+],
+[
+278227,
+134,
+"P2",
+false,
+156,
+28,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"9:26"
+],
+[
+317694,
+104,
+"P3",
+true,
+17,
+91,
+"3pt jump shot made",
+"9:21"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"9:21"
+],
+[
+268370,
+104,
+"P3",
+false,
+65,
+144,
+"3pt jump shot missed",
+"8:54"
+],
+[
+268370,
+104,
+"P2",
+false,
+26,
+33,
+"2PtsFG inside left wing, points after turnover, jump shot missed",
+"8:08"
+],
+[
+215141,
+104,
+"P2",
+true,
+176,
+45,
+"2pt floating jump shot made",
+"8:01"
+],
+[
+290089,
+134,
+"P2",
+true,
+127,
+37,
+"2PtsFG under the basket, layup made",
+"7:36"
+],
+[
+186583,
+134,
+"P2",
+false,
+118,
+33,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"7:08"
+],
+[
+290089,
+134,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"7:04"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:04"
+],
+[
+227782,
+104,
+"P3",
+false,
+151,
+163,
+"3pt jump shot from center missed",
+"6:48"
+],
+[
+273042,
+134,
+"P2",
+false,
+124,
+116,
+"2pt fadeaway jump shot missed",
+"6:39"
+],
+[
+317694,
+104,
+"P3",
+true,
+273,
+43,
+"3pt jump shot made",
+"6:30"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"5:50"
+],
+[
+287408,
+134,
+"FT",
+false,
+0,
+0,
+"Free throw missed 2 of 2",
+"5:50"
+],
+[
+319031,
+104,
+"P2",
+false,
+121,
+58,
+"2pt driving layup missed",
+"5:23"
+],
+[
+273042,
+134,
+"P2",
+false,
+130,
+66,
+"2pt driving layup missed",
+"4:58"
+],
+[
+290089,
+134,
+"P2",
+true,
+146,
+44,
+"2PtsFG under the basket, jump shot made",
+"4:51"
+],
+[
+317694,
+104,
+"P3",
+false,
+192,
+158,
+"3pt jump shot missed",
+"4:30"
+],
+[
+317694,
+104,
+"P3",
+true,
+121,
+160,
+"3pt jump shot made",
+"4:26"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:01"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:01"
+],
+[
+268451,
+104,
+"P3",
+true,
+49,
+135,
+"3pt jump shot made",
+"3:36"
+],
+[
+287408,
+134,
+"P2",
+true,
+114,
+39,
+"2pt driving layup made",
+"3:12"
+],
+[
+235869,
+104,
+"P2",
+true,
+133,
+32,
+"2PtsFG under the basket, driving layup made",
+"2:52"
+],
+[
+203560,
+134,
+"P2",
+false,
+164,
+35,
+"2pt driving layup missed",
+"2:36"
+],
+[
+268375,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:37"
+],
+[
+268375,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:37"
+],
+[
+231012,
+134,
+"P2",
+false,
+90,
+111,
+"2PtsFG inside center, jump shot missed",
+"1:20"
+],
+[
+317694,
+104,
+"P3",
+false,
+37,
+116,
+"3pt jump shot missed",
+"1:11"
+],
+[
+268375,
+104,
+"P2",
+false,
+138,
+46,
+"2PtsFG under the basket, layup missed",
+"1:05"
+],
+[
+272478,
+134,
+"P3",
+false,
+5,
+29,
+"3pt jump shot missed",
+"1:00"
+],
+[
+268451,
+104,
+"P3",
+true,
+272,
+25,
+"3pt jump shot made",
+"0:49"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:22"
+],
+[
+290089,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:22"
+],
+[
+268370,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:37"
+],
+[
+268370,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:37"
+],
+[
+231012,
+134,
+"P2",
+false,
+156,
+35,
+"2PtsFG under the basket, jump shot missed",
+"9:22"
+],
+[
+273042,
+134,
+"P3",
+false,
+171,
+162,
+"3pt jump shot missed",
+"9:14"
+],
+[
+290089,
+134,
+"P2",
+false,
+120,
+41,
+"2PtsFG under the basket, layup missed",
+"9:11"
+],
+[
+231012,
+134,
+"P2",
+false,
+128,
+40,
+"2PtsFG under the basket, jump shot missed",
+"9:07"
+],
+[
+317694,
+104,
+"P3",
+false,
+272,
+33,
+"3pt jump shot missed",
+"8:58"
+],
+[
+273042,
+134,
+"P2",
+false,
+150,
+78,
+"2pt floating jump shot missed",
+"8:48"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:08"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:08"
+],
+[
+273042,
+134,
+"P2",
+false,
+80,
+45,
+"2PtsFG inside left, jump shot missed",
+"7:49"
+],
+[
+231012,
+134,
+"P2",
+false,
+155,
+36,
+"2PtsFG under the basket, layup missed",
+"7:44"
+],
+[
+231012,
+134,
+"P2",
+true,
+132,
+30,
+"2PtsFG under the basket, layup made",
+"7:37"
+],
+[
+317694,
+104,
+"P2",
+false,
+97,
+97,
+"2pt jump shot missed",
+"7:17"
+],
+[
+273042,
+134,
+"P2",
+false,
+158,
+53,
+"2pt driving layup missed",
+"7:12"
+],
+[
+273042,
+134,
+"P2",
+true,
+157,
+122,
+"2pt step back jump shot made",
+"7:04"
+],
+[
+268370,
+104,
+"P2",
+false,
+155,
+36,
+"2PtsFG under the basket, layup missed",
+"6:35"
+],
+[
+303627,
+134,
+"P2",
+true,
+195,
+47,
+"2pt turnaround jump shot made",
+"6:12"
+],
+[
+273042,
+134,
+"P2",
+true,
+152,
+29,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"5:40"
+],
+[
+273042,
+134,
+"FT",
+false,
+0,
+0,
+"1st free throw missed",
+"5:40"
+],
+[
+420702,
+104,
+"P2",
+true,
+126,
+30,
+"2PtsFG under the basket, layup made",
+"5:25"
+],
+[
+273042,
+134,
+"P2",
+false,
+160,
+56,
+"2pt driving layup missed",
+"5:11"
+],
+[
+227782,
+104,
+"P2",
+true,
+136,
+30,
+"2PtsFG under the basket, fast break, layup made",
+"5:05"
+],
+[
+273042,
+134,
+"P2",
+true,
+123,
+36,
+"2PtsFG under the basket, driving layup made",
+"4:48"
+],
+[
+303627,
+134,
+"P2",
+false,
+121,
+43,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"4:32"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"4:24"
+],
+[
+273042,
+134,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"4:24"
+],
+[
+302969,
+104,
+"P3",
+false,
+11,
+24,
+"3pt jump shot missed",
+"4:07"
+],
+[
+274485,
+134,
+"P3",
+false,
+261,
+86,
+"3pt jump shot missed",
+"3:50"
+],
+[
+290189,
+134,
+"P2",
+false,
+80,
+83,
+"2PtsFG inside left, jump shot missed",
+"3:43"
+],
+[
+302969,
+104,
+"P2",
+true,
+155,
+26,
+"2PtsFG under the basket, fast break, layup made",
+"3:35"
+],
+[
+274485,
+134,
+"P2",
+false,
+110,
+39,
+"2pt driving layup missed",
+"3:15"
+],
+[
+420702,
+104,
+"P2",
+false,
+141,
+40,
+"2PtsFG under the basket, layup missed",
+"3:00"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:57"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:57"
+],
+[
+227782,
+104,
+"P2",
+true,
+159,
+25,
+"2PtsFG under the basket, driving layup made",
+"2:37"
+],
+[
+273042,
+134,
+"P2",
+true,
+122,
+43,
+"2PtsFG under the basket, driving layup made",
+"2:24"
+],
+[
+273042,
+134,
+"P3",
+false,
+75,
+158,
+"3pt pullup jump shot missed",
+"2:06"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:02"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:02"
+],
+[
+319031,
+104,
+"P3",
+true,
+197,
+155,
+"3pt pullup jump shot made",
+"1:50"
+],
+[
+303627,
+134,
+"P3",
+false,
+265,
+65,
+"3pt jump shot missed",
+"1:31"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:28"
+],
+[
+231012,
+134,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:28"
+],
+[
+227780,
+104,
+"P2",
+false,
+124,
+31,
+"2PtsFG under the basket, reverse lay-up missed",
+"1:18"
+],
+[
+273042,
+134,
+"P2",
+true,
+147,
+35,
+"2PtsFG under the basket, fast break, driving layup made",
+"1:11"
+],
+[
+231012,
+134,
+"P3",
+false,
+55,
+140,
+"3pt jump shot missed",
+"0:36"
+],
+[
+290189,
+134,
+"P2",
+true,
+104,
+41,
+"layup made",
+"0:30"
+],
+[
+268375,
+104,
+"P2",
+false,
+255,
+40,
+"2PtsFG inside right wing, jump shot missed",
+"0:23"
+],
+[
+227780,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:22"
+],
+[
+227780,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:22"
+],
+[
+273042,
+134,
+"P3",
+false,
+188,
+164,
+"3pt step back jump shot missed",
+"0:16"
+]
+],
+"135071": [
+[
+161433,
+34,
+"P2",
+true,
+159,
+30,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"9:38"
+],
+[
+268451,
+104,
+"P2",
+true,
+138,
+39,
+"2PtsFG under the basket, turnaround jump shot made",
+"9:06"
+],
+[
+320676,
+34,
+"P3",
+false,
+264,
+87,
+"3pt jump shot missed",
+"8:17"
+],
+[
+213361,
+104,
+"P2",
+true,
+242,
+51,
+"2PtsFG inside right, jump shot made",
+"8:06"
+],
+[
+172742,
+34,
+"P2",
+true,
+162,
+27,
+"2PtsFG under the basket, layup made",
+"7:55"
+],
+[
+268370,
+104,
+"P3",
+false,
+178,
+159,
+"3pt jump shot from center missed",
+"7:40"
+],
+[
+318775,
+34,
+"P2",
+true,
+159,
+28,
+"2PtsFG under the basket, driving layup made",
+"7:31"
+],
+[
+319031,
+104,
+"P2",
+false,
+155,
+50,
+"2pt jump shot missed",
+"7:09"
+],
+[
+188714,
+34,
+"P2",
+false,
+94,
+23,
+"2pt jump shot missed",
+"6:58"
+],
+[
+319031,
+104,
+"P2",
+true,
+155,
+35,
+"2PtsFG under the basket, fast break, driving layup made",
+"6:51"
+],
+[
+318775,
+34,
+"P2",
+true,
+159,
+22,
+"2PtsFG under the basket, points after turnover, driving layup made",
+"5:51"
+],
+[
+213361,
+104,
+"P2",
+false,
+190,
+39,
+"2PtsFG inside right, jump shot missed",
+"5:35"
+],
+[
+319031,
+104,
+"P2",
+true,
+144,
+36,
+"2PtsFG under the basket, layup made",
+"5:31"
+],
+[
+320676,
+34,
+"P3",
+false,
+189,
+166,
+"3pt jump shot from center missed",
+"5:17"
+],
+[
+268451,
+104,
+"P3",
+false,
+7,
+40,
+"3pt jump shot missed",
+"5:04"
+],
+[
+318775,
+34,
+"P3",
+true,
+229,
+135,
+"3pt jump shot made",
+"4:54"
+],
+[
+213361,
+104,
+"P2",
+false,
+61,
+108,
+"2pt pullup jump shot missed",
+"4:37"
+],
+[
+268370,
+104,
+"P2",
+false,
+122,
+30,
+"2PtsFG under the basket, points after turnover, reverse lay-up missed",
+"4:09"
+],
+[
+188714,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:57"
+],
+[
+188714,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:57"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:40"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:40"
+],
+[
+227782,
+104,
+"P3",
+true,
+197,
+152,
+"3pt pullup jump shot made",
+"3:23"
+],
+[
+320676,
+34,
+"P3",
+false,
+272,
+29,
+"3pt jump shot missed",
+"3:01"
+],
+[
+227782,
+104,
+"P3",
+false,
+267,
+53,
+"3pt jump shot missed",
+"2:43"
+],
+[
+297698,
+34,
+"P3",
+false,
+86,
+153,
+"3pt jump shot missed",
+"2:24"
+],
+[
+320676,
+34,
+"P3",
+false,
+30,
+107,
+"3pt jump shot missed",
+"2:18"
+],
+[
+320676,
+34,
+"P2",
+true,
+126,
+26,
+"2PtsFG under the basket, layup made",
+"2:12"
+],
+[
+268375,
+104,
+"P2",
+true,
+143,
+45,
+"2PtsFG under the basket, driving layup made",
+"1:56"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:43"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:43"
+],
+[
+317694,
+104,
+"P3",
+false,
+26,
+121,
+"3pt jump shot missed",
+"1:24"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:13"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:13"
+],
+[
+235869,
+104,
+"P3",
+false,
+157,
+168,
+"3pt step back jump shot missed",
+"0:56"
+],
+[
+369879,
+34,
+"P2",
+true,
+159,
+37,
+"2PtsFG under the basket, driving layup made",
+"0:44"
+],
+[
+302969,
+104,
+"P3",
+true,
+5,
+51,
+"3pt jump shot made",
+"0:28"
+],
+[
+369879,
+34,
+"P2",
+true,
+138,
+35,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"0:00"
+],
+[
+318775,
+34,
+"P2",
+false,
+86,
+52,
+"2pt pullup jump shot missed",
+"9:24"
+],
+[
+302969,
+104,
+"P3",
+false,
+7,
+48,
+"3pt jump shot missed",
+"9:11"
+],
+[
+268451,
+104,
+"P3",
+true,
+36,
+124,
+"3pt jump shot made",
+"9:06"
+],
+[
+318775,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"8:48"
+],
+[
+318775,
+34,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"8:48"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:25"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:25"
+],
+[
+268370,
+104,
+"P2",
+false,
+147,
+35,
+"2PtsFG under the basket, layup missed",
+"8:04"
+],
+[
+268451,
+104,
+"P2",
+false,
+152,
+26,
+"2PtsFG under the basket, points after turnover, reverse lay-up missed",
+"7:47"
+],
+[
+318775,
+34,
+"P2",
+true,
+174,
+43,
+"layup made",
+"7:21"
+],
+[
+317694,
+104,
+"P3",
+true,
+25,
+125,
+"3pt step back jump shot made",
+"7:07"
+],
+[
+161433,
+34,
+"P2",
+false,
+190,
+106,
+"2PtsFG inside right, jump shot missed",
+"6:47"
+],
+[
+319031,
+104,
+"P2",
+false,
+157,
+32,
+"2PtsFG under the basket, driving layup missed",
+"6:25"
+],
+[
+318775,
+34,
+"P2",
+true,
+174,
+39,
+"2pt floating jump shot made",
+"6:06"
+],
+[
+342479,
+34,
+"P3",
+true,
+80,
+158,
+"3pt jump shot made",
+"5:37"
+],
+[
+320676,
+34,
+"P3",
+false,
+113,
+163,
+"3pt jump shot missed",
+"4:59"
+],
+[
+215141,
+104,
+"P2",
+true,
+139,
+85,
+"2pt driving layup made",
+"4:19"
+],
+[
+320676,
+34,
+"P2",
+true,
+157,
+29,
+"2PtsFG under the basket, layup made",
+"4:05"
+],
+[
+317694,
+104,
+"P3",
+true,
+126,
+180,
+"3pt jump shot from center made",
+"3:43"
+],
+[
+318775,
+34,
+"P3",
+false,
+7,
+25,
+"3pt jump shot missed",
+"3:21"
+],
+[
+368225,
+34,
+"P3",
+false,
+249,
+109,
+"3pt jump shot missed",
+"3:11"
+],
+[
+368225,
+34,
+"P2",
+false,
+124,
+28,
+"2PtsFG under the basket, layup missed",
+"3:05"
+],
+[
+268370,
+104,
+"P3",
+false,
+240,
+119,
+"3pt jump shot missed",
+"2:47"
+],
+[
+317694,
+104,
+"P2",
+true,
+95,
+91,
+"2pt fadeaway jump shot made",
+"2:14"
+],
+[
+320676,
+34,
+"P2",
+true,
+105,
+71,
+"2pt pullup jump shot made",
+"1:59"
+],
+[
+268370,
+104,
+"P2",
+true,
+128,
+31,
+"2PtsFG under the basket, reverse lay-up made",
+"1:36"
+],
+[
+368225,
+34,
+"P3",
+false,
+52,
+138,
+"3pt jump shot missed",
+"1:23"
+],
+[
+268370,
+104,
+"P3",
+true,
+158,
+166,
+"3pt jump shot from center made",
+"1:09"
+],
+[
+342479,
+34,
+"P3",
+false,
+62,
+148,
+"3pt jump shot missed",
+"0:51"
+],
+[
+368225,
+34,
+"P3",
+true,
+28,
+107,
+"3pt jump shot made",
+"0:42"
+],
+[
+317694,
+104,
+"P2",
+false,
+37,
+58,
+"2PtsFG inside left, jump shot missed",
+"0:23"
+],
+[
+217051,
+34,
+"P2",
+true,
+137,
+29,
+"2PtsFG under the basket, driving layup made",
+"0:04"
+],
+[
+213361,
+104,
+"P2",
+true,
+136,
+28,
+"2PtsFG under the basket, reverse lay-up made",
+"9:44"
+],
+[
+318775,
+34,
+"P2",
+false,
+70,
+117,
+"2pt floating jump shot missed",
+"9:15"
+],
+[
+268370,
+104,
+"P3",
+false,
+190,
+158,
+"3pt jump shot missed",
+"9:04"
+],
+[
+172742,
+34,
+"P2",
+false,
+130,
+29,
+"2PtsFG under the basket, layup missed",
+"8:52"
+],
+[
+319031,
+104,
+"P3",
+false,
+271,
+39,
+"3pt jump shot missed",
+"8:40"
+],
+[
+320676,
+34,
+"P3",
+true,
+38,
+135,
+"3pt jump shot made",
+"8:21"
+],
+[
+268451,
+104,
+"P3",
+false,
+223,
+146,
+"3pt jump shot missed",
+"8:02"
+],
+[
+161433,
+34,
+"P2",
+true,
+102,
+39,
+"layup made",
+"7:51"
+],
+[
+268370,
+104,
+"P3",
+true,
+207,
+158,
+"3pt jump shot made",
+"7:38"
+],
+[
+188714,
+34,
+"P2",
+false,
+150,
+35,
+"2PtsFG under the basket, driving layup missed",
+"7:17"
+],
+[
+319031,
+104,
+"P2",
+true,
+129,
+30,
+"2PtsFG under the basket, layup made",
+"7:06"
+],
+[
+268370,
+104,
+"P3",
+false,
+213,
+149,
+"3pt jump shot missed",
+"6:35"
+],
+[
+320676,
+34,
+"P3",
+true,
+189,
+164,
+"3pt jump shot from center made",
+"6:19"
+],
+[
+213361,
+104,
+"P2",
+true,
+237,
+86,
+"2pt step back jump shot made",
+"5:56"
+],
+[
+320676,
+34,
+"P3",
+false,
+80,
+156,
+"3pt pullup jump shot missed",
+"5:30"
+],
+[
+320676,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:28"
+],
+[
+320676,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:28"
+],
+[
+215141,
+104,
+"P3",
+false,
+259,
+100,
+"3pt jump shot missed",
+"4:49"
+],
+[
+320676,
+34,
+"P3",
+false,
+217,
+148,
+"3pt jump shot missed",
+"4:33"
+],
+[
+188714,
+34,
+"P3",
+true,
+244,
+109,
+"3pt jump shot made",
+"4:27"
+],
+[
+188714,
+34,
+"FT",
+false,
+0,
+0,
+"free throw missed",
+"4:27"
+],
+[
+320676,
+34,
+"P3",
+false,
+242,
+125,
+"3pt jump shot missed",
+"4:21"
+],
+[
+227782,
+104,
+"P3",
+false,
+220,
+153,
+"3pt jump shot missed",
+"4:05"
+],
+[
+268370,
+104,
+"P3",
+true,
+238,
+132,
+"3pt jump shot made",
+"3:42"
+],
+[
+320676,
+34,
+"P3",
+false,
+268,
+75,
+"3pt jump shot missed",
+"3:18"
+],
+[
+317694,
+104,
+"P2",
+false,
+107,
+82,
+"2pt fadeaway jump shot missed",
+"2:56"
+],
+[
+320676,
+34,
+"P3",
+false,
+65,
+161,
+"3pt pullup jump shot missed",
+"2:31"
+],
+[
+268370,
+104,
+"P2",
+true,
+127,
+32,
+"2PtsFG under the basket, reverse lay-up made",
+"2:15"
+],
+[
+266912,
+34,
+"P3",
+false,
+234,
+129,
+"3pt jump shot missed",
+"2:02"
+],
+[
+268370,
+104,
+"P3",
+true,
+29,
+109,
+"3pt jump shot made",
+"1:48"
+],
+[
+161433,
+34,
+"P2",
+false,
+173,
+105,
+"2PtsFG inside center, jump shot missed",
+"1:27"
+],
+[
+297698,
+34,
+"P3",
+false,
+16,
+135,
+"3pt jump shot missed",
+"1:20"
+],
+[
+266912,
+34,
+"P3",
+true,
+154,
+167,
+"3pt jump shot made",
+"0:52"
+],
+[
+227782,
+104,
+"P3",
+false,
+240,
+150,
+"3pt jump shot missed",
+"0:24"
+],
+[
+317694,
+104,
+"P3",
+false,
+26,
+234,
+"3PtsFG back court, points after turnover, pullup jump shot missed",
+"0:01"
+],
+[
+217051,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"9:48"
+],
+[
+217051,
+34,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"9:48"
+],
+[
+213361,
+104,
+"P2",
+true,
+135,
+100,
+"2pt jump shot made",
+"9:38"
+],
+[
+320676,
+34,
+"P3",
+true,
+253,
+110,
+"3pt jump shot made",
+"9:15"
+],
+[
+213361,
+104,
+"P3",
+false,
+269,
+22,
+"3pt jump shot missed",
+"8:57"
+],
+[
+297698,
+34,
+"P3",
+false,
+18,
+100,
+"3pt jump shot missed",
+"8:37"
+],
+[
+320676,
+34,
+"P2",
+false,
+159,
+32,
+"2PtsFG under the basket, points after turnover, layup missed",
+"8:21"
+],
+[
+227782,
+104,
+"P3",
+true,
+241,
+120,
+"3pt jump shot made",
+"8:15"
+],
+[
+161433,
+34,
+"P2",
+true,
+155,
+43,
+"2PtsFG under the basket, layup made",
+"7:45"
+],
+[
+317694,
+104,
+"P3",
+false,
+52,
+138,
+"3pt jump shot missed",
+"7:26"
+],
+[
+161433,
+34,
+"P2",
+false,
+147,
+51,
+"2pt hook shot missed",
+"7:14"
+],
+[
+268370,
+104,
+"P2",
+false,
+210,
+30,
+"2pt step back jump shot missed",
+"6:52"
+],
+[
+213361,
+104,
+"P3",
+false,
+229,
+141,
+"3pt jump shot missed",
+"6:34"
+],
+[
+318775,
+34,
+"P2",
+true,
+188,
+135,
+"2pt step back jump shot made",
+"6:19"
+],
+[
+317694,
+104,
+"P3",
+false,
+35,
+119,
+"3pt jump shot missed",
+"5:59"
+],
+[
+318775,
+34,
+"P2",
+false,
+233,
+44,
+"2PtsFG inside right wing, jump shot missed",
+"5:39"
+],
+[
+368225,
+34,
+"P2",
+false,
+149,
+21,
+"2PtsFG under the basket, layup missed",
+"5:36"
+],
+[
+268451,
+104,
+"P3",
+false,
+261,
+99,
+"3pt jump shot missed",
+"5:23"
+],
+[
+318775,
+34,
+"P3",
+false,
+87,
+162,
+"3pt jump shot missed",
+"5:10"
+],
+[
+318775,
+34,
+"P2",
+false,
+178,
+43,
+"2pt pullup jump shot missed",
+"4:55"
+],
+[
+227782,
+104,
+"P3",
+false,
+201,
+162,
+"3pt jump shot missed",
+"4:28"
+],
+[
+320676,
+34,
+"P3",
+false,
+257,
+80,
+"3pt jump shot missed",
+"4:11"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:55"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:55"
+],
+[
+172742,
+34,
+"P3",
+true,
+108,
+175,
+"3pt jump shot from center made",
+"3:31"
+],
+[
+268451,
+104,
+"P2",
+false,
+116,
+39,
+"layup missed",
+"3:07"
+],
+[
+268370,
+104,
+"P2",
+false,
+35,
+65,
+"2PtsFG inside left, jump shot missed",
+"3:04"
+],
+[
+319031,
+104,
+"P2",
+false,
+125,
+36,
+"2PtsFG under the basket, points after turnover, layup missed",
+"2:21"
+],
+[
+320676,
+34,
+"P2",
+false,
+152,
+41,
+"2PtsFG under the basket, pullup jump shot missed",
+"1:58"
+],
+[
+172742,
+34,
+"P2",
+false,
+117,
+43,
+"2pt jump shot missed",
+"1:53"
+],
+[
+319031,
+104,
+"P2",
+false,
+189,
+61,
+"2pt step back jump shot missed",
+"1:48"
+],
+[
+319031,
+104,
+"P2",
+true,
+140,
+31,
+"2PtsFG under the basket, points from second chance + fastbreak made",
+"1:42"
+],
+[
+213361,
+104,
+"P2",
+false,
+64,
+78,
+"2PtsFG inside left, points after turnover, jump shot missed",
+"1:13"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:06"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:06"
+],
+[
+188714,
+34,
+"P2",
+false,
+101,
+100,
+"2pt pullup jump shot missed",
+"0:49"
+],
+[
+213361,
+104,
+"P2",
+false,
+124,
+17,
+"2PtsFG under the basket, driving layup missed",
+"0:32"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:16"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:16"
+],
+[
+268451,
+104,
+"P3",
+false,
+179,
+191,
+"3pt jump shot from center missed",
+"0:09"
+],
+[
+268370,
+104,
+"P2",
+false,
+128,
+30,
+"2PtsFG under the basket, reverse lay-up missed",
+"0:02"
+],
+[
+188714,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:00"
+],
+[
+188714,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:00"
+]
+],
 "135072": [
 [
 287408,
@@ -13682,8 +29472,4721 @@ false,
 "0:03"
 ]
 ],
-"135073": [],
-"135074": [],
-"135075": []
+"135073": [
+[
+319031,
+104,
+"P3",
+false,
+130,
+171,
+"3pt jump shot from center missed",
+"9:37"
+],
+[
+392716,
+27,
+"P2",
+true,
+199,
+90,
+"2pt pullup jump shot made",
+"9:22"
+],
+[
+268451,
+104,
+"P2",
+true,
+189,
+57,
+"2pt floating jump shot made",
+"9:00"
+],
+[
+215026,
+27,
+"P3",
+true,
+242,
+121,
+"3pt jump shot made",
+"8:40"
+],
+[
+392716,
+27,
+"P3",
+true,
+149,
+166,
+"3pt jump shot made",
+"8:16"
+],
+[
+319031,
+104,
+"P2",
+false,
+112,
+35,
+"2PtsFG inside paint, eurostep missed",
+"7:52"
+],
+[
+200399,
+27,
+"P2",
+true,
+139,
+61,
+"layup made",
+"7:38"
+],
+[
+319031,
+104,
+"P3",
+true,
+270,
+48,
+"3pt jump shot made",
+"7:18"
+],
+[
+392716,
+27,
+"P3",
+false,
+184,
+160,
+"3pt jump shot from center missed",
+"7:00"
+],
+[
+200399,
+27,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:47"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:47"
+],
+[
+178705,
+27,
+"P2",
+true,
+132,
+30,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:22"
+],
+[
+392716,
+27,
+"P2",
+false,
+117,
+27,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"5:57"
+],
+[
+392716,
+27,
+"P3",
+false,
+272,
+26,
+"3pt jump shot missed",
+"5:51"
+],
+[
+319031,
+104,
+"P2",
+false,
+154,
+39,
+"2PtsFG under the basket, eurostep missed",
+"5:34"
+],
+[
+319031,
+104,
+"P2",
+true,
+143,
+44,
+"2PtsFG under the basket, jump shot made",
+"5:29"
+],
+[
+215026,
+27,
+"P2",
+false,
+110,
+39,
+"2pt driving layup missed",
+"5:12"
+],
+[
+319031,
+104,
+"P2",
+false,
+131,
+44,
+"2PtsFG under the basket, layup missed",
+"4:52"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 2",
+"4:19"
+],
+[
+200399,
+27,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"4:19"
+],
+[
+227782,
+104,
+"P3",
+false,
+158,
+171,
+"3pt step back jump shot missed",
+"3:53"
+],
+[
+392716,
+27,
+"P3",
+true,
+255,
+105,
+"3pt jump shot made",
+"3:44"
+],
+[
+392716,
+27,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"3:44"
+],
+[
+317694,
+104,
+"P3",
+true,
+187,
+163,
+"3pt jump shot from center made",
+"3:33"
+],
+[
+319031,
+104,
+"P2",
+false,
+170,
+29,
+"2pt jump shot missed",
+"2:55"
+],
+[
+200399,
+27,
+"P2",
+false,
+147,
+147,
+"2PtsFG inside center, jump shot missed",
+"2:38"
+],
+[
+317694,
+104,
+"P2",
+false,
+208,
+99,
+"2PtsFG inside right, jump shot missed",
+"2:27"
+],
+[
+268375,
+104,
+"P3",
+false,
+233,
+136,
+"3pt jump shot missed",
+"2:10"
+],
+[
+268451,
+104,
+"P2",
+true,
+154,
+28,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"1:37"
+],
+[
+268451,
+104,
+"FT",
+true,
+0,
+0,
+"Free throw made 1 of 1",
+"1:37"
+],
+[
+178705,
+27,
+"P2",
+false,
+130,
+92,
+"2pt pullup jump shot missed",
+"1:16"
+],
+[
+317694,
+104,
+"P3",
+false,
+205,
+164,
+"3pt jump shot missed",
+"1:06"
+],
+[
+393736,
+27,
+"P2",
+true,
+172,
+41,
+"2pt driving layup made",
+"0:50"
+],
+[
+227782,
+104,
+"P3",
+false,
+257,
+130,
+"3pt jump shot missed",
+"0:26"
+],
+[
+393736,
+27,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:02"
+],
+[
+393736,
+27,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:02"
+],
+[
+268451,
+104,
+"P3",
+true,
+29,
+109,
+"3pt jump shot made",
+"0:01"
+],
+[
+268375,
+104,
+"P2",
+false,
+161,
+29,
+"2PtsFG under the basket, jump shot missed",
+"9:48"
+],
+[
+317694,
+104,
+"P2",
+true,
+120,
+55,
+"2pt fadeaway jump shot made",
+"9:43"
+],
+[
+178705,
+27,
+"P2",
+false,
+78,
+30,
+"2pt pullup jump shot missed",
+"9:23"
+],
+[
+268451,
+104,
+"P2",
+true,
+128,
+35,
+"2PtsFG under the basket, fast break, driving layup made",
+"9:19"
+],
+[
+203532,
+27,
+"P2",
+false,
+193,
+90,
+"2PtsFG inside right, jump shot missed",
+"8:58"
+],
+[
+215026,
+27,
+"P3",
+false,
+88,
+158,
+"3pt jump shot missed",
+"8:46"
+],
+[
+268375,
+104,
+"P2",
+false,
+136,
+29,
+"2PtsFG under the basket, turnaround jump shot missed",
+"8:33"
+],
+[
+200399,
+27,
+"P2",
+false,
+119,
+46,
+"2pt jump shot missed",
+"8:22"
+],
+[
+215026,
+27,
+"P3",
+false,
+267,
+78,
+"3pt jump shot missed",
+"8:12"
+],
+[
+317694,
+104,
+"P3",
+true,
+271,
+55,
+"3pt jump shot made",
+"7:56"
+],
+[
+203532,
+27,
+"P2",
+false,
+109,
+102,
+"2pt pullup jump shot missed",
+"7:42"
+],
+[
+200399,
+27,
+"P2",
+false,
+140,
+31,
+"2PtsFG under the basket missed",
+"7:36"
+],
+[
+200399,
+27,
+"P2",
+true,
+132,
+37,
+"2PtsFG under the basket, jump shot made",
+"7:34"
+],
+[
+213361,
+104,
+"P3",
+false,
+133,
+162,
+"3pt pullup jump shot missed",
+"7:28"
+],
+[
+213361,
+104,
+"P3",
+false,
+7,
+27,
+"3pt jump shot missed",
+"7:16"
+],
+[
+200399,
+27,
+"P2",
+true,
+115,
+32,
+"2pt turnaround jump shot made",
+"6:55"
+],
+[
+317694,
+104,
+"P2",
+true,
+142,
+35,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"6:18"
+],
+[
+215026,
+27,
+"P2",
+false,
+162,
+44,
+"layup missed",
+"6:00"
+],
+[
+215026,
+27,
+"P3",
+false,
+27,
+119,
+"3pt jump shot missed",
+"5:55"
+],
+[
+317694,
+104,
+"P3",
+false,
+65,
+150,
+"3pt pullup jump shot missed",
+"5:45"
+],
+[
+215026,
+27,
+"P2",
+false,
+113,
+49,
+"2PtsFG inside paint, points after turnover, eurostep missed",
+"5:13"
+],
+[
+319031,
+104,
+"P2",
+true,
+129,
+30,
+"2PtsFG under the basket, points after turnover, turnaround jump shot made",
+"4:52"
+],
+[
+203242,
+27,
+"P2",
+true,
+147,
+21,
+"2PtsFG under the basket, driving layup made",
+"4:32"
+],
+[
+268370,
+104,
+"P3",
+true,
+185,
+167,
+"3pt jump shot from center made",
+"4:20"
+],
+[
+203532,
+27,
+"P2",
+false,
+155,
+41,
+"2PtsFG under the basket, driving layup missed",
+"4:00"
+],
+[
+268370,
+104,
+"P3",
+false,
+99,
+162,
+"3pt jump shot from center missed",
+"3:38"
+],
+[
+213361,
+104,
+"P2",
+false,
+135,
+35,
+"2PtsFG under the basket, turnaround jump shot missed",
+"3:32"
+],
+[
+393736,
+27,
+"P2",
+true,
+144,
+34,
+"2PtsFG under the basket, fast break, driving layup made",
+"3:27"
+],
+[
+317694,
+104,
+"P3",
+false,
+92,
+153,
+"3pt jump shot missed",
+"3:05"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:01"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:01"
+],
+[
+393736,
+27,
+"P2",
+false,
+172,
+39,
+"2pt driving layup missed",
+"2:47"
+],
+[
+215141,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:33"
+],
+[
+215141,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"2:33"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:02"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:02"
+],
+[
+178705,
+27,
+"P2",
+false,
+155,
+54,
+"2pt driving layup missed",
+"1:41"
+],
+[
+392716,
+27,
+"P2",
+false,
+230,
+34,
+"2PtsFG inside right wing, jump shot missed",
+"1:35"
+],
+[
+268370,
+104,
+"P2",
+false,
+139,
+26,
+"2PtsFG under the basket, points after turnover, reverse lay-up missed",
+"1:19"
+],
+[
+178705,
+27,
+"P2",
+true,
+122,
+30,
+"2PtsFG under the basket, reverse lay-up made",
+"1:09"
+],
+[
+213361,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:53"
+],
+[
+213361,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:53"
+],
+[
+392716,
+27,
+"P2",
+false,
+161,
+30,
+"2PtsFG under the basket, driving layup missed",
+"0:39"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:08"
+],
+[
+268451,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:08"
+],
+[
+392716,
+27,
+"P2",
+false,
+137,
+40,
+"2PtsFG under the basket, driving layup missed",
+"0:00"
+],
+[
+200399,
+27,
+"P3",
+false,
+126,
+163,
+"3pt jump shot from center missed",
+"9:45"
+],
+[
+268370,
+104,
+"P3",
+true,
+79,
+156,
+"3pt jump shot made",
+"9:38"
+],
+[
+203532,
+27,
+"P2",
+false,
+127,
+30,
+"2PtsFG under the basket, driving layup missed",
+"9:19"
+],
+[
+319031,
+104,
+"P3",
+true,
+7,
+27,
+"3pt jump shot made",
+"8:54"
+],
+[
+392716,
+27,
+"P2",
+true,
+132,
+28,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"8:20"
+],
+[
+227782,
+104,
+"P3",
+false,
+139,
+170,
+"3pt pullup jump shot missed",
+"7:56"
+],
+[
+200399,
+27,
+"P2",
+false,
+137,
+36,
+"2PtsFG under the basket, layup missed",
+"7:41"
+],
+[
+317694,
+104,
+"P3",
+false,
+37,
+131,
+"3pt jump shot missed",
+"7:36"
+],
+[
+392716,
+27,
+"P3",
+false,
+22,
+95,
+"3pt jump shot missed",
+"7:24"
+],
+[
+268451,
+104,
+"P3",
+true,
+270,
+74,
+"3pt step back jump shot made",
+"7:06"
+],
+[
+268451,
+104,
+"P3",
+false,
+149,
+167,
+"3pt jump shot missed",
+"6:37"
+],
+[
+178705,
+27,
+"P2",
+true,
+142,
+29,
+"2PtsFG under the basket, fast break, driving layup made",
+"6:27"
+],
+[
+227782,
+104,
+"P2",
+true,
+154,
+33,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"5:34"
+],
+[
+302000,
+27,
+"P3",
+false,
+217,
+151,
+"3pt jump shot missed",
+"5:16"
+],
+[
+317694,
+104,
+"P3",
+false,
+229,
+131,
+"3pt jump shot missed",
+"4:52"
+],
+[
+203532,
+27,
+"P3",
+true,
+31,
+108,
+"3pt jump shot made",
+"4:33"
+],
+[
+319031,
+104,
+"P2",
+true,
+118,
+36,
+"2PtsFG under the basket, layup made",
+"4:14"
+],
+[
+203242,
+27,
+"P2",
+true,
+160,
+61,
+"2PtsFG inside paint, eurostep made",
+"3:50"
+],
+[
+268370,
+104,
+"P3",
+true,
+110,
+165,
+"3pt jump shot from center made",
+"3:40"
+],
+[
+392716,
+27,
+"P3",
+true,
+82,
+158,
+"3pt pullup jump shot made",
+"3:17"
+],
+[
+302969,
+104,
+"P2",
+true,
+146,
+59,
+"layup made",
+"2:53"
+],
+[
+178708,
+27,
+"P3",
+false,
+46,
+125,
+"3pt jump shot missed",
+"2:34"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:30"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:30"
+],
+[
+213361,
+104,
+"P2",
+false,
+130,
+33,
+"2PtsFG under the basket, points after turnover, layup missed",
+"2:18"
+],
+[
+319031,
+104,
+"P2",
+true,
+140,
+42,
+"2PtsFG under the basket, points from second chance + after turnover, layup made",
+"2:12"
+],
+[
+215026,
+27,
+"P2",
+true,
+107,
+39,
+"2pt pullup jump shot made",
+"2:04"
+],
+[
+302969,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:42"
+],
+[
+302969,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:42"
+],
+[
+215026,
+27,
+"P2",
+false,
+167,
+62,
+"2pt driving layup missed",
+"1:22"
+],
+[
+178705,
+27,
+"P2",
+false,
+129,
+30,
+"2PtsFG under the basket, reverse lay-up missed",
+"1:17"
+],
+[
+178705,
+27,
+"P2",
+true,
+130,
+34,
+"2PtsFG under the basket, layup made",
+"1:11"
+],
+[
+213361,
+104,
+"P3",
+false,
+29,
+118,
+"3pt pullup jump shot missed",
+"0:55"
+],
+[
+235869,
+104,
+"P2",
+true,
+106,
+34,
+"layup made",
+"0:47"
+],
+[
+203532,
+27,
+"P3",
+false,
+146,
+166,
+"3pt jump shot from center missed",
+"0:32"
+],
+[
+268375,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:23"
+],
+[
+268375,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:23"
+],
+[
+203532,
+27,
+"P3",
+false,
+137,
+171,
+"3pt jump shot from center missed",
+"0:04"
+],
+[
+317694,
+104,
+"P2",
+true,
+105,
+74,
+"2pt fadeaway jump shot made",
+"9:42"
+],
+[
+178705,
+27,
+"P2",
+false,
+52,
+26,
+"2pt jump shot missed",
+"9:21"
+],
+[
+317694,
+104,
+"P2",
+false,
+51,
+105,
+"2PtsFG inside left, jump shot missed",
+"8:56"
+],
+[
+203532,
+27,
+"P2",
+false,
+181,
+96,
+"2pt jump shot missed",
+"8:41"
+],
+[
+319031,
+104,
+"P2",
+true,
+120,
+28,
+"2PtsFG under the basket, layup made",
+"8:19"
+],
+[
+203242,
+27,
+"P3",
+true,
+8,
+42,
+"3pt jump shot made",
+"8:03"
+],
+[
+268370,
+104,
+"P2",
+false,
+117,
+31,
+"2PtsFG under the basket, layup missed",
+"7:44"
+],
+[
+392716,
+27,
+"P2",
+false,
+144,
+107,
+"2pt pullup jump shot missed",
+"7:37"
+],
+[
+392716,
+27,
+"P3",
+true,
+151,
+164,
+"3pt jump shot made",
+"7:30"
+],
+[
+319031,
+104,
+"P2",
+true,
+118,
+30,
+"2PtsFG under the basket, driving layup made",
+"7:05"
+],
+[
+215026,
+27,
+"P2",
+false,
+75,
+59,
+"2pt pullup jump shot missed",
+"6:39"
+],
+[
+268451,
+104,
+"P3",
+false,
+111,
+166,
+"3pt step back jump shot missed",
+"6:16"
+],
+[
+203532,
+27,
+"P3",
+true,
+135,
+171,
+"3pt pullup jump shot made",
+"6:03"
+],
+[
+203532,
+27,
+"P3",
+false,
+68,
+147,
+"3pt jump shot missed",
+"5:53"
+],
+[
+203242,
+27,
+"P2",
+false,
+140,
+32,
+"2PtsFG under the basket, points from second chance + after turnover, layup missed",
+"5:48"
+],
+[
+268451,
+104,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"5:20"
+],
+[
+268451,
+104,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"5:20"
+],
+[
+213361,
+104,
+"P2",
+false,
+105,
+87,
+"2pt floating jump shot missed",
+"5:05"
+],
+[
+215026,
+27,
+"P2",
+false,
+113,
+26,
+"2pt driving layup missed",
+"4:51"
+],
+[
+215141,
+104,
+"P2",
+true,
+128,
+58,
+"2pt jump shot made",
+"4:33"
+],
+[
+203532,
+27,
+"P3",
+false,
+49,
+140,
+"3pt step back jump shot missed",
+"4:10"
+],
+[
+213361,
+104,
+"P3",
+true,
+27,
+110,
+"3pt jump shot made",
+"3:53"
+],
+[
+203242,
+27,
+"P2",
+true,
+140,
+30,
+"2PtsFG under the basket, layup made",
+"3:40"
+],
+[
+317694,
+104,
+"P3",
+false,
+7,
+62,
+"3pt jump shot missed",
+"3:26"
+],
+[
+268370,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:18"
+],
+[
+268370,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:18"
+],
+[
+392716,
+27,
+"P2",
+false,
+68,
+57,
+"2pt pullup jump shot missed",
+"3:07"
+],
+[
+268370,
+104,
+"P3",
+false,
+24,
+112,
+"3pt jump shot missed",
+"2:58"
+],
+[
+203242,
+27,
+"P2",
+true,
+156,
+57,
+"2pt turnaround jump shot made",
+"2:37"
+],
+[
+213361,
+104,
+"P3",
+true,
+18,
+92,
+"3pt jump shot made",
+"2:15"
+],
+[
+393736,
+27,
+"P2",
+false,
+161,
+39,
+"2PtsFG under the basket, driving layup missed",
+"1:59"
+],
+[
+317694,
+104,
+"P3",
+true,
+21,
+105,
+"3pt jump shot made",
+"1:50"
+],
+[
+392716,
+27,
+"P3",
+false,
+223,
+149,
+"3pt jump shot missed",
+"1:32"
+],
+[
+227780,
+104,
+"P2",
+false,
+114,
+35,
+"2pt jump shot missed",
+"1:05"
+],
+[
+227780,
+104,
+"P2",
+false,
+155,
+55,
+"layup missed",
+"0:46"
+],
+[
+268451,
+104,
+"P3",
+false,
+11,
+30,
+"3pt jump shot missed",
+"0:42"
+],
+[
+317694,
+104,
+"P3",
+false,
+65,
+144,
+"3pt jump shot missed",
+"0:31"
+],
+[
+227780,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"0:27"
+],
+[
+227780,
+104,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:27"
+],
+[
+203532,
+27,
+"P2",
+true,
+157,
+99,
+"2pt pullup jump shot made",
+"0:08"
+]
+],
+"135074": [
+[
+318775,
+34,
+"P2",
+false,
+145,
+122,
+"2pt pullup jump shot missed",
+"9:21"
+],
+[
+317318,
+113,
+"P2",
+true,
+65,
+96,
+"2PtsFG inside left, jump shot made",
+"9:09"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"8:35"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"8:35"
+],
+[
+188714,
+34,
+"P3",
+false,
+45,
+147,
+"3pt jump shot missed",
+"8:13"
+],
+[
+328255,
+113,
+"P2",
+false,
+172,
+100,
+"2pt pullup jump shot missed",
+"7:50"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:39"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:39"
+],
+[
+258137,
+113,
+"P3",
+false,
+250,
+113,
+"3pt step back jump shot missed",
+"7:13"
+],
+[
+188714,
+34,
+"P2",
+false,
+134,
+34,
+"2PtsFG under the basket, layup missed",
+"7:04"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:47"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:47"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"6:47"
+],
+[
+318775,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:47"
+],
+[
+320676,
+34,
+"P2",
+false,
+126,
+95,
+"2pt pullup jump shot missed",
+"6:42"
+],
+[
+320676,
+34,
+"P3",
+true,
+143,
+173,
+"3pt jump shot made",
+"6:13"
+],
+[
+219363,
+113,
+"P3",
+true,
+8,
+84,
+"3pt jump shot made",
+"5:54"
+],
+[
+318775,
+34,
+"P2",
+true,
+204,
+105,
+"2pt pullup jump shot made",
+"5:38"
+],
+[
+206251,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:17"
+],
+[
+206251,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:17"
+],
+[
+318775,
+34,
+"P2",
+false,
+162,
+29,
+"2PtsFG under the basket, driving layup missed",
+"5:03"
+],
+[
+318775,
+34,
+"P3",
+false,
+75,
+165,
+"3pt jump shot missed",
+"4:58"
+],
+[
+219363,
+113,
+"P3",
+false,
+12,
+107,
+"3pt jump shot missed",
+"4:36"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:33"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:33"
+],
+[
+172742,
+34,
+"P3",
+false,
+11,
+30,
+"3pt jump shot missed",
+"4:20"
+],
+[
+317318,
+113,
+"P2",
+true,
+124,
+39,
+"2PtsFG under the basket, reverse lay-up made",
+"4:11"
+],
+[
+320676,
+34,
+"P3",
+true,
+252,
+125,
+"3pt jump shot made",
+"3:57"
+],
+[
+297698,
+34,
+"P2",
+true,
+155,
+43,
+"2PtsFG under the basket, points from fastbreak + after turnover, eurostep made",
+"3:32"
+],
+[
+297698,
+34,
+"P2",
+false,
+69,
+62,
+"2pt pullup jump shot missed",
+"2:48"
+],
+[
+317318,
+113,
+"P2",
+false,
+139,
+54,
+"2pt turnaround jump shot missed",
+"2:34"
+],
+[
+320676,
+34,
+"P2",
+false,
+128,
+85,
+"2pt pullup jump shot missed",
+"2:08"
+],
+[
+328255,
+113,
+"P2",
+false,
+139,
+37,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"1:39"
+],
+[
+297698,
+34,
+"P2",
+true,
+153,
+39,
+"2PtsFG under the basket, fast break, driving layup made",
+"1:33"
+],
+[
+206251,
+113,
+"P2",
+true,
+120,
+35,
+"2PtsFG under the basket, driving layup made",
+"1:09"
+],
+[
+266912,
+34,
+"P3",
+true,
+6,
+20,
+"3pt jump shot made",
+"0:51"
+],
+[
+239275,
+113,
+"P3",
+false,
+24,
+124,
+"3pt jump shot missed",
+"0:40"
+],
+[
+297698,
+34,
+"P3",
+false,
+15,
+93,
+"3pt jump shot missed",
+"0:30"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:20"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:20"
+],
+[
+217051,
+34,
+"P2",
+false,
+132,
+36,
+"2PtsFG under the basket, driving layup missed",
+"0:02"
+],
+[
+342479,
+34,
+"P2",
+true,
+140,
+31,
+"2PtsFG under the basket made",
+"0:00"
+],
+[
+217051,
+34,
+"P2",
+true,
+70,
+55,
+"2pt step back jump shot made",
+"9:40"
+],
+[
+297698,
+34,
+"FT",
+false,
+0,
+0,
+"Free throw missed 1 of 2",
+"9:24"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"Free throw made 2 of 2",
+"9:24"
+],
+[
+328255,
+113,
+"P2",
+false,
+129,
+57,
+"2pt fadeaway jump shot missed",
+"9:03"
+],
+[
+297698,
+34,
+"P3",
+true,
+26,
+120,
+"3pt jump shot made",
+"8:54"
+],
+[
+219363,
+113,
+"P2",
+false,
+105,
+90,
+"2pt jump shot missed",
+"8:38"
+],
+[
+297698,
+34,
+"P3",
+false,
+12,
+107,
+"3pt jump shot missed",
+"8:19"
+],
+[
+317318,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"8:04"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:04"
+],
+[
+318775,
+34,
+"P2",
+true,
+132,
+40,
+"2PtsFG under the basket, driving layup made",
+"7:53"
+],
+[
+258137,
+113,
+"P3",
+false,
+114,
+175,
+"3pt jump shot from center missed",
+"7:31"
+],
+[
+369879,
+34,
+"P2",
+true,
+156,
+43,
+"2PtsFG under the basket, driving layup made",
+"7:11"
+],
+[
+258137,
+113,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"6:59"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"6:59"
+],
+[
+318775,
+34,
+"P3",
+true,
+204,
+168,
+"3pt jump shot made",
+"6:38"
+],
+[
+296082,
+113,
+"P3",
+false,
+255,
+126,
+"3pt jump shot missed",
+"6:25"
+],
+[
+318775,
+34,
+"P2",
+false,
+80,
+86,
+"2pt fadeaway jump shot missed",
+"6:03"
+],
+[
+320676,
+34,
+"P3",
+true,
+256,
+121,
+"3pt jump shot made",
+"5:59"
+],
+[
+258137,
+113,
+"P2",
+true,
+129,
+29,
+"2PtsFG under the basket, reverse lay-up made",
+"5:44"
+],
+[
+172742,
+34,
+"P2",
+true,
+150,
+36,
+"2PtsFG under the basket, jump shot made",
+"5:24"
+],
+[
+239275,
+113,
+"P2",
+false,
+172,
+99,
+"2pt pullup jump shot missed",
+"5:03"
+],
+[
+320676,
+34,
+"P3",
+true,
+11,
+26,
+"3pt jump shot made",
+"4:54"
+],
+[
+206251,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:29"
+],
+[
+206251,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:29"
+],
+[
+318775,
+34,
+"P2",
+false,
+195,
+97,
+"2pt pullup jump shot missed",
+"4:22"
+],
+[
+217051,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:14"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:14"
+],
+[
+369879,
+34,
+"P3",
+true,
+67,
+160,
+"3PtsFG outside left, points from fastbreak + after turnover, jump shot made",
+"2:56"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:44"
+],
+[
+328255,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:44"
+],
+[
+342479,
+34,
+"P2",
+true,
+72,
+35,
+"2pt turnaround jump shot made",
+"2:28"
+],
+[
+258137,
+113,
+"P2",
+false,
+140,
+63,
+"2pt jump shot missed",
+"1:53"
+],
+[
+369879,
+34,
+"P2",
+true,
+128,
+36,
+"2PtsFG under the basket, fast break, driving layup made",
+"1:47"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:29"
+],
+[
+258137,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:29"
+],
+[
+297698,
+34,
+"P2",
+true,
+158,
+70,
+"2pt floating jump shot made",
+"1:17"
+],
+[
+258137,
+113,
+"P2",
+false,
+146,
+27,
+"2PtsFG under the basket, driving layup missed",
+"0:53"
+],
+[
+206251,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:50"
+],
+[
+206251,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"0:50"
+],
+[
+297698,
+34,
+"P3",
+true,
+160,
+182,
+"3pt jump shot from center made",
+"0:37"
+],
+[
+328112,
+113,
+"P2",
+true,
+151,
+37,
+"2PtsFG under the basket, reverse lay-up made",
+"0:22"
+],
+[
+188714,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:03"
+],
+[
+188714,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:03"
+],
+[
+206251,
+113,
+"P3",
+false,
+196,
+138,
+"3PtsFG back court, floating jump shot missed",
+"0:01"
+],
+[
+239275,
+113,
+"P2",
+false,
+124,
+33,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"9:38"
+],
+[
+239275,
+113,
+"P2",
+false,
+52,
+43,
+"2PtsFG inside left wing, points after turnover, jump shot missed",
+"9:06"
+],
+[
+206251,
+113,
+"P2",
+false,
+178,
+59,
+"2pt jump shot inside the paint missed",
+"9:01"
+],
+[
+172742,
+34,
+"P2",
+true,
+147,
+40,
+"2PtsFG under the basket, jump shot made",
+"8:42"
+],
+[
+317318,
+113,
+"P3",
+false,
+218,
+153,
+"3pt jump shot missed",
+"8:29"
+],
+[
+161433,
+34,
+"P2",
+false,
+155,
+39,
+"2PtsFG under the basket, jump shot missed",
+"8:20"
+],
+[
+161433,
+34,
+"P2",
+true,
+142,
+35,
+"2PtsFG under the basket, jump shot made",
+"8:16"
+],
+[
+317318,
+113,
+"P2",
+true,
+158,
+35,
+"2PtsFG under the basket, turnaround jump shot made",
+"7:53"
+],
+[
+206251,
+113,
+"P2",
+true,
+128,
+39,
+"2PtsFG under the basket, points after turnover, layup made",
+"7:18"
+],
+[
+318775,
+34,
+"P2",
+true,
+90,
+105,
+"2pt pullup jump shot made",
+"7:04"
+],
+[
+328255,
+113,
+"P2",
+false,
+121,
+50,
+"2PtsFG inside paint, reverse lay-up missed",
+"6:52"
+],
+[
+188714,
+34,
+"P2",
+false,
+42,
+59,
+"2pt pullup jump shot missed",
+"6:36"
+],
+[
+258137,
+113,
+"P2",
+true,
+134,
+43,
+"2PtsFG under the basket, driving layup made",
+"6:18"
+],
+[
+318775,
+34,
+"P2",
+false,
+129,
+88,
+"2pt pullup jump shot missed",
+"6:03"
+],
+[
+297698,
+34,
+"P3",
+false,
+71,
+164,
+"3pt step back jump shot missed",
+"5:19"
+],
+[
+320676,
+34,
+"P2",
+true,
+121,
+42,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"4:55"
+],
+[
+258137,
+113,
+"P3",
+true,
+105,
+175,
+"3pt jump shot from center made",
+"4:40"
+],
+[
+297698,
+34,
+"P2",
+true,
+203,
+38,
+"2pt floating jump shot made",
+"4:21"
+],
+[
+317318,
+113,
+"P2",
+false,
+133,
+49,
+"2PtsFG under the basket, layup missed",
+"4:05"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"3:49"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:49"
+],
+[
+318775,
+34,
+"P3",
+false,
+246,
+127,
+"3pt jump shot missed",
+"3:30"
+],
+[
+296082,
+113,
+"P3",
+false,
+232,
+135,
+"3pt jump shot missed",
+"3:21"
+],
+[
+297698,
+34,
+"P3",
+false,
+264,
+88,
+"3pt jump shot missed",
+"3:06"
+],
+[
+317318,
+113,
+"P2",
+false,
+160,
+40,
+"2PtsFG under the basket, driving layup missed",
+"2:49"
+],
+[
+328112,
+113,
+"P2",
+false,
+131,
+51,
+"2pt driving layup missed",
+"2:30"
+],
+[
+369879,
+34,
+"P3",
+false,
+212,
+158,
+"3pt jump shot missed",
+"2:14"
+],
+[
+297698,
+34,
+"P2",
+false,
+145,
+49,
+"2PtsFG under the basket, driving layup missed",
+"2:08"
+],
+[
+328112,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:48"
+],
+[
+328112,
+113,
+"FT",
+false,
+0,
+0,
+"2nd of 2 free throws missed",
+"1:48"
+],
+[
+296082,
+113,
+"P2",
+false,
+153,
+30,
+"2PtsFG under the basket, driving layup missed",
+"1:34"
+],
+[
+206251,
+113,
+"P2",
+false,
+154,
+52,
+"2pt turnaround jump shot missed",
+"1:30"
+],
+[
+219363,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:09"
+],
+[
+219363,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:09"
+],
+[
+296082,
+113,
+"P3",
+true,
+60,
+162,
+"3pt jump shot made",
+"0:31"
+],
+[
+217051,
+34,
+"P2",
+false,
+161,
+107,
+"2pt step back jump shot missed",
+"0:10"
+],
+[
+266912,
+34,
+"P3",
+false,
+264,
+83,
+"3pt step back jump shot missed",
+"0:01"
+],
+[
+161433,
+34,
+"P2",
+false,
+129,
+35,
+"2PtsFG under the basket, turnaround jump shot missed",
+"9:48"
+],
+[
+328112,
+113,
+"P3",
+false,
+221,
+149,
+"3pt jump shot missed",
+"9:29"
+],
+[
+188714,
+34,
+"P3",
+false,
+41,
+168,
+"3pt jump shot missed",
+"9:02"
+],
+[
+328112,
+113,
+"P2",
+true,
+158,
+40,
+"2PtsFG under the basket, fast break, driving layup made",
+"8:58"
+],
+[
+320676,
+34,
+"P3",
+true,
+271,
+35,
+"3pt jump shot made",
+"8:35"
+],
+[
+317318,
+113,
+"P2",
+true,
+137,
+30,
+"2PtsFG under the basket, layup made",
+"8:21"
+],
+[
+161433,
+34,
+"P2",
+true,
+142,
+35,
+"2PtsFG under the basket, layup made",
+"8:01"
+],
+[
+258137,
+113,
+"P3",
+false,
+174,
+173,
+"3pt jump shot from center missed",
+"7:44"
+],
+[
+318775,
+34,
+"P2",
+true,
+147,
+33,
+"2PtsFG under the basket, driving layup made",
+"7:31"
+],
+[
+206251,
+113,
+"P2",
+false,
+131,
+43,
+"2PtsFG under the basket, driving layup missed",
+"7:05"
+],
+[
+318775,
+34,
+"P2",
+true,
+132,
+46,
+"2PtsFG under the basket, driving layup made",
+"6:39"
+],
+[
+317318,
+113,
+"P2",
+false,
+151,
+41,
+"2PtsFG under the basket, layup missed",
+"6:21"
+],
+[
+161433,
+34,
+"P2",
+true,
+155,
+34,
+"2PtsFG under the basket, layup made",
+"6:15"
+],
+[
+317318,
+113,
+"P3",
+true,
+248,
+141,
+"3pt jump shot made",
+"5:56"
+],
+[
+219363,
+113,
+"P3",
+true,
+254,
+118,
+"3pt jump shot made",
+"5:03"
+],
+[
+369879,
+34,
+"P2",
+true,
+133,
+74,
+"2pt turnaround jump shot made",
+"4:47"
+],
+[
+206251,
+113,
+"P2",
+true,
+142,
+44,
+"2PtsFG under the basket, driving layup made",
+"4:33"
+],
+[
+217051,
+34,
+"P2",
+true,
+121,
+36,
+"2PtsFG under the basket, driving layup made",
+"4:13"
+],
+[
+206251,
+113,
+"P2",
+true,
+131,
+41,
+"2PtsFG under the basket, turnaround jump shot made",
+"4:02"
+],
+[
+217051,
+34,
+"P2",
+false,
+60,
+65,
+"2pt step back jump shot missed",
+"3:40"
+],
+[
+369879,
+34,
+"P2",
+true,
+148,
+39,
+"2PtsFG under the basket, driving layup made",
+"3:28"
+],
+[
+206251,
+113,
+"P2",
+true,
+156,
+32,
+"2PtsFG under the basket, jump shot made",
+"3:07"
+],
+[
+258137,
+113,
+"P2",
+true,
+154,
+27,
+"2PtsFG under the basket, points from fastbreak + after turnover, layup made",
+"2:48"
+],
+[
+297698,
+34,
+"P2",
+true,
+137,
+48,
+"2PtsFG under the basket, driving layup made",
+"2:12"
+],
+[
+219363,
+113,
+"P3",
+false,
+215,
+149,
+"3pt jump shot missed",
+"1:58"
+],
+[
+206251,
+113,
+"P3",
+true,
+146,
+173,
+"3pt jump shot made",
+"1:24"
+],
+[
+217051,
+34,
+"P3",
+false,
+131,
+179,
+"3pt jump shot from center missed",
+"1:08"
+],
+[
+342479,
+34,
+"P3",
+false,
+238,
+128,
+"3pt jump shot missed",
+"0:56"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"0:42"
+],
+[
+317318,
+113,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"0:42"
+],
+[
+369879,
+34,
+"P3",
+false,
+270,
+23,
+"3pt jump shot missed",
+"0:33"
+],
+[
+296082,
+113,
+"P3",
+false,
+52,
+144,
+"3pt jump shot missed",
+"0:21"
+]
+],
+"135075": [
+[
+213361,
+104,
+"P2",
+false,
+119,
+23,
+"2PtsFG under the basket, driving layup missed",
+"9:43"
+],
+[
+161433,
+34,
+"P2",
+false,
+155,
+35,
+"2PtsFG under the basket, turnaround jump shot missed",
+"9:26"
+],
+[
+319031,
+104,
+"P2",
+false,
+129,
+32,
+"2PtsFG under the basket, driving layup missed",
+"9:13"
+],
+[
+161433,
+34,
+"P2",
+false,
+74,
+35,
+"2PtsFG inside left wing, points after turnover, jump shot missed",
+"8:52"
+],
+[
+172742,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"8:49"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"8:49"
+],
+[
+215141,
+104,
+"P2",
+false,
+148,
+34,
+"2PtsFG under the basket, turnaround jump shot missed",
+"8:32"
+],
+[
+268451,
+104,
+"P2",
+false,
+128,
+21,
+"2PtsFG under the basket, points after turnover, reverse lay-up missed",
+"8:06"
+],
+[
+318775,
+34,
+"P2",
+false,
+173,
+47,
+"2pt pullup jump shot missed",
+"7:44"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"7:31"
+],
+[
+319031,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"7:31"
+],
+[
+320676,
+34,
+"P3",
+true,
+269,
+38,
+"3pt jump shot made",
+"7:25"
+],
+[
+319031,
+104,
+"P2",
+false,
+155,
+30,
+"2PtsFG under the basket, driving layup missed",
+"7:13"
+],
+[
+161433,
+34,
+"P2",
+true,
+127,
+127,
+"2PtsFG inside center, jump shot made",
+"7:03"
+],
+[
+268451,
+104,
+"P2",
+true,
+138,
+26,
+"2PtsFG under the basket, driving layup made",
+"6:52"
+],
+[
+320676,
+34,
+"P2",
+true,
+160,
+28,
+"2PtsFG under the basket, layup made",
+"6:37"
+],
+[
+268451,
+104,
+"P3",
+true,
+26,
+100,
+"3pt jump shot made",
+"6:16"
+],
+[
+320676,
+34,
+"P3",
+true,
+132,
+167,
+"3pt jump shot from center made",
+"5:59"
+],
+[
+320676,
+34,
+"P2",
+false,
+106,
+48,
+"2pt pullup jump shot missed",
+"5:52"
+],
+[
+317694,
+104,
+"P3",
+false,
+246,
+123,
+"3pt jump shot missed",
+"5:46"
+],
+[
+161433,
+34,
+"P2",
+true,
+151,
+33,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"5:24"
+],
+[
+213361,
+104,
+"P3",
+false,
+37,
+120,
+"3pt step back jump shot missed",
+"5:11"
+],
+[
+188714,
+34,
+"P3",
+true,
+209,
+152,
+"3pt jump shot made",
+"4:54"
+],
+[
+215141,
+104,
+"P2",
+false,
+155,
+131,
+"2PtsFG inside center, jump shot missed",
+"4:30"
+],
+[
+188714,
+34,
+"P3",
+true,
+4,
+49,
+"3pt jump shot made",
+"4:24"
+],
+[
+268370,
+104,
+"P2",
+true,
+179,
+39,
+"2pt driving layup made",
+"3:54"
+],
+[
+172742,
+34,
+"P2",
+false,
+124,
+42,
+"2PtsFG under the basket, turnaround jump shot missed",
+"3:34"
+],
+[
+268375,
+104,
+"P2",
+false,
+119,
+29,
+"2PtsFG under the basket, driving layup missed",
+"3:12"
+],
+[
+297698,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"2:54"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:54"
+],
+[
+317694,
+104,
+"P2",
+true,
+199,
+101,
+"2pt floating jump shot made",
+"2:41"
+],
+[
+268370,
+104,
+"P3",
+false,
+266,
+66,
+"3pt jump shot missed",
+"2:19"
+],
+[
+172742,
+34,
+"P2",
+false,
+226,
+55,
+"2PtsFG inside right, jump shot missed",
+"1:58"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"1:35"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"1:35"
+],
+[
+227782,
+104,
+"P3",
+false,
+49,
+127,
+"3pt jump shot missed",
+"1:22"
+],
+[
+369879,
+34,
+"P2",
+true,
+94,
+100,
+"2pt pullup jump shot made",
+"1:04"
+],
+[
+268375,
+104,
+"P3",
+false,
+157,
+167,
+"3pt jump shot from center missed",
+"0:51"
+],
+[
+342479,
+34,
+"P2",
+true,
+109,
+49,
+"2pt turnaround jump shot made",
+"0:32"
+],
+[
+297698,
+34,
+"P3",
+false,
+146,
+171,
+"3pt jump shot missed",
+"0:00"
+],
+[
+317694,
+104,
+"FT",
+true,
+0,
+0,
+"1st free throw made",
+"9:56"
+],
+[
+297698,
+34,
+"P2",
+false,
+160,
+27,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"9:51"
+],
+[
+217051,
+34,
+"P2",
+true,
+140,
+31,
+"2PtsFG under the basket, points from second chance + fastbreak + after turnover made",
+"9:45"
+],
+[
+342479,
+34,
+"P3",
+true,
+269,
+32,
+"3pt jump shot made",
+"9:19"
+],
+[
+317694,
+104,
+"P3",
+false,
+140,
+164,
+"3pt jump shot from center missed",
+"9:03"
+],
+[
+369879,
+34,
+"P2",
+true,
+143,
+109,
+"2PtsFG inside center, jump shot made",
+"8:49"
+],
+[
+268370,
+104,
+"P3",
+false,
+174,
+178,
+"3pt jump shot from center missed",
+"8:35"
+],
+[
+266912,
+34,
+"P3",
+false,
+108,
+167,
+"3pt jump shot from center missed",
+"8:23"
+],
+[
+268370,
+104,
+"P2",
+true,
+193,
+80,
+"2pt fadeaway jump shot made",
+"8:05"
+],
+[
+342479,
+34,
+"P3",
+false,
+85,
+155,
+"3pt jump shot missed",
+"7:50"
+],
+[
+213361,
+104,
+"P3",
+false,
+29,
+112,
+"3pt jump shot missed",
+"7:30"
+],
+[
+268370,
+104,
+"P2",
+true,
+134,
+25,
+"2PtsFG under the basket, reverse lay-up made",
+"7:23"
+],
+[
+318775,
+34,
+"P3",
+false,
+200,
+147,
+"3pt jump shot missed",
+"7:05"
+],
+[
+172742,
+34,
+"P2",
+true,
+67,
+46,
+"2PtsFG inside left, jump shot made",
+"7:00"
+],
+[
+319031,
+104,
+"P2",
+true,
+136,
+21,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"6:24"
+],
+[
+320676,
+34,
+"P3",
+false,
+7,
+52,
+"3pt jump shot missed",
+"6:14"
+],
+[
+318775,
+34,
+"P3",
+false,
+60,
+157,
+"3pt jump shot missed",
+"6:04"
+],
+[
+268451,
+104,
+"P3",
+true,
+24,
+99,
+"3pt step back jump shot made",
+"5:12"
+],
+[
+161433,
+34,
+"P2",
+true,
+107,
+29,
+"2pt jump shot made",
+"4:55"
+],
+[
+213361,
+104,
+"P3",
+false,
+9,
+22,
+"3pt jump shot missed",
+"4:38"
+],
+[
+161433,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:30"
+],
+[
+161433,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:30"
+],
+[
+268370,
+104,
+"P3",
+false,
+124,
+167,
+"3pt jump shot from center missed",
+"4:19"
+],
+[
+268451,
+104,
+"P2",
+false,
+131,
+27,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"4:01"
+],
+[
+161433,
+34,
+"P2",
+true,
+156,
+30,
+"2PtsFG under the basket, layup made",
+"3:34"
+],
+[
+319031,
+104,
+"P2",
+false,
+180,
+105,
+"2PtsFG inside center, jump shot missed",
+"3:16"
+],
+[
+172742,
+34,
+"P2",
+true,
+147,
+35,
+"2PtsFG under the basket, layup made",
+"3:05"
+],
+[
+227782,
+104,
+"P3",
+false,
+272,
+28,
+"3pt jump shot missed",
+"2:48"
+],
+[
+215141,
+104,
+"P3",
+true,
+47,
+127,
+"3pt step back jump shot made",
+"2:43"
+],
+[
+266912,
+34,
+"P3",
+false,
+89,
+168,
+"3pt jump shot from center missed",
+"2:18"
+],
+[
+268451,
+104,
+"P3",
+false,
+253,
+112,
+"3pt jump shot missed",
+"2:12"
+],
+[
+161433,
+34,
+"P2",
+true,
+155,
+126,
+"2PtsFG inside center, jump shot made",
+"1:59"
+],
+[
+319031,
+104,
+"P2",
+false,
+169,
+41,
+"2pt driving layup missed",
+"1:34"
+],
+[
+320676,
+34,
+"P2",
+true,
+185,
+87,
+"2pt pullup jump shot made",
+"1:12"
+],
+[
+302969,
+104,
+"P2",
+false,
+178,
+24,
+"2pt turnaround jump shot missed",
+"0:57"
+],
+[
+368225,
+34,
+"P3",
+false,
+269,
+40,
+"3pt jump shot missed",
+"0:50"
+],
+[
+227782,
+104,
+"P2",
+false,
+159,
+26,
+"2PtsFG under the basket, driving layup missed",
+"0:34"
+],
+[
+268370,
+104,
+"P2",
+true,
+131,
+26,
+"2PtsFG under the basket, points after turnover, reverse lay-up made",
+"0:03"
+],
+[
+161433,
+34,
+"P2",
+true,
+188,
+107,
+"2PtsFG inside right, jump shot made",
+"9:44"
+],
+[
+319031,
+104,
+"P2",
+false,
+152,
+31,
+"2PtsFG under the basket, layup missed",
+"9:24"
+],
+[
+188714,
+34,
+"P3",
+false,
+8,
+15,
+"3pt jump shot missed",
+"9:15"
+],
+[
+172742,
+34,
+"P2",
+true,
+122,
+30,
+"2PtsFG under the basket, layup made",
+"9:06"
+],
+[
+319031,
+104,
+"P2",
+false,
+159,
+36,
+"2PtsFG under the basket, driving layup missed",
+"8:38"
+],
+[
+320676,
+34,
+"P2",
+false,
+143,
+59,
+"2pt floating jump shot missed",
+"8:22"
+],
+[
+161433,
+34,
+"P2",
+false,
+190,
+119,
+"2PtsFG inside center, jump shot missed",
+"8:15"
+],
+[
+172742,
+34,
+"P2",
+true,
+122,
+74,
+"2pt jump shot made",
+"8:11"
+],
+[
+268451,
+104,
+"P3",
+false,
+226,
+139,
+"3pt step back jump shot missed",
+"7:55"
+],
+[
+320676,
+34,
+"P2",
+true,
+170,
+30,
+"2pt driving layup made",
+"7:35"
+],
+[
+319031,
+104,
+"P2",
+false,
+154,
+31,
+"2PtsFG under the basket, jump shot missed",
+"7:23"
+],
+[
+318775,
+34,
+"P3",
+true,
+25,
+107,
+"3pt jump shot made",
+"7:03"
+],
+[
+319031,
+104,
+"P3",
+true,
+87,
+156,
+"3pt jump shot made",
+"6:39"
+],
+[
+320676,
+34,
+"P3",
+false,
+78,
+152,
+"3pt jump shot missed",
+"6:25"
+],
+[
+317694,
+104,
+"P3",
+false,
+22,
+105,
+"3pt step back jump shot missed",
+"6:11"
+],
+[
+318775,
+34,
+"P2",
+false,
+162,
+40,
+"2pt driving layup missed",
+"5:45"
+],
+[
+213361,
+104,
+"P2",
+true,
+128,
+31,
+"2PtsFG under the basket, driving layup made",
+"5:29"
+],
+[
+319031,
+104,
+"P2",
+true,
+142,
+39,
+"2PtsFG under the basket, points from fastbreak + after turnover, driving layup made",
+"5:02"
+],
+[
+172742,
+34,
+"P2",
+false,
+159,
+28,
+"2PtsFG under the basket, layup missed",
+"4:53"
+],
+[
+369879,
+34,
+"P3",
+false,
+7,
+32,
+"3pt jump shot missed",
+"4:42"
+],
+[
+268451,
+104,
+"P2",
+true,
+154,
+32,
+"2PtsFG under the basket, driving layup made",
+"4:28"
+],
+[
+342479,
+34,
+"P3",
+true,
+132,
+168,
+"3pt jump shot from center made",
+"4:16"
+],
+[
+217051,
+34,
+"P2",
+false,
+21,
+36,
+"2PtsFG inside left wing, points after turnover, jump shot missed",
+"3:38"
+],
+[
+268370,
+104,
+"P2",
+false,
+159,
+36,
+"2PtsFG under the basket, layup missed",
+"3:18"
+],
+[
+172742,
+34,
+"P2",
+false,
+151,
+57,
+"2pt jump shot missed",
+"3:06"
+],
+[
+319031,
+104,
+"P2",
+false,
+122,
+35,
+"2PtsFG under the basket, driving layup missed",
+"2:46"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"2:39"
+],
+[
+217051,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"2:39"
+],
+[
+213361,
+104,
+"P3",
+false,
+9,
+39,
+"3pt jump shot missed",
+"2:21"
+],
+[
+319031,
+104,
+"P3",
+false,
+15,
+90,
+"3pt jump shot missed",
+"1:51"
+],
+[
+297698,
+34,
+"P3",
+false,
+219,
+157,
+"3pt jump shot missed",
+"1:34"
+],
+[
+342479,
+34,
+"P3",
+false,
+37,
+117,
+"3pt jump shot missed",
+"1:20"
+],
+[
+319031,
+104,
+"P2",
+false,
+165,
+34,
+"2pt driving layup missed",
+"1:08"
+],
+[
+217051,
+34,
+"P2",
+false,
+112,
+58,
+"2pt fadeaway jump shot missed",
+"0:43"
+],
+[
+215141,
+104,
+"P2",
+false,
+117,
+62,
+"2pt driving layup missed",
+"0:30"
+],
+[
+369879,
+34,
+"P3",
+true,
+89,
+153,
+"3pt jump shot made",
+"0:21"
+],
+[
+268451,
+104,
+"P3",
+false,
+267,
+23,
+"3pt floating jump shot missed",
+"0:00"
+],
+[
+317694,
+104,
+"P2",
+false,
+134,
+74,
+"2pt turnaround jump shot missed",
+"9:49"
+],
+[
+268375,
+104,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"9:49"
+],
+[
+268375,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"9:49"
+],
+[
+215141,
+104,
+"P3",
+true,
+17,
+99,
+"3pt jump shot made",
+"9:36"
+],
+[
+369879,
+34,
+"P2",
+true,
+132,
+36,
+"2PtsFG under the basket, driving layup made",
+"9:08"
+],
+[
+268375,
+104,
+"P2",
+true,
+117,
+34,
+"2PtsFG under the basket, layup made",
+"8:54"
+],
+[
+297698,
+34,
+"P2",
+false,
+121,
+37,
+"2PtsFG under the basket, driving layup missed",
+"8:38"
+],
+[
+217051,
+34,
+"P3",
+false,
+10,
+70,
+"3pt jump shot missed",
+"8:27"
+],
+[
+369879,
+34,
+"P2",
+true,
+158,
+33,
+"2PtsFG under the basket, layup made",
+"8:22"
+],
+[
+268375,
+104,
+"P2",
+false,
+155,
+39,
+"2PtsFG under the basket, points after turnover, driving layup missed",
+"6:57"
+],
+[
+217051,
+34,
+"P2",
+true,
+128,
+32,
+"2PtsFG under the basket, driving layup made",
+"6:47"
+],
+[
+302969,
+104,
+"P3",
+false,
+116,
+171,
+"3pt jump shot from center missed",
+"6:25"
+],
+[
+213361,
+104,
+"P2",
+true,
+152,
+35,
+"2PtsFG under the basket, points after turnover, jump shot made",
+"6:03"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"5:34"
+],
+[
+297698,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"5:34"
+],
+[
+215141,
+104,
+"P3",
+false,
+43,
+135,
+"3pt jump shot missed",
+"5:13"
+],
+[
+213361,
+104,
+"P2",
+false,
+115,
+29,
+"2PtsFG under the basket, driving layup missed",
+"5:07"
+],
+[
+172742,
+34,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"4:48"
+],
+[
+172742,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:48"
+],
+[
+268370,
+104,
+"P2",
+false,
+148,
+43,
+"2PtsFG under the basket, fadeaway jump shot missed",
+"4:28"
+],
+[
+369879,
+34,
+"FT",
+true,
+0,
+0,
+"1st of 2 free throws made",
+"4:08"
+],
+[
+369879,
+34,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"4:08"
+],
+[
+227782,
+104,
+"FT",
+false,
+0,
+0,
+"1st of 2 free throws missed",
+"3:57"
+],
+[
+227782,
+104,
+"FT",
+true,
+0,
+0,
+"2nd of 2 free throws made",
+"3:57"
+],
+[
+227782,
+104,
+"P3",
+false,
+31,
+119,
+"3pt jump shot missed",
+"3:45"
+],
+[
+319031,
+104,
+"P2",
+true,
+165,
+42,
+"2pt driving layup made",
+"3:30"
+],
+[
+319031,
+104,
+"P2",
+false,
+151,
+57,
+"2pt turnaround jump shot missed",
+"2:57"
+],
+[
+250669,
+34,
+"P2",
+false,
+121,
+32,
+"2PtsFG under the basket, layup missed",
+"2:39"
+],
+[
+369879,
+34,
+"P2",
+false,
+165,
+27,
+"2pt driving layup missed",
+"2:10"
+],
+[
+268370,
+104,
+"P2",
+true,
+128,
+27,
+"2PtsFG under the basket, reverse lay-up made",
+"1:56"
+],
+[
+266912,
+34,
+"P3",
+true,
+25,
+107,
+"3pt jump shot made",
+"1:43"
+],
+[
+319031,
+104,
+"P2",
+false,
+152,
+35,
+"2PtsFG under the basket, layup missed",
+"1:22"
+],
+[
+319031,
+104,
+"P2",
+true,
+147,
+33,
+"2PtsFG under the basket, layup made",
+"1:18"
+],
+[
+319031,
+104,
+"FT",
+false,
+0,
+0,
+"free throw missed",
+"1:18"
+],
+[
+266912,
+34,
+"P3",
+true,
+185,
+165,
+"3pt jump shot from center made",
+"1:00"
+],
+[
+227782,
+104,
+"P2",
+false,
+149,
+35,
+"2PtsFG under the basket, driving layup missed",
+"0:46"
+],
+[
+297698,
+34,
+"P3",
+false,
+32,
+115,
+"3pt jump shot missed",
+"0:40"
+],
+[
+268370,
+104,
+"P2",
+true,
+140,
+35,
+"2PtsFG under the basket, fast break, layup made",
+"0:32"
+],
+[
+368225,
+34,
+"P3",
+false,
+263,
+83,
+"3pt jump shot missed",
+"0:17"
+],
+[
+268370,
+104,
+"P3",
+false,
+43,
+129,
+"3pt jump shot missed",
+"0:08"
+]
+]
 }
 }
