@@ -14,7 +14,8 @@ i = t.find("Shot")
 print("HTML first Shot ctx:", t[max(0, i - 200): i + 400].replace("\n", " ") if i >= 0 else "-")
 chunks = sorted(set(re.findall(r'/_next/static/chunks/[^"\' ]+\.js', t)))
 seen = set()
-PAT = re.compile(r"FIBA_CUSTOM_URL|getcustomgateway|shot[Cc]hart|ShotChart")
+ALL = []
+PAT = re.compile(r"fibaCustomFetch\(")
 
 
 def scan(js):
@@ -22,8 +23,9 @@ def scan(js):
         return ""
     seen.add(js)
     b = overseas._get("https://www.fiba.basketball" + js).text
+    ALL.append(b)
     for m in PAT.finditer(b):
-        print("JS", js[-34:], m.group(0), "::", b[max(0, m.start() - 300):m.start() + 400].replace("\n", " "))
+        print("JS", js[-34:], "::", b[max(0, m.start() - 80):m.start() + 220].replace("\n", " "))
     return b
 
 
@@ -35,3 +37,13 @@ for c in [c for c in chunks if "webpack" in c]:
     print("lazy chunks", len(ids))
     for cid, h in ids[:500]:
         scan(f"/_next/static/chunks/{cid}.{h}.js")
+
+H = {"Ocp-Apim-Subscription-Key": re.search(r'NEXT_CLIENT_APIM_SUBSCRIPTION_KEY\\?"\s*:\s*\\?"([0-9a-f]{32})', t).group(1)}
+names = sorted(set(re.findall(r'fibaCustomFetch\("([A-Za-z0-9_]+)"', " ".join(ALL))))
+print("custom functions:", names)
+for nm in names:
+    for q in ({"gameId": gid}, {"gdapGameId": gid}, {"id": gid}):
+        rr = overseas._get("https://digital-api.fiba.basketball/hapi/getcustomgateway", headers=H, params={**q, "fibaFunction": nm})
+        print("TRY", nm, q, rr.status_code, rr.text[:300].replace("\n", " "))
+        if rr.status_code == 200 and len(rr.text) > 50:
+            break
