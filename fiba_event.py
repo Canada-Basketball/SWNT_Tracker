@@ -59,9 +59,10 @@ def main():
     # {"act": "shot", "ac": "P2"/"P3", "txt", "oId" (team org), "pId" (player), "made", "x", "y"}
     shots = {}
     for gid in games:
-        r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}", headers={"RSC": "1"})
+        r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}")
+        text = r.text.replace('\\"', '"')  # the data sits inside escaped JS strings in the page
         acts = []
-        for m_ in re.finditer(r'\{"act":"shot"[^{}]*\}', r.text):
+        for m_ in re.finditer(r'\{"act":"shot"[^{}]*\}', text):
             try:
                 a_ = json.loads(m_.group(0))
             except ValueError:
