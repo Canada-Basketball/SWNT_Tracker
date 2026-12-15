@@ -27,3 +27,18 @@ for m in ("getgdapgamebyid", "getgdapgameboxscorebygameid", "getgdapgameplaybypl
         print(m, r.status_code, r.text[:300].replace("\n", " "))
     except Exception as e:
         print(m, "error", e)
+
+# FIBA's own game page: which data does it load (play-by-play / shots)?
+for url in (f"https://www.fiba.basketball/en/games/{gid}", f"https://www.fiba.basketball/en/game/{gid}"):
+    r = overseas._get(url, allow_redirects=True)
+    print("page", url, "->", r.status_code, r.url)
+    if r.status_code == 200:
+        t = r.text
+        for pat in (r"hapi/[a-zA-Z]+", r"getgdap[a-zA-Z]+", r"livestats[^\"' ]{0,80}", r"geniussports[^\"' ]{0,80}", r"\\?\"(?:x|posX|shotX)\\?\"\s*:"):
+            print(" ", pat, sorted(set(re.findall(pat, t)))[:15])
+        for js in sorted(set(re.findall(r'/_next/static/chunks/[^"\' ]+\.js', t)))[:60]:
+            b = overseas._get("https://www.fiba.basketball" + js).text
+            hits = sorted(set(re.findall(r"getgdap[a-zA-Z]+|hapi/[a-zA-Z]+", b)))
+            if hits:
+                print("  js", js[-40:], hits[:30])
+        break
