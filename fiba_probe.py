@@ -28,17 +28,14 @@ for m in ("getgdapgamebyid", "getgdapgameboxscorebygameid", "getgdapgameplaybypl
     except Exception as e:
         print(m, "error", e)
 
-# FIBA's own game page: which data does it load (play-by-play / shots)?
-for url in (f"https://www.fiba.basketball/en/games/{gid}", f"https://www.fiba.basketball/en/game/{gid}"):
-    r = overseas._get(url, allow_redirects=True)
-    print("page", url, "->", r.status_code, r.url)
-    if r.status_code == 200:
-        t = r.text
-        for pat in (r"hapi/[a-zA-Z]+", r"getgdap[a-zA-Z]+", r"livestats[^\"' ]{0,80}", r"geniussports[^\"' ]{0,80}", r"\\?\"(?:x|posX|shotX)\\?\"\s*:"):
-            print(" ", pat, sorted(set(re.findall(pat, t)))[:15])
-        for js in sorted(set(re.findall(r'/_next/static/chunks/[^"\' ]+\.js', t)))[:60]:
-            b = overseas._get("https://www.fiba.basketball" + js).text
-            hits = sorted(set(re.findall(r"getgdap[a-zA-Z]+|hapi/[a-zA-Z]+", b)))
-            if hits:
-                print("  js", js[-40:], hits[:30])
-        break
+# FIBA's own game page: how does it call hapi/getcustomgateway (play-by-play / shot chart)?
+r = overseas._get(f"https://www.fiba.basketball/en/games/{gid}", allow_redirects=True)
+t = r.text
+for m_ in re.finditer(r"getcustomgateway", t):
+    print("HTML ctx:", t[max(0, m_.start() - 300):m_.start() + 300].replace("\n", " "))
+chunks = sorted(set(re.findall(r'/_next/static/chunks/[^"\' ]+\.js', t)))
+print(len(chunks), "chunks")
+for js in chunks:
+    b = overseas._get("https://www.fiba.basketball" + js).text
+    for m_ in re.finditer(r"getcustomgateway|shotChart|shotchart|playByPlay|livestats|fibalivestats|actions\.json|data\.json", b):
+        print("JS", js[-30:], m_.group(0), "::", b[max(0, m_.start() - 250):m_.start() + 250].replace("\n", " "))
